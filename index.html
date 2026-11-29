@@ -1273,6 +1273,24 @@
     .brief-sub {
       grid-column: 1 / -1; margin: 0 0 8px; font-size: 12.5px; color: var(--muted); line-height: 1.5;
     }
+    .brief-note {
+      grid-column: 1 / -1;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(196, 120, 114, 0.28);
+      background: rgba(196, 120, 114, 0.08);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .brief-note strong { color: var(--accent-2); font-weight: 600; }
+    body.theme-dark .brief-note {
+      border-color: rgba(224, 163, 156, 0.28);
+      background: rgba(224, 163, 156, 0.1);
+      color: #f5ebe6;
+    }
+    body.theme-dark .brief-note strong { color: #f0c2bc; }
     .brief-form { display: flex; flex-direction: column; gap: 12px; }
     .brief-label { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
     .brief-pills { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -7038,7 +7056,7 @@ function toggleFav(id) {
 
     if (vi) {
       head =
-        '<h3>💼 Commission (Bot / OpenWorld / NSFW)</h3>' +
+        '<h3>💼 Commission (Bot / NSFW)</h3>' +
         '<ul>' +
         '<li>Mei nhận làm commission trên <strong>GGAI</strong>, <strong>Reverie</strong>, <strong>ClankWorld</strong> và <strong>Janitor AI</strong>.</li>' +
         '<li>Nếu bạn muốn Mei làm ở nền tảng khác? Được hết! Mei hoàn toàn có thể làm Prompt phù hợp với lượng giới hạn Token của nền tảng bạn muốn. Chỉ là Mei không hoạt động chính thức ở đó.</li>' +
@@ -7046,7 +7064,7 @@ function toggleFav(id) {
         '<div class="comm-callout warn"><strong>⚠️ Lưu ý:</strong>' +
         '<ul>' +
         '<li>Bằng việc đặt Commission NSFW, Mei không có trách nhiệm kiểm tra tuổi của bạn. Bạn cam kết mình đã đủ 18 tuổi và tự chịu trách nhiệm khi trải nghiệm nội dung người lớn.</li>' +
-        '<li>Đối với OpenWorld / Bot từ tác phẩm có thật:' +
+        '<li>Đối với Bot từ tác phẩm có thật:' +
         '<ul>' +
         '<li>Mei xin phép chỉ nhận đơn những tác phẩm Mei đã biết.</li>' +
         '<li>Những tác phẩm Mei chưa biết bạn có thể đưa vào “Request”, Mei sẽ dành thời gian ra nghiên cứu.</li>' +
@@ -7055,26 +7073,21 @@ function toggleFav(id) {
         '</ul></div>';
 
       tabs = [
-        { title: '🍒 Bot &amp; OpenWorld', body:
+        { title: '🍒 Bot', body:
           '<h4>🤖 Bot</h4>' +
           '<ul>' +
           '<li>Mei nhận hầu hết thể loại: <strong>BG / BL / GL / NP</strong>… các chủ đề <strong>Tâm lý / Kinh dị / Trinh thám</strong>… cũng như các tag nặng hơn như <strong>Kink / Taboo / BDSM / Incest / NTR / Thô tục</strong>…</li>' +
           '<li>Bạn kể plot càng chi tiết, Mei build càng kỹ bấy nhiêu, đồng thời sẽ giúp bạn mở rộng các tình tiết sao cho thật Logic và cuốn hút.</li>' +
           '</ul>' +
-          '<h4>🌍 OpenWorld</h4>' +
-          '<ul>' +
-          '<li>Ý tưởng của bạn càng dồi dào, world-building càng vững chắc. Muốn Mei chủ động gợi ý những ý tưởng mới hoặc tạo thêm plot ẩn? Được luôn nha! Cứ nói cho Mei biết ✨</li>' +
-          '</ul>' +
           '<h4>⏱️ Thời gian hoàn thành</h4>' +
           '<ul>' +
           '<li><strong>Bot lẻ:</strong> khoảng <strong>3-5 ngày</strong>, trễ nhất <strong>7 ngày</strong> tùy mức độ phức tạp - Đây là thời gian cố định Mei luôn tuân thủ!</li>' +
           '<li><strong>Bot từ tác phẩm có thật:</strong> khoảng <strong>7-14 ngày</strong>, không hơn <strong>2 tuần</strong> vì Mei cần dành vài ngày để cày lại và nghiên cứu sâu hơn trước khi tạo Bot.</li>' +
-          '<li><strong>OpenWorld:</strong> khoảng <strong>7-14 ngày</strong>, trễ nhất <strong>1 tháng</strong> tùy thuộc sự chi tiết của Plot &amp; Lore - Mei sẽ báo rõ khi nhận đơn.</li>' +
           '</ul>' },
         { title: '✨ Quyền lợi', body:
           '<h4>✨ Quyền lợi khi đặt Commission</h4>' +
           '<ul>' +
-          '<li>Bot / OpenWorld đúng tính cách &amp; setting bạn mô tả.</li>' +
+          '<li>Bot đúng tính cách &amp; setting bạn mô tả.</li>' +
           '<li>Xem trước bản phác thảo. Trả đơn đúng hạn đã đặt ra.</li>' +
           '<li>Chỉnh sửa nhiều lần đến khi ưng.</li>' +
           '<li>Đổi ý phút chót về Plot? Mei vẫn hỗ trợ chỉnh lại.</li>' +
@@ -7094,22 +7107,15 @@ function toggleFav(id) {
           '<li>Dưới 20.000 tokens: <strong>50-100K VND</strong></li>' +
           '<li>20.000 - 50.000 tokens: <strong>100-180K VND</strong></li>' +
           '<li>Trên 50.000 tokens: <strong>180K VND trở lên</strong> tùy mức độ phức tạp.</li>' +
-          '</ul>' +
-          '<p><strong>OpenWorld:</strong></p>' +
-          '<ul>' +
-          '<li>Lượng tokens vừa đủ, nhỏ. Phần Lore được viết đầy đủ, nhưng chỉ có 1-2 NPC, lệnh ở mức cơ bản, thế giới quan mở rộng được 50% mong muốn: <strong>100-180K</strong></li>' +
-          '<li>Bản đầy đủ theo yêu cầu: <strong>180K VND trở lên</strong> tùy mức độ phức tạp.</li>' +
           '</ul>' },
         { title: '🚫 Không nhận', body:
           '<h4>🚫 Mei xin phép KHÔNG NHẬN</h4>' +
           '<ul>' +
           '<li>Khi bạn dưới 18 tuổi mà yêu cầu nội dung NSFW.</li>' +
           '<li><strong>Bot dựa trên người thật (RPF):</strong> Mei từ chối tạo bot mô phỏng idol, người nổi tiếng, KOLs hoặc bất kỳ cá nhân có thật nào ngoài đời.</li>' +
-          '<li>OpenWorld / Bot:' +
-          '<ul>' +
-          '<li>Đến từ những tác phẩm có thật mà Mei không biết.</li>' +
+          '<li><strong>OpenWorld:</strong> Hiện tại Mei không nhận commission OpenWorld.</li>' +
+          '<li>Bot từ những tác phẩm có thật mà Mei không biết.</li>' +
           '<li>Thể loại <strong>Game</strong> và <strong>Tu tiên</strong>: Mei chưa đủ kinh nghiệm và vốn từ để truyền tải đúng chất. Khi Mei đã tự tin hơn Mei sẽ mở nhận đơn.</li>' +
-          '</ul></li>' +
           '<li><strong>Nội dung máu me / giết người quá nặng.</strong></li>' +
           '</ul>' }
       ];
@@ -7121,7 +7127,7 @@ function toggleFav(id) {
 
       request =
         '<h3>📝 Request (Miễn phí)</h3>' +
-        '<p>Đây là nơi bạn gửi gắm những ý tưởng nhẹ nhàng, yêu cầu làm các mẫu Bot / OpenWorld cơ bản, hoặc đề xuất chỉnh sửa một vài chi tiết nhỏ từ bot cũ! ☘️</p>' +
+        '<p>Đây là nơi bạn gửi gắm những ý tưởng nhẹ nhàng, yêu cầu làm các mẫu Bot cơ bản, hoặc đề xuất chỉnh sửa một vài chi tiết nhỏ từ bot cũ! ☘️</p>' +
         '<ul>' +
         '<li>Không cần viết quá dài, chỉ cần gạch đầu dòng rõ các ý cốt lõi.</li>' +
         '<li>Làm vì đam mê nên không cam kết Deadline.</li>' +
@@ -7140,7 +7146,7 @@ function toggleFav(id) {
       thanks = '<p>Mei xin cảm ơn bạn đã tin tưởng và ủng hộ 💕<br>create what lives in my head</p>';
     } else {
       head =
-        '<h3>💼 Commission (Bot / OpenWorld / NSFW)</h3>' +
+        '<h3>💼 Commission (Bot / NSFW)</h3>' +
         '<ul>' +
         '<li>Mei takes commissions on <strong>GGAI</strong>, <strong>Reverie</strong>, <strong>ClankWorld</strong>, and <strong>Janitor AI</strong>.</li>' +
         '<li>Would you like Mei to work on a different platform? Absolutely! Mei can tailor the prompt to fit the token limits of whichever platform you prefer. Mei just isn’t officially active there.</li>' +
@@ -7148,7 +7154,7 @@ function toggleFav(id) {
         '<div class="comm-callout warn"><strong>⚠️ Notes:</strong>' +
         '<ul>' +
         '<li>By ordering NSFW content, you confirm that you are 18 or older. Mei is not responsible for verifying your age, and you take full responsibility for experiencing adult content.</li>' +
-        '<li>For OpenWorld / Bots from existing works:' +
+        '<li>For bots based on existing works:' +
         '<ul>' +
         '<li>Mei only accepts orders for works that Mei already knows.</li>' +
         '<li>For works Mei doesn’t know yet, you can submit them through “Request” and Mei will take the time to research them.</li>' +
@@ -7157,26 +7163,21 @@ function toggleFav(id) {
         '</ul></div>';
 
       tabs = [
-        { title: '🍒 Bot &amp; OpenWorld', body:
+        { title: '🍒 Bot', body:
           '<h4>🤖 Bot</h4>' +
           '<ul>' +
           '<li>Mei accepts most genres: <strong>BG / BL / GL / NP</strong>… themes like <strong>Psychological / Horror / Detective</strong>… as well as heavier tags like <strong>Kink / Taboo / BDSM / Incest / NTR / Dirty talk</strong>…</li>' +
           '<li>The more detailed your plot, the more carefully Mei builds - and Mei will also help expand the details so they stay logical and engaging.</li>' +
           '</ul>' +
-          '<h4>🌍 OpenWorld</h4>' +
-          '<ul>' +
-          '<li>The richer your ideas, the stronger the world-building. Want Mei to suggest new ideas or add hidden plots? Of course! Just tell Mei ✨</li>' +
-          '</ul>' +
           '<h4>⏱️ Turnaround time</h4>' +
           '<ul>' +
           '<li><strong>Single bot:</strong> about <strong>3-5 days</strong>, at latest <strong>7 days</strong> depending on complexity - this is a fixed timeframe Mei always follows!</li>' +
           '<li><strong>Bots based on existing works:</strong> about <strong>7-14 days</strong>, no more than <strong>2 weeks</strong>, because Mei needs a few days to re-study and research before building.</li>' +
-          '<li><strong>OpenWorld:</strong> about <strong>7-14 days</strong>, at latest <strong>1 month</strong> depending on how detailed the Plot &amp; Lore are - Mei will confirm clearly when accepting the order.</li>' +
           '</ul>' },
         { title: '✨ Benefits', body:
           '<h4>✨ Benefits when commissioning</h4>' +
           '<ul>' +
-          '<li>Bot / OpenWorld matches the personality &amp; setting you describe.</li>' +
+          '<li>Bot matches the personality &amp; setting you describe.</li>' +
           '<li>Preview the draft. Delivered on time, as promised.</li>' +
           '<li>Unlimited revisions until you’re happy.</li>' +
           '<li>Changed your mind about the plot at the last minute? Mei will still help adjust it.</li>' +
@@ -7197,11 +7198,6 @@ function toggleFav(id) {
           '<li>20,000 - 50,000 tokens: <strong>$4-7</strong></li>' +
           '<li>Over 50,000 tokens: <strong>from $7</strong> depending on complexity.</li>' +
           '</ul>' +
-          '<p><strong>OpenWorld:</strong></p>' +
-          '<ul>' +
-          '<li>Compact token count: full Lore, only 1-2 NPCs, basic commands, world expanded to about 50% of the ideal scope: <strong>$4-7</strong></li>' +
-          '<li>Full version as requested: <strong>from $7</strong> depending on complexity.</li>' +
-          '</ul>' +
           '<h4>🔒 Public vs Private</h4>' +
           '<ul>' +
           '<li><strong>Public:</strong> The prices above apply as-is.</li>' +
@@ -7212,11 +7208,9 @@ function toggleFav(id) {
           '<ul>' +
           '<li>When you are under 18 and request NSFW content.</li>' +
           '<li><strong>Real Person Bots (RPF):</strong> Mei declines to create bots imitating idols, celebrities, KOLs, or any real-life individual.</li>' +
-          '<li>OpenWorld / Bot:' +
-          '<ul>' +
-          '<li>From existing works that Mei doesn’t know.</li>' +
+          '<li><strong>OpenWorld:</strong> Mei currently does not take OpenWorld commissions.</li>' +
+          '<li>Bots based on existing works that Mei doesn’t know.</li>' +
           '<li><strong>Game</strong> genres: Mei does not yet have enough experience or vocabulary to carry the tone properly. Orders will open when Mei is more confident.</li>' +
-          '</ul></li>' +
           '<li><strong>Extreme gore / murder-heavy content.</strong></li>' +
           '</ul>' }
       ];
@@ -7228,7 +7222,7 @@ function toggleFav(id) {
 
       request =
         '<h3>📝 Request (Free)</h3>' +
-        '<p>This is where you can share lighter ideas, ask for basic Bot / OpenWorld samples, or suggest small tweaks to an older bot! ☘️</p>' +
+        '<p>This is where you can share lighter ideas, ask for basic Bot samples, or suggest small tweaks to an older bot! ☘️</p>' +
         '<ul>' +
         '<li>No need to write too much - just bullet the core ideas clearly.</li>' +
         '<li>Done out of passion, so there is no Deadline commitment.</li>' +
@@ -7286,11 +7280,10 @@ function toggleFav(id) {
       return (
         '<div class="brief-builder" id="briefBuilder">' +
         '<h3>💰 Ước tính giá &amp; Soạn Brief gửi Mei</h3>' +
-        '<p class="brief-sub">Chọn cấu hình bên dưới để xem mức giá tham khảo / hướng liên hệ, thời gian và tạo tin nhắn gửi Facebook.</p>' +
+        '<p class="brief-note"><strong>Note:</strong> Brief chỉ là bản sơ lược để mở đầu. Khi trao đổi, Mei sẽ hỏi thêm vài câu để nắm rõ ý tưởng, vibe và chi tiết bạn muốn — cứ yên tâm nhé 🍒</p>' +
         '<div class="brief-form">' +
         '<div><div class="brief-label">1. Loại dự án</div><div class="brief-pills" data-brief="type">' +
         '<button type="button" class="brief-pill active" data-v="oc">Bot lẻ (OC)</button>' +
-        '<button type="button" class="brief-pill" data-v="ow">OpenWorld</button>' +
         '<button type="button" class="brief-pill" data-v="canon">Từ tác phẩm có sẵn</button>' +
         '</div></div>' +
         '<div><div class="brief-label">2. Độ sâu Token</div><div class="brief-pills" data-brief="token">' +
@@ -7327,11 +7320,10 @@ function toggleFav(id) {
     return (
       '<div class="brief-builder" id="briefBuilder">' +
       '<h3>💰 Price estimate &amp; Brief for Mei</h3>' +
-      '<p class="brief-sub">Pick options below for a reference price / next step, turnaround, and a ready Facebook message.</p>' +
+      '<p class="brief-note"><strong>Note:</strong> This brief is only a starting outline. While chatting, Mei will ask a few more questions to understand your idea, vibe, and the details you want — no pressure at all 🍒</p>' +
       '<div class="brief-form">' +
       '<div><div class="brief-label">1. Project type</div><div class="brief-pills" data-brief="type">' +
       '<button type="button" class="brief-pill active" data-v="oc">Single bot (OC)</button>' +
-      '<button type="button" class="brief-pill" data-v="ow">OpenWorld</button>' +
       '<button type="button" class="brief-pill" data-v="canon">Based on existing work</button>' +
       '</div></div>' +
       '<div><div class="brief-label">2. Token depth</div><div class="brief-pills" data-brief="token">' +
@@ -7378,9 +7370,15 @@ function toggleFav(id) {
     }
 
     function syncExtraFields() {
-      var htmlOn = !!(document.getElementById("briefHtml") || {}).checked;
       var plat = selected("plat") || "GGAI";
       var otherOn = (plat === "Khác" || plat === "Other");
+      /* HTML/CSS chỉ cho GGAI · Reverie · Janitor AI */
+      var htmlAllowed = (plat === "GGAI" || plat === "Reverie" || plat === "Janitor AI");
+      var htmlCb = document.getElementById("briefHtml");
+      var htmlLabel = htmlCb ? htmlCb.closest("label") : null;
+      if (htmlLabel) htmlLabel.style.display = htmlAllowed ? "" : "none";
+      if (!htmlAllowed && htmlCb) htmlCb.checked = false;
+      var htmlOn = htmlAllowed && !!(htmlCb && htmlCb.checked);
       var wrap = document.getElementById("briefExtraWrap");
       var htmlBox = document.getElementById("briefHtmlExtra");
       var platBox = document.getElementById("briefPlatExtra");
@@ -7389,9 +7387,65 @@ function toggleFav(id) {
       if (platBox) platBox.style.display = otherOn ? "block" : "none";
     }
 
+    function isClankPlat(plat) {
+      return String(plat || "") === "ClankWorld";
+    }
+
+    function syncTokenPills(preferKeep) {
+      var group = root.querySelector('[data-brief="token"]');
+      if (!group) return;
+      var wrap = group.parentNode;
+      var labelEl = wrap ? wrap.querySelector(".brief-label") : null;
+      var plat = selected("plat") || state.plat || "GGAI";
+      var clank = isClankPlat(plat);
+      var otherPlat = (plat === "Khác" || plat === "Other");
+      var cur = selected("token") || state.token || (clank ? "ck" : "s");
+      if (wrap) wrap.style.display = "";
+      if (clank) {
+        if (labelEl) labelEl.textContent = vi
+          ? "2. Độ sâu (ký tự — Clank tối đa 25.000)"
+          : "2. Depth (chars — Clank max 25,000)";
+        var c1 = (cur === "ck" || cur === "s") ? " active" : "";
+        var c2 = (cur === "cl" || cur === "m") ? " active" : "";
+        if (!c1 && !c2) c1 = " active";
+        group.innerHTML =
+          '<button type="button" class="brief-pill' + c1 + '" data-v="ck">' +
+          (vi ? "10.000 – 20.000 ký tự" : "10,000 – 20,000 chars") + "</button>" +
+          '<button type="button" class="brief-pill' + c2 + '" data-v="cl">' +
+          (vi ? "20.000 – 25.000 ký tự" : "20,000 – 25,000 chars") + "</button>";
+        return;
+      }
+      if (otherPlat) {
+        /* Nền tảng Khác: chưa biết limit → chỉ Tự do */
+        if (labelEl) labelEl.textContent = vi ? "2. Độ sâu" : "2. Depth";
+        group.innerHTML =
+          '<button type="button" class="brief-pill active" data-v="free">' +
+          (vi ? "Tự do / trao đổi khi chat" : "Flexible / discuss in chat") + "</button>";
+        return;
+      }
+      /* GGAI · Reverie · Janitor AI: token như cũ */
+      if (labelEl) labelEl.textContent = vi ? "2. Độ sâu Token" : "2. Token depth";
+      var map = { s: "s", m: "m", l: "l", free: "free", ck: "s", cl: "m" };
+      var tok = map[cur] || "s";
+      group.innerHTML =
+        '<button type="button" class="brief-pill' + (tok === "s" ? " active" : "") + '" data-v="s">&lt; 20K</button>' +
+        '<button type="button" class="brief-pill' + (tok === "m" ? " active" : "") + '" data-v="m">20K–50K</button>' +
+        '<button type="button" class="brief-pill' + (tok === "l" ? " active" : "") + '" data-v="l">50K+</button>' +
+        '<button type="button" class="brief-pill' + (tok === "free" ? " active" : "") + '" data-v="free">' +
+        (vi ? "Tự do" : "Flexible") + "</button>";
+    }
+
+    var lastPlatMode = null; /* clank | other | normal */
     function refresh() {
+      state.plat = selected("plat") || "GGAI";
+      var mode = isClankPlat(state.plat) ? "clank"
+        : ((state.plat === "Khác" || state.plat === "Other") ? "other" : "normal");
+      if (mode !== lastPlatMode) {
+        lastPlatMode = mode;
+        syncTokenPills(true);
+      }
       state.type = selected("type") || "oc";
-      state.token = selected("token") || "s";
+      state.token = selected("token") || (mode === "clank" ? "ck" : (mode === "other" ? "free" : "s"));
       state.plat = selected("plat") || "GGAI";
       syncExtraFields();
 
@@ -7411,6 +7465,7 @@ function toggleFav(id) {
       var isCanon = state.type === "canon";
 
       var isFreeToken = state.token === "free";
+      var isClankDepth = state.token === "ck" || state.token === "cl" || isClankPlat(state.plat);
 
       if (isCanon) {
         typeLabel = vi ? "Bot từ tác phẩm có sẵn" : "Bot based on existing work";
@@ -7420,27 +7475,25 @@ function toggleFav(id) {
         time = vi
           ? "Mei cần xem đã biết / đã nghiên cứu tác phẩm này chưa trước khi báo giá và nhận đơn."
           : "Mei needs to check whether this work is already known/researched before quoting or accepting.";
-        tokenLabel = isFreeToken ? (vi ? "Tự do" : "Flexible")
+        if (state.token === "ck") tokenLabel = vi ? "10.000 – 20.000 ký tự (Clank)" : "10,000 – 20,000 chars (Clank)";
+        else if (state.token === "cl") tokenLabel = vi ? "20.000 – 25.000 ký tự (Clank)" : "20,000 – 25,000 chars (Clank)";
+        else tokenLabel = isFreeToken ? (vi ? "Tự do" : "Flexible")
           : (state.token === "s" ? "< 20K" : (state.token === "m" ? "20K–50K" : "50K+"));
       } else if (isFreeToken) {
-        typeLabel = state.type === "ow" ? "OpenWorld" : (vi ? "Bot lẻ (OC)" : "Single bot (OC)");
+        typeLabel = vi ? "Bot lẻ (OC)" : "Single bot (OC)";
         tokenLabel = vi ? "Tự do" : "Flexible";
         price = vi ? "Không báo giá theo token" : "No token-based price";
         time = vi
           ? "Mei viết tự do theo plot, không ràng buộc độ dài / số token. Giá sẽ trao đổi riêng nếu cần."
           : "Mei writes freely based on the plot — no length/token requirement. Price discussed separately if needed.";
-      } else if (state.type === "ow") {
-        typeLabel = "OpenWorld";
-        /* Match commission price list: compact 100-180K / $4-7 ; full 180K+ / from $7 */
-        if (state.token === "s" || state.token === "m") {
-          price = vi ? "100.000 – 180.000 VND" : "$4 – $7";
-          time = vi ? "7 – 14 ngày (tối đa 1 tháng tùy lore)" : "7 – 14 days (up to 1 month depending on lore)";
-          tokenLabel = state.token === "s" ? "< 20K" : "20K–50K";
-        } else {
-          price = vi ? "180.000 VND trở lên" : "from $7";
-          time = vi ? "14 ngày – 1 tháng tùy lore" : "14 days – 1 month depending on lore";
-          tokenLabel = "50K+";
-        }
+      } else if (state.token === "ck" || state.token === "cl") {
+        /* ClankWorld: giới hạn 25.000 ký tự ≈ dưới 10K token → luôn mức giá thấp nhất */
+        typeLabel = vi ? "Bot lẻ (OC)" : "Single bot (OC)";
+        tokenLabel = state.token === "ck"
+          ? (vi ? "10.000 – 20.000 ký tự (Clank)" : "10,000 – 20,000 chars (Clank)")
+          : (vi ? "20.000 – 25.000 ký tự (Clank)" : "20,000 – 25,000 chars (Clank)");
+        price = vi ? "50.000 – 100.000 VND" : "$2 – $4";
+        time = vi ? "3 – 5 ngày (trễ nhất 7 ngày)" : "3 – 5 days (max 7)";
       } else {
         typeLabel = vi ? "Bot lẻ (OC)" : "Single bot (OC)";
         /* Match commission: <20K 50-100K/$2-4 ; 20-50K 100-180K/$4-7 ; 50K+ 180K+/from $7 */
@@ -7472,10 +7525,15 @@ function toggleFav(id) {
 
       var lines;
       if (vi) {
+        var scaleLine = (state.token === "ck" || state.token === "cl")
+          ? ("• Quy mô: " + tokenLabel)
+          : (isFreeToken
+            ? "• Quy mô: Tự do / trao đổi khi chat"
+            : ("• Quy mô: " + tokenLabel + " tokens"));
         lines = [
           "【 ĐƠN COMMISSION GỬI ANNA MEI 】",
           "• Loại: " + typeLabel,
-          "• Quy mô: " + tokenLabel + " tokens",
+          scaleLine,
           "• Nền tảng: " + platDisplay,
           "• Yếu tố thêm: " + [
             nsfw ? "NSFW/18+ (Xác nhận đủ 18)" : "SFW",
@@ -7496,10 +7554,15 @@ function toggleFav(id) {
         }
         lines.push("• Ý tưởng / Plot: " + (plot.trim() || "(Chưa điền plot chi tiết)"));
       } else {
+        var scaleLineEn = (state.token === "ck" || state.token === "cl")
+          ? ("• Scale: " + tokenLabel)
+          : (isFreeToken
+            ? "• Scale: Flexible / discuss in chat"
+            : ("• Scale: " + tokenLabel + " tokens"));
         lines = [
           "【 COMMISSION REQUEST FOR ANNA MEI 】",
           "• Type: " + typeLabel,
-          "• Scale: " + tokenLabel + " tokens",
+          scaleLineEn,
           "• Platform: " + platDisplay,
           "• Mode: " + (priv ? "Private" : "Public / as agreed"),
           "• Extra: " + [
