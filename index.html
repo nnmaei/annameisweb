@@ -3296,7 +3296,7 @@
         <div class="hero-feature-body">
           <div class="hero-feature-cover" id="heroFeatureCover"><div class="ph">🍒</div></div>
           <div class="hero-feature-meta">
-            <div class="hero-feature-type" id="heroFeatureType">—</div>
+            <div class="hero-feature-type" id="heroFeatureType"> - </div>
             <h2 class="hero-feature-name" id="heroFeatureName">…</h2>
             <div class="hero-feature-hook" id="heroFeatureHook"></div>
             <div class="hero-feature-actions">
@@ -3586,8 +3586,8 @@
        shopeeLink: "https://s.shopee.vn/...."
      Bot không có shopeeLink → bỏ Step 1, mở thẳng link nền tảng.
      Nên bỏ Shopee với bot/OW dựa trên tác phẩm có sẵn nếu không muốn thương mại hóa IP. */
-  var SHOPEE_LINK = ""; /* để trống — không dùng làm fallback mặc định */
-  /* EN support — gắn link Ko-fi thật vào đây khi có */
+  var SHOPEE_LINK = ""; /* để trống  -  không dùng làm fallback mặc định */
+  /* EN support  -  gắn link Ko-fi thật vào đây khi có */
   var KOFI_LINK = "https://ko-fi.com/nnmaaei";
   /* TpChar Step1: moi bot co field tpcharLink rieng (khac platforms Step2) */
 
@@ -4726,7 +4726,7 @@ Mei plans to create 4 basic shared commands: Writing Style (Modern, Historical, 
 
 Mei will test them carefully many times to ensure quality before publishing publicly.
 
-Note: These commands may only work well with Mei's own bots, because Mei only tests them on Mei's bots — not on bots from other creators.`
+Note: These commands may only work well with Mei's own bots, because Mei only tests them on Mei's bots  -  not on bots from other creators.`
       },
       {
         id: "command",
@@ -5651,7 +5651,7 @@ function toggleFav(id) {
   })();
 
   
-  /* Sakura video bg — pause/hide when reduce-motion */
+  /* Sakura video bg  -  pause/hide when reduce-motion */
   (function setupSakuraVideo() {
     var wrap = document.getElementById("sakuraBg");
     if (!wrap) return;
@@ -5921,7 +5921,7 @@ function toggleFav(id) {
   }
 
   function tryUnlockPassword() {
-    /* Không còn bắt nhập pass — giữ hàm để tránh lỗi listener cũ */
+    /* Không còn bắt nhập pass  -  giữ hàm để tránh lỗi listener cũ */
     return;
   }
 
@@ -6032,7 +6032,7 @@ function toggleFav(id) {
       return;
     }
 
-    /* ===== VI: Shopee theo từng bot (shopeeLink) — không còn link mặc định ===== */
+    /* ===== VI: Shopee theo từng bot (shopeeLink)  -  không còn link mặc định ===== */
     if (kofiWrap) kofiWrap.classList.remove("show");
     if (step2El) step2El.style.display = "";
     if (step2Label) step2Label.style.display = "";
@@ -6116,7 +6116,7 @@ function toggleFav(id) {
       var list = document.getElementById("platformList");
       var target = list || step2;
       if (!modalBox || !target) return;
-      /* Chỉ cuộn khi đã unlock (hoặc force) — giúp mobile thấy link dưới khung NSFW */
+      /* Chỉ cuộn khi đã unlock (hoặc force)  -  giúp mobile thấy link dưới khung NSFW */
       requestAnimationFrame(function () {
         setTimeout(function () {
           try {
@@ -6450,7 +6450,6 @@ function toggleFav(id) {
         "<summary>Cách Mei dùng AI (ChatGPT &amp; Gemini)</summary>" +
         "<div class=\"fold-body\">" +
         "<p>- Mei chỉ dùng <strong>ChatGPT</strong> và <strong>Gemini</strong> <em>sau khi đã hoàn thành Backstory</em> - chủ yếu để <strong>trau chuốt từ ngữ và văn phong</strong>, giúp câu chữ mượt hơn, không phải để AI “viết hộ” toàn bộ bot.</p>" +
-        "<p>- Từ 2023, Mei đã ưu tiên <strong>world-building chi tiết</strong> (từng phát triển bot theo phong cách tiểu thuyết (Novel) vì đó là nhu cầu cá nhân của Mei). Mỗi Bot được phân chia rõ ràng: Mô tả, Quá khứ, Highlights, Backstory, Lore, Lệnh, Open scene. <em>(Lưu ý: Sẽ bỏ bớt 1-2 mục khi Bot là nhân vật trong Open World).</em> Đây là khung Prompt của riêng Mei tự tạo qua nhiều kinh nghiệm tự đúc kết cho bản thân. Cam kết không tham khảo từ AI hay Creator nào khác.</p>" +
         "<p><strong>- Nội dung NSFW / 18+:</strong> Mei <strong>tự tay viết toàn bộ</strong>. Không phải không có AI hỗ trợ viết cảnh 18+, nhưng Mei luôn tự viết để luôn giữ đúng tính cách, giọng nói, bối cảnh, ranh giới nhân vật. Đặc biệt là Mei thích <strong>thô và trần tục</strong>. Kèm theo đó là những thể loại <em>nặng đô</em> hơn như <strong>BDSM / Loạn luân / Kink / Taboo</strong> - vốn không phải AI nào cũng có thể đáp ứng.</p>" +
         "<p>- Mei cam kết prompt có lặp từ nhưng <strong>không lặp từ bừa bãi</strong> - nhằm trải nghiệm nhập vai sâu và tốt nhất cho người dùng.</p>" +
         "</div></details>" +
@@ -6491,7 +6490,6 @@ function toggleFav(id) {
         "<summary>How Mei uses AI (ChatGPT &amp; Gemini)</summary>" +
         "<div class=\"fold-body\">" +
         "<p>- Mei only uses <strong>ChatGPT</strong> and <strong>Gemini</strong> <em>after the backstory is complete</em> - mainly to <strong>polish wording and writing style</strong>, not to let AI write the entire bot.</p>" +
-        "<p>- Since 2023, Mei has prioritized detailed <strong>world-building</strong> (including novel-style bots for personal preference). Each bot is structured clearly: Description, Past, Highlights, Backstory, Lore, Commands, Open scene. <em>(Note: 1-2 sections may be omitted for characters inside an Open World.)</em> This prompt framework was built by Mei from personal experience over time. Mei does not copy prompt systems from AI tools or other creators.</p>" +
         "<p><strong>- NSFW / 18+ content:</strong> Mei <strong>writes all of it by hand</strong>. AI can assist with 18+ scenes, but Mei always writes them personally to keep personality, voice, setting, and boundaries accurate. Mei prefers <strong>raw and explicit</strong> tone, including heavier themes such as <strong>BDSM / Incest / Kink / Taboo</strong> - which not every AI can handle well.</p>" +
         "<p>- Mei allows some word repetition in prompts but <strong>never careless spam</strong> - for deeper, better roleplay for users.</p>" +
         "</div></details>" +
@@ -7094,7 +7092,6 @@ function toggleFav(id) {
           '<li>Link Bot được gửi riêng, bảo mật thông tin của bạn.</li>' +
           '<li>Bot đã hoàn chỉnh thì mới gửi mã chuyển khoản, không trả trước.</li>' +
           '<li>Sau khi giao dịch xong, nếu trong quá trình trải nghiệm có điểm nào chưa ưng ý, bạn cứ thoải mái nhắn Mei điều chỉnh lại nhé.</li>' +
-          '<li>Minh bạch: Biết rõ phần nào do Mei tự tay viết và phần nào có sự hỗ trợ của AI.</li>' +
           '<li>Không chỉ là Plain Text đơn thuần, có thể order thêm các yêu cầu về mã code giao diện (HTML, CSS...)</li>' +
           '<li>Có quyền nhờ Mei chụp / gửi bản đang làm dở để biết tiến độ hoàn thành tới đâu.</li>' +
           '<li>Được setup profile user miễn phí.</li>' +
@@ -7113,7 +7110,7 @@ function toggleFav(id) {
           '<ul>' +
           '<li>Khi bạn dưới 18 tuổi mà yêu cầu nội dung NSFW.</li>' +
           '<li><strong>Bot dựa trên người thật (RPF):</strong> Mei từ chối tạo bot mô phỏng idol, người nổi tiếng, KOLs hoặc bất kỳ cá nhân có thật nào ngoài đời.</li>' +
-          '<li><strong>OpenWorld:</strong> Hiện tại Mei không nhận commission OpenWorld.</li>' +
+          '<li><strong>OpenWorld.</strong></li>' +
           '<li>Bot từ những tác phẩm có thật mà Mei không biết.</li>' +
           '<li>Thể loại <strong>Game</strong> và <strong>Tu tiên</strong>: Mei chưa đủ kinh nghiệm và vốn từ để truyền tải đúng chất. Khi Mei đã tự tin hơn Mei sẽ mở nhận đơn.</li>' +
           '<li><strong>Nội dung máu me / giết người quá nặng.</strong></li>' +
@@ -7184,7 +7181,6 @@ function toggleFav(id) {
           '<li>Your bot link is sent to you directly and your personal information stays confidential.</li>' +
           '<li>Payment details are only sent once the bot is complete - no upfront payment.</li>' +
           '<li>After the transaction, if anything feels off while you experience the bot, feel free to message Mei for adjustments.</li>' +
-          '<li>Transparency: you’ll know exactly which parts Mei wrote by hand and which parts had AI assistance.</li>' +
           '<li>Not just plain text - you can also order interface code (HTML, CSS…).</li>' +
           '<li>You may ask Mei to share a screenshot / draft of work in progress to see how far along it is.</li>' +
           '<li>Free user profile setup.</li>' +
@@ -7197,18 +7193,13 @@ function toggleFav(id) {
           '<li>Under 20,000 tokens: <strong>$2-4</strong></li>' +
           '<li>20,000 - 50,000 tokens: <strong>$4-7</strong></li>' +
           '<li>Over 50,000 tokens: <strong>from $7</strong> depending on complexity.</li>' +
-          '</ul>' +
-          '<h4>🔒 Public vs Private</h4>' +
-          '<ul>' +
-          '<li><strong>Public:</strong> The prices above apply as-is.</li>' +
-          '<li><strong>Private (only for you):</strong><strong> +$2</strong> fee on top of the price above.</li>' +
-          '</ul>' },
+          '</ul>',
         { title: '🚫 Not accepted', body:
           '<h4>🚫 Mei does NOT take</h4>' +
           '<ul>' +
           '<li>When you are under 18 and request NSFW content.</li>' +
           '<li><strong>Real Person Bots (RPF):</strong> Mei declines to create bots imitating idols, celebrities, KOLs, or any real-life individual.</li>' +
-          '<li><strong>OpenWorld:</strong> Mei currently does not take OpenWorld commissions.</li>' +
+          '<li><strong>OpenWorld.</strong></li>' +
           '<li>Bots based on existing works that Mei doesn’t know.</li>' +
           '<li><strong>Game</strong> genres: Mei does not yet have enough experience or vocabulary to carry the tone properly. Orders will open when Mei is more confident.</li>' +
           '<li><strong>Extreme gore / murder-heavy content.</strong></li>' +
@@ -7280,7 +7271,7 @@ function toggleFav(id) {
       return (
         '<div class="brief-builder" id="briefBuilder">' +
         '<h3>💰 Ước tính giá &amp; Soạn Brief gửi Mei</h3>' +
-        '<p class="brief-note"><strong>Note:</strong> Brief chỉ là bản sơ lược để mở đầu. Khi trao đổi, Mei sẽ hỏi thêm vài câu để nắm rõ ý tưởng, vibe và chi tiết bạn muốn — cứ yên tâm nhé 🍒</p>' +
+        '<p class="brief-note"><strong>Note:</strong> Brief chỉ là bản sơ lược để mở đầu. Khi trao đổi, Mei sẽ hỏi thêm vài câu để nắm rõ ý tưởng, vibe và chi tiết bạn muốn  -  cứ yên tâm nhé 🍒</p>' +
         '<div class="brief-form">' +
         '<div><div class="brief-label">1. Loại dự án</div><div class="brief-pills" data-brief="type">' +
         '<button type="button" class="brief-pill active" data-v="oc">Bot lẻ (OC)</button>' +
@@ -7320,7 +7311,7 @@ function toggleFav(id) {
     return (
       '<div class="brief-builder" id="briefBuilder">' +
       '<h3>💰 Price estimate &amp; Brief for Mei</h3>' +
-      '<p class="brief-note"><strong>Note:</strong> This brief is only a starting outline. While chatting, Mei will ask a few more questions to understand your idea, vibe, and the details you want — no pressure at all 🍒</p>' +
+      '<p class="brief-note"><strong>Note:</strong> This brief is only a starting outline. While chatting, Mei will ask a few more questions to understand your idea, vibe, and the details you want  -  no pressure at all 🍒</p>' +
       '<div class="brief-form">' +
       '<div><div class="brief-label">1. Project type</div><div class="brief-pills" data-brief="type">' +
       '<button type="button" class="brief-pill active" data-v="oc">Single bot (OC)</button>' +
@@ -7403,8 +7394,8 @@ function toggleFav(id) {
       if (wrap) wrap.style.display = "";
       if (clank) {
         if (labelEl) labelEl.textContent = vi
-          ? "2. Độ sâu (ký tự — Clank tối đa 25.000)"
-          : "2. Depth (chars — Clank max 25,000)";
+          ? "2. Độ sâu (ký tự  -  Clank tối đa 25.000)"
+          : "2. Depth (chars  -  Clank max 25,000)";
         var c1 = (cur === "ck" || cur === "s") ? " active" : "";
         var c2 = (cur === "cl" || cur === "m") ? " active" : "";
         if (!c1 && !c2) c1 = " active";
@@ -7458,7 +7449,7 @@ function toggleFav(id) {
       var platNote = (document.getElementById("briefPlatNote") || {}).value || "";
       var platDisplay = state.plat;
       if ((state.plat === "Khác" || state.plat === "Other") && platNote.trim()) {
-        platDisplay = state.plat + " — " + platNote.trim();
+        platDisplay = state.plat + "  -  " + platNote.trim();
       }
 
       var price = "", time = "", typeLabel = "", tokenLabel = "";
@@ -7485,7 +7476,7 @@ function toggleFav(id) {
         price = vi ? "Không báo giá theo token" : "No token-based price";
         time = vi
           ? "Mei viết tự do theo plot, không ràng buộc độ dài / số token. Giá sẽ trao đổi riêng nếu cần."
-          : "Mei writes freely based on the plot — no length/token requirement. Price discussed separately if needed.";
+          : "Mei writes freely based on the plot  -  no length/token requirement. Price discussed separately if needed.";
       } else if (state.token === "ck" || state.token === "cl") {
         /* ClankWorld: giới hạn 25.000 ký tự ≈ dưới 10K token → luôn mức giá thấp nhất */
         typeLabel = vi ? "Bot lẻ (OC)" : "Single bot (OC)";
@@ -7542,11 +7533,11 @@ function toggleFav(id) {
         ];
         if (html && htmlNote.trim()) lines.push("• Chi tiết UI: " + htmlNote.trim());
         if (isCanon) {
-          lines.push("• Giá: Chưa chốt — vui lòng liên hệ Mei để check tác phẩm đã biết/nghiên cứu chưa trước khi báo giá.");
+          lines.push("• Giá: Chưa chốt  -  vui lòng liên hệ Mei để check tác phẩm đã biết/nghiên cứu chưa trước khi báo giá.");
           lines.push("• Ghi chú thời gian: " + time);
         } else if (isFreeToken) {
           lines.push("• Độ sâu token: Tự do (không ràng buộc độ dài)");
-          lines.push("• Giá: Không báo giá theo token — trao đổi riêng nếu cần.");
+          lines.push("• Giá: Không báo giá theo token  -  trao đổi riêng nếu cần.");
           lines.push("• Ghi chú: " + time);
         } else {
           lines.push("• Ước tính tham khảo: " + price);
@@ -7572,11 +7563,11 @@ function toggleFav(id) {
         ];
         if (html && htmlNote.trim()) lines.push("• UI details: " + htmlNote.trim());
         if (isCanon) {
-          lines.push("• Price: Not fixed yet — please contact Mei to check if this work is already known/researched before a quote.");
+          lines.push("• Price: Not fixed yet  -  please contact Mei to check if this work is already known/researched before a quote.");
           lines.push("• Note: " + time);
         } else if (isFreeToken) {
           lines.push("• Token depth: Flexible (no length requirement)");
-          lines.push("• Price: No token-based quote — discuss separately if needed.");
+          lines.push("• Price: No token-based quote  -  discuss separately if needed.");
           lines.push("• Note: " + time);
         } else {
           lines.push("• Reference estimate: " + price);
@@ -8128,7 +8119,7 @@ function toggleFav(id) {
     var gotLive = false;
     function showCount(n) {
       if (!countEl) return;
-      if (n == null || n === undefined) { countEl.textContent = "—"; return; }
+      if (n == null || n === undefined) { countEl.textContent = " - "; return; }
       var total = (typeof n === "number" ? n : 0) + VIEW_BASE;
       countEl.textContent = total.toLocaleString("en-US");
       try { localStorage.setItem(CACHE, String(total)); } catch (e) {}
@@ -8140,7 +8131,7 @@ function toggleFav(id) {
     /* Firebase im quá lâu / bị từ chối đọc: đừng để "…" mãi */
     function giveUpWaiting() {
       if (gotLive || !countEl) return;
-      if (countEl.textContent === "…") countEl.textContent = "—";
+      if (countEl.textContent === "…") countEl.textContent = " - ";
     }
     setTimeout(giveUpWaiting, 8000);
 
@@ -8206,7 +8197,7 @@ function toggleFav(id) {
     window.__meiUpdateVisitLabel = setLabel;
   })();
 
-  /* Pure random bot — only updates hero panel; detail btn scrolls to list */
+  /* Pure random bot  -  only updates hero panel; detail btn scrolls to list */
   (function setupRandomBot() {
     var btn = document.getElementById("randomBotBtn");
     var meetBtn = document.getElementById("heroMeetBtn");
@@ -8249,8 +8240,8 @@ function toggleFav(id) {
       var hookEl = document.getElementById("heroFeatureHook");
       var cover = document.getElementById("heroFeatureCover");
       if (!bot) return;
-      if (nameEl) nameEl.textContent = bot.name || "—";
-      if (typeEl) typeEl.textContent = bot.type || "—";
+      if (nameEl) nameEl.textContent = bot.name || " - ";
+      if (typeEl) typeEl.textContent = bot.type || " - ";
       if (hookEl) hookEl.textContent = stripHook(bot.hook);
       if (cover) {
         if (bot.avatar) {
@@ -8324,7 +8315,7 @@ function toggleFav(id) {
     if (btn) {
       btn.addEventListener("click", function () {
         if (window.playClick) window.playClick("pop");
-        roll(); /* only panel — no list jump */
+        roll(); /* only panel  -  no list jump */
       });
     }
     if (meetBtn) {
