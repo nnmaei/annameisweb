@@ -8216,6 +8216,7 @@ function toggleFav(id) {
           '<h4>⏱️ Thời gian hoàn thành</h4>' +
           '<ul>' +
           '<li><strong>Bot lẻ:</strong> khoảng <strong>3-5 ngày</strong>, trễ nhất <strong>7 ngày</strong> tùy mức độ phức tạp - Đây là thời gian cố định Mei luôn tuân thủ!</li>' +
+          '<li><strong>Bot NP (nhiều nhân vật):</strong> thời gian hoàn thành sẽ <strong>tăng thêm</strong> tùy theo số lượng nhân vật.</li>' +
           '<li><strong>Bot từ tác phẩm có thật:</strong> khoảng <strong>7-14 ngày</strong>, không hơn <strong>2 tuần</strong> vì Mei cần dành vài ngày để cày lại và nghiên cứu sâu hơn trước khi tạo Bot.</li>' +
           '</ul>' },
         { title: '✨ Quyền lợi', body:
@@ -8231,6 +8232,7 @@ function toggleFav(id) {
           '<li>Không chỉ là Plain Text đơn thuần, có thể order thêm các yêu cầu về mã code giao diện (HTML, CSS...)</li>' +
           '<li>Có quyền nhờ Mei chụp / gửi bản đang làm dở để biết tiến độ hoàn thành tới đâu.</li>' +
           '<li>Được setup profile user miễn phí.</li>' +
+          '<li>Đặt <strong>Bot NP</strong> (nhiều nhân vật) vẫn được hưởng đầy đủ các quyền lợi trên, giá chỉ tính theo lượng Tokens, không phụ thu thêm theo số lượng nhân vật.</li>' +
           '</ul>' },
         { title: '💲 Giá', body:
           '<h4>💲 Giá (Tính theo lượng Tokens)</h4>' +
@@ -8300,11 +8302,13 @@ function toggleFav(id) {
           '<h4>🤖 Bot</h4>' +
           '<ul>' +
           '<li>Mei accepts most genres: <strong>BG / BL / GL / NP</strong>… themes like <strong>Psychological / Horror / Detective</strong>… as well as heavier tags like <strong>Kink / Taboo / BDSM / Incest / NTR / Dirty talk</strong>…</li>' +
+          '<li><strong>NP bots are accepted</strong> (multiple characters): pricing is still based on token count only, with no extra fee for the number of characters.</li>' +
           '<li>The more detailed your plot, the more carefully Mei builds - and Mei will also help expand the details so they stay logical and engaging.</li>' +
           '</ul>' +
           '<h4>⏱️ Turnaround time</h4>' +
           '<ul>' +
           '<li><strong>Single bot:</strong> about <strong>3-5 days</strong>, at latest <strong>7 days</strong> depending on complexity - this is a fixed timeframe Mei always follows!</li>' +
+          '<li><strong>NP bots (multiple characters):</strong> the turnaround time <strong>increases</strong> depending on the number of characters.</li>' +
           '<li><strong>Bots based on existing works:</strong> about <strong>7-14 days</strong>, no more than <strong>2 weeks</strong>, because Mei needs a few days to re-study and research before building.</li>' +
           '</ul>' },
         { title: '✨ Benefits', body:
@@ -8320,6 +8324,7 @@ function toggleFav(id) {
           '<li>Not just plain text - you can also order interface code (HTML, CSS…).</li>' +
           '<li>You may ask Mei to share a screenshot / draft of work in progress to see how far along it is.</li>' +
           '<li>Free user profile setup.</li>' +
+          '<li>Ordering an <strong>NP bot</strong> (multiple characters) still includes every benefit above, and the price is based on token count only.</li>' +
           '</ul>' },
         { title: '💲 Price', body:
           '<h4>💲 Price (based on token count)</h4>' +
@@ -8408,12 +8413,6 @@ function toggleFav(id) {
     var reqPanel =
       '<div class="comm-sub-panel' + (commSubTab === "request" ? " active" : "") + '" id="commSubPanelFree" role="tabpanel" data-comm-subpanel="request"' + (commSubTab === "request" ? "" : " hidden") + ">" +
       '<div class="comm-block" id="commRequestBlock">' + request + "</div>" +
-      '<div class="comm-switch-hint">' +
-      '<span>' + (vi
-        ? "Muốn đặt viết riêng theo plot, bảo mật Private hoặc cam kết deadline?"
-        : "Want a custom plot, Private mode, or a guaranteed 3-7 day deadline?") + "</span>" +
-      '<button type="button" class="comm-jump-btn primary" data-switch-comm-sub="commission">💼 ' + (vi ? "Xem Commission (Trả phí)" : "View Commission (Paid)") + "</button>" +
-      "</div>" +
       '<div class="comm-thanks">' + thanks + "</div>" +
       "</div>";
 
