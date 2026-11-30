@@ -3108,30 +3108,22 @@
       opacity: 0.34;
       filter: saturate(0.9) brightness(0.7);
     }
-    /* Light theme: softer so cream UI still readable */
+    /* Light theme: keep sakura petals clearly visible without muddy grey haze */
     body:not(.theme-dark) .sakura-bg video {
-      opacity: 0.18;
-      filter: saturate(0.85) brightness(1.05);
+      opacity: 0.56;
+      filter: saturate(1.04) brightness(1.04);
     }
     .sakura-bg::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(245,235,230,0.55) 0%, rgba(245,235,230,0.25) 40%, rgba(245,235,230,0.5) 100%);
+      background: linear-gradient(180deg, rgba(255,248,244,0.14) 0%, rgba(255,248,244,0.02) 45%, rgba(255,248,244,0.14) 100%);
       pointer-events: none;
-    }
-    body.theme-dark .sakura-bg::after {
-      background: linear-gradient(180deg, rgba(28,22,22,0.55) 0%, rgba(28,22,22,0.35) 45%, rgba(28,22,22,0.65) 100%);
-    }
-    body.reduce-motion .sakura-bg { display: none !important; }
-
-    /* Lớp phủ video sakura: giảm bớt để video nhìn rõ hơn (tăng số alpha nếu thấy loạn mắt) */
-    .sakura-bg::after {
-      background: linear-gradient(180deg, rgba(245,235,230,0.26) 0%, rgba(245,235,230,0.06) 40%, rgba(245,235,230,0.24) 100%);
     }
     body.theme-dark .sakura-bg::after {
       background: linear-gradient(180deg, rgba(28,22,22,0.28) 0%, rgba(28,22,22,0.12) 45%, rgba(28,22,22,0.36) 100%);
     }
+    body.reduce-motion .sakura-bg { display: none !important; }
 
     /* Popup Ko-fi (EN): nền hộp luôn sáng nên chữ phải đậm ở dark theme */
     body.theme-dark .meet-kofi-text { color: #6b4a44; }
@@ -3182,6 +3174,457 @@
     body:has(#welcome:not(.hide)) .sakura-bg::after { opacity: 0.35; }
     /* ẩn mấy thứ nổi phía sau khi đang ở màn chọn ngôn ngữ */
     body:has(#welcome:not(.hide)) :is(.theme-fab, .float-dock, .deco) { visibility: hidden; }
+
+    /* ===== 2. WELCOME GREETING PILL & ENTRANCE CURTAIN ===== */
+    .welcome-greeting-pill {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+      margin: 0 auto 14px; padding: 6px 13px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600; color: #5b3b36;
+      background: rgba(196, 120, 114, 0.14);
+      border: 1px solid rgba(196, 120, 114, 0.28);
+    }
+    .welcome-greeting-pill .pill-sep { opacity: 0.45; }
+    body.theme-dark .welcome-greeting-pill {
+      color: #f4dcd6; background: rgba(224, 163, 156, 0.16); border-color: rgba(224, 163, 156, 0.3);
+    }
+
+    #entranceCurtain {
+      position: fixed; inset: 0; z-index: 1500;
+      pointer-events: none; visibility: hidden; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #entranceCurtain.active { visibility: visible; pointer-events: auto; }
+    #entranceCurtain.done { visibility: hidden; pointer-events: none; }
+    .curtain-half {
+      position: absolute; top: 0; bottom: 0; width: 50%; overflow: visible;
+      background: linear-gradient(160deg, #322826 0%, #221b19 60%, #191413 100%);
+      transition: transform 0.78s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+    }
+    body:not(.theme-dark) .curtain-half {
+      background: linear-gradient(160deg, #f3dfd7 0%, #e5c3ba 60%, #d8aba2 100%);
+    }
+    .curtain-left { left: 0; border-right: 1px solid rgba(255, 220, 210, 0.14); }
+    .curtain-right { right: 0; border-left: 1px solid rgba(255, 220, 210, 0.14); }
+    #entranceCurtain.split .curtain-left { transform: translateX(-102%); }
+    #entranceCurtain.split .curtain-right { transform: translateX(102%); }
+    .curtain-bow-half {
+      position: absolute; top: 50%; z-index: 3;
+      width: 96px; height: 140px; pointer-events: none;
+      filter: drop-shadow(0 10px 22px rgba(24, 5, 9, 0.45));
+      opacity: 1;
+      will-change: transform, opacity;
+    }
+    .curtain-bow-half svg { display: block; width: 100%; height: 100%; }
+    .bow-left {
+      right: 0;
+      transform-origin: 92% 38%;
+      transform: translateY(-50%) scale(1);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.54s ease 0.24s;
+    }
+    .bow-right {
+      left: 0;
+      transform-origin: 8% 38%;
+      transform: translateY(-50%) scale(1);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.54s ease 0.24s;
+    }
+    #entranceCurtain.active .bow-left,
+    #entranceCurtain.active .bow-right {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+    #entranceCurtain.split .bow-left {
+      opacity: 0;
+      transform: translate(-14px, calc(-50% + 14px)) rotate(-18deg) scale(0.95);
+    }
+    #entranceCurtain.split .bow-right {
+      opacity: 0;
+      transform: translate(14px, calc(-50% + 14px)) rotate(18deg) scale(0.95);
+    }
+    .curtain-stamp {
+      position: relative; z-index: 2;
+      margin-top: 190px;
+      padding: 12px 22px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em;
+      color: #faf4f0; background: rgba(48, 40, 38, 0.92);
+      border: 1px solid rgba(224, 163, 156, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transform: scale(1); opacity: 1;
+      transition: opacity 0.35s ease 0.08s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body:not(.theme-dark) .curtain-stamp {
+      color: #3a2a27; background: rgba(255, 248, 243, 0.95);
+    }
+    #entranceCurtain.active .curtain-stamp { opacity: 1; transform: scale(1); }
+    #entranceCurtain.split .curtain-stamp { opacity: 0; transform: scale(1.06); }
+
+    @keyframes staggerRise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .wrap.entrance-stagger #botsHeroWrap,
+    .wrap.entrance-stagger #pageNav,
+    .wrap.entrance-stagger .toolbar,
+    .wrap.entrance-stagger #grid {
+      animation: staggerRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .wrap.entrance-stagger #botsHeroWrap { animation-delay: 0.18s; }
+    .wrap.entrance-stagger #pageNav { animation-delay: 0.26s; }
+    .wrap.entrance-stagger .toolbar { animation-delay: 0.34s; }
+    .wrap.entrance-stagger #grid { animation-delay: 0.42s; }
+    body.reduce-motion #entranceCurtain { display: none !important; }
+    body.reduce-motion .wrap.entrance-stagger * { animation: none !important; }
+
+    /* Kudos Cheer Button */
+    .kudos-wrap {
+      margin-top: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .kudos-wrap.hero-kudos {
+      margin-top: 12px;
+      align-items: flex-start;
+    }
+    .kudos-btn {
+      position: relative; overflow: visible;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 999px;
+      border: 1px solid rgba(196, 120, 114, 0.42);
+      background: linear-gradient(160deg, rgba(255, 248, 243, 0.94), rgba(244, 224, 218, 0.92));
+      color: #4b312d; font-family: var(--font-body); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 0 rgba(120, 65, 58, 0.18), 0 8px 18px rgba(0,0,0,0.08);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    body.theme-dark .kudos-btn {
+      background: linear-gradient(160deg, rgba(64, 52, 49, 0.96), rgba(48, 39, 37, 0.96));
+      color: #faf4f0; border-color: rgba(224, 163, 156, 0.36);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0,0,0,0.22);
+    }
+    .kudos-btn:hover { transform: translateY(-2px); }
+    .kudos-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
+    @keyframes kudosPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.12); }
+      70% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+    .kudos-btn.popping { animation: kudosPop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .kudos-count {
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(196, 120, 114, 0.18); font-weight: 700; font-size: 12px;
+    }
+    @keyframes kudosParticleFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -40px))) scale(1.25); }
+    }
+    .kudos-particle {
+      position: absolute; left: 50%; top: 50%; pointer-events: none;
+      font-size: 15px; z-index: 5;
+      animation: kudosParticleFly 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .kudos-milestone {
+      font-size: 12px; font-weight: 600; color: #5b2824;
+      opacity: 0; transform: translateY(4px); max-height: 0; overflow: hidden;
+      transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.25s ease;
+    }
+    body.theme-dark .kudos-milestone { color: var(--accent); }
+    .kudos-milestone.show { opacity: 1; transform: translateY(0); max-height: 48px; }
+
+    /* ===== LOGICAL 4-TAB ENHANCEMENTS ===== */
+    .filter-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 10px; margin-bottom: 10px;
+    }
+    .filter-pills-group {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    }
+    .filter-mini-seg {
+      display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line);
+      border-radius: 999px; overflow: hidden; background: var(--bg-input);
+    }
+    .filter-mini-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 11px; font-size: 11.5px; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer; transition: background 0.15s, color 0.15s;
+    }
+    .filter-mini-btn:hover:not(.active) { color: var(--ink); }
+    .filter-mini-btn.active {
+      background: linear-gradient(160deg, #b3625d, #934642); color: #fffaf7;
+    }
+    .filter-select {
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--bg-input); color: var(--ink);
+      padding: 6px 12px; font-size: 11.5px; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer; outline: none;
+    }
+    .filter-select:focus { border-color: var(--accent); }
+    .cross-tab-hint {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-top: 10px; padding: 8px 12px; border-radius: 12px;
+      background: rgba(196, 120, 114, 0.08); border: 1px dashed rgba(196, 120, 114, 0.3);
+      font-size: 12px; color: var(--muted);
+    }
+    .cross-tab-link {
+      border: none; background: rgba(196, 120, 114, 0.18); color: var(--ink);
+      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer; transition: transform 0.12s, background 0.15s;
+    }
+    .cross-tab-link:hover { background: rgba(196, 120, 114, 0.3); transform: translateY(-1px); }
+
+    .meet-modal-links {
+      margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(240,232,228,0.14);
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    }
+    .meet-link-chip {
+      border: 1px solid rgba(240,232,228,0.22); background: rgba(255,255,255,0.06);
+      color: #f0e8e4; padding: 7px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 500; font-family: var(--font-body);
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .meet-link-chip:hover {
+      background: rgba(224,163,156,0.2); border-color: rgba(224,163,156,0.45);
+    }
+
+    /* Tab 2 Guide & Quick Commands */
+    .cmd-section-wrap { max-width: 640px; margin: 0 auto 18px; }
+    .cmd-guide-box {
+      background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow);
+      margin-bottom: 16px; text-align: left;
+    }
+    .cmd-guide-box h3 {
+      margin: 0 0 10px; font-family: var(--font-display); font-size: 22px; font-style: italic;
+      color: var(--ink);
+    }
+    .cmd-guide-steps {
+      margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65; color: var(--muted);
+    }
+    .cmd-guide-steps li { margin-bottom: 6px; }
+    .cmd-guide-steps strong { color: var(--ink); }
+    .quick-cmd-card {
+      background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .quick-cmd-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .quick-cmd-head h3 {
+      margin: 0; font-family: var(--font-display); font-size: 22px; font-style: italic;
+      color: var(--ink);
+    }
+    .quick-cmd-sub { font-size: 12px; color: var(--muted); }
+    .quick-cmd-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;
+    }
+    .quick-cmd-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px;
+      background: var(--bg-input); border: 1px solid var(--line);
+    }
+    .quick-cmd-info { min-width: 0; text-align: left; }
+    .quick-cmd-code {
+      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 2px;
+    }
+    .quick-cmd-title { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .quick-cmd-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .quick-copy-btn {
+      flex-shrink: 0; border: 1px solid var(--line);
+      background: linear-gradient(160deg, #b3625d, #934642); color: #fffaf7;
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer; transition: transform 0.12s;
+    }
+    .quick-copy-btn:active { transform: scale(0.95); }
+    .cmd-list-heading {
+      max-width: 640px; margin: 0 auto 10px; font-size: 13px; font-weight: 700;
+      color: var(--muted); text-align: left; letter-spacing: 0.02em;
+    }
+    .cmd-badge {
+      display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 2px 8px; border-radius: 999px;
+      background: rgba(196, 120, 114, 0.16); color: var(--accent); margin-bottom: 5px;
+    }
+
+    /* Tab 3 Status Banner & Comparison */
+    .comm-status-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 14px 18px; margin-bottom: 16px; border-radius: 16px;
+      background: var(--bg-card); border: 1px solid rgba(90, 150, 110, 0.35);
+      box-shadow: var(--shadow); text-align: left;
+    }
+    .comm-status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(70, 145, 95, 0.16); color: #2b6b3e; margin-bottom: 4px;
+    }
+    body.theme-dark .comm-status-pill {
+      background: rgba(110, 200, 140, 0.18); color: #9ce6b3;
+    }
+    .comm-status-meta { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .comm-status-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .comm-jump-btn {
+      border: 1px solid var(--line); background: var(--bg-input); color: var(--ink);
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer; transition: transform 0.12s, border-color 0.15s;
+    }
+    .comm-jump-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .comm-jump-btn.primary {
+      background: linear-gradient(160deg, #b3625d, #934642); color: #fffaf7; border-color: transparent;
+    }
+    .comm-sub-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+    .comm-sub-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      padding: 15px 18px;
+      min-height: 68px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--bg-card);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      box-shadow: 0 4px 0 rgba(80, 45, 40, 0.12), var(--shadow);
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.16s ease;
+    }
+    .comm-sub-btn:hover:not(.active) {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .comm-sub-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(80, 45, 40, 0.16);
+    }
+    .comm-sub-btn.active {
+      background: linear-gradient(155deg, #c47872 0%, #9b4d48 100%);
+      color: #fffaf7;
+      border-color: transparent;
+      box-shadow: 0 5px 0 rgba(105, 42, 38, 0.32), 0 12px 24px rgba(155, 77, 72, 0.24);
+    }
+    body.theme-dark .comm-sub-btn {
+      background: rgba(48, 40, 38, 0.96);
+      color: #faf4f0;
+      border-color: rgba(255, 230, 220, 0.2);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+    body.theme-dark .comm-sub-btn.active {
+      background: linear-gradient(155deg, #d8968f 0%, #b56c66 100%);
+      color: #1a1614;
+      border-color: transparent;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.42), 0 12px 24px rgba(216, 150, 143, 0.22);
+    }
+    .comm-sub-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .comm-sub-desc {
+      font-size: 12px;
+      line-height: 1.4;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+    .comm-sub-panel {
+      display: none;
+    }
+    .comm-sub-panel.active {
+      display: block;
+      animation: commPanelIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes commPanelIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .comm-switch-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(196, 120, 114, 0.1);
+      border: 1px dashed rgba(196, 120, 114, 0.35);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    body.theme-dark .comm-switch-hint {
+      background: rgba(224, 163, 156, 0.1);
+      border-color: rgba(224, 163, 156, 0.32);
+      color: #f5ebe6;
+    }
+    @media (max-width: 520px) {
+      .comm-sub-nav { gap: 8px; }
+      .comm-sub-btn { padding: 11px 11px; min-height: 58px; border-radius: 14px; }
+      .comm-sub-title { font-size: clamp(12px, 3.25vw, 13.5px); white-space: nowrap; }
+      .comm-sub-desc { font-size: 11px; }
+    }
+    .brief-steps-hint {
+      font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 4px; text-align: left;
+    }
+
+    /* Tab 4 FAQ Jump Buttons & Comment Categorization */
+    .faq-jump-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-top: 6px; padding: 5px 11px; border-radius: 999px;
+      border: 1px solid rgba(196, 120, 114, 0.35);
+      background: rgba(196, 120, 114, 0.12); color: var(--ink);
+      font-size: 12px; font-weight: 600; font-family: var(--font-body);
+      cursor: pointer; transition: background 0.15s, transform 0.12s;
+    }
+    .faq-jump-btn:hover { background: rgba(196, 120, 114, 0.24); transform: translateY(-1px); }
+    body.theme-dark .faq-jump-btn {
+      color: #f8ebe6; border-color: rgba(224, 163, 156, 0.38); background: rgba(224, 163, 156, 0.16);
+    }
+    .yt-topic-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px;
+    }
+    .yt-topic-chip {
+      border: 1px solid var(--line); background: var(--bg-input); color: var(--muted);
+      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer; transition: 0.15s;
+    }
+    .yt-topic-chip.active {
+      background: linear-gradient(160deg, #b3625d, #934642); color: #fffaf7; border-color: transparent;
+    }
+    .yt-bot-select {
+      width: 100%; margin-bottom: 8px; padding: 7px 10px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg-input); color: var(--ink);
+      font-family: var(--font-body); font-size: 12.5px; outline: none;
+    }
+    .yt-bot-select:focus { border-color: var(--accent); }
+    .yt-filter-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    .yt-filter-chip {
+      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      font-family: var(--font-body); cursor: pointer;
+    }
+    .yt-filter-chip.active {
+      background: rgba(196, 120, 114, 0.18); color: var(--ink); border-color: var(--accent);
+    }
+    .yt-badge {
+      display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(196, 120, 114, 0.14); color: var(--ink);
+    }
+    .yt-badge.report { background: rgba(180, 70, 70, 0.16); color: #9c3a3a; }
+    body.theme-dark .yt-badge.report { background: rgba(240, 130, 130, 0.2); color: #ffbcbc; }
+    .yt-badge.bot { background: rgba(120, 100, 95, 0.14); color: var(--muted); }
+    .policy-section.highlight { animation: highlightPulse 1.4s ease 2; }
 
   </style>
 </head>
@@ -3257,11 +3700,74 @@
         <button type="button" class="theme-btn active" data-theme="light" id="themeLightBtn">☀️ Light</button>
         <button type="button" class="theme-btn" data-theme="dark" id="themeDarkBtn">🌙 Dark</button>
       </div>
+      <div class="welcome-greeting-pill" id="welcomeGreetingPill" aria-live="polite"></div>
       <div class="lang-row">
         <button type="button" class="lang-btn vi" id="btnVi"><span class="flag">🇻🇳</span> Tiếng Việt</button>
         <button type="button" class="lang-btn" id="btnEn"><span class="flag">🇬🇧</span> English</button>
       </div>
     </div>
+  </div>
+
+  <div id="entranceCurtain" aria-hidden="true">
+    <div class="curtain-half curtain-left">
+      <div class="curtain-bow-half bow-left" id="curtainBowLeft" aria-hidden="true">
+        <svg width="96" height="140" viewBox="0 0 96 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wineTailL" x1="92" y1="56" x2="36" y2="132" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#611223"/>
+              <stop offset="52%" stop-color="#8b1d34"/>
+              <stop offset="100%" stop-color="#4e0c1a"/>
+            </linearGradient>
+            <linearGradient id="wineLoopL" x1="20" y1="14" x2="92" y2="66" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a82843"/>
+              <stop offset="48%" stop-color="#7c172c"/>
+              <stop offset="100%" stop-color="#530d1c"/>
+            </linearGradient>
+            <linearGradient id="wineKnotL" x1="75" y1="38" x2="96" y2="63" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#b42d49"/>
+              <stop offset="100%" stop-color="#6f1427"/>
+            </linearGradient>
+          </defs>
+          <path d="M90,56 C78,76 58,104 34,126 L54,116 L60,134 C74,110 86,82 95,62 Z" fill="url(#wineTailL)" stroke="rgba(247,208,214,0.4)" stroke-width="1.15" stroke-linejoin="round"/>
+          <path d="M87,64 C75,84 59,106 44,121" stroke="rgba(247,208,214,0.28)" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M94,45 C74,18 30,8 14,28 C4,42 14,68 42,68 C64,68 82,60 94,55 Z" fill="url(#wineLoopL)" stroke="rgba(247,208,214,0.44)" stroke-width="1.25" stroke-linejoin="round"/>
+          <path d="M92,49 C74,34 42,28 32,40 C26,48 38,58 58,56 C74,55 86,53 92,52 Z" fill="#460a17" opacity="0.72"/>
+          <path d="M86,43 C68,24 34,17 20,30" stroke="rgba(250,218,224,0.34)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M96,38 L84,38 C78,38 75,44 75,51 C75,58 78,63 84,63 L96,63 Z" fill="url(#wineKnotL)" stroke="rgba(247,208,214,0.45)" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M96,42 C87,42 82,45 81,50" stroke="rgba(250,218,224,0.38)" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="curtain-half curtain-right">
+      <div class="curtain-bow-half bow-right" id="curtainBowRight" aria-hidden="true">
+        <svg width="96" height="140" viewBox="96 0 96 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wineTailR" x1="100" y1="56" x2="156" y2="132" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#611223"/>
+              <stop offset="52%" stop-color="#8b1d34"/>
+              <stop offset="100%" stop-color="#4e0c1a"/>
+            </linearGradient>
+            <linearGradient id="wineLoopR" x1="172" y1="14" x2="100" y2="66" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a82843"/>
+              <stop offset="48%" stop-color="#7c172c"/>
+              <stop offset="100%" stop-color="#530d1c"/>
+            </linearGradient>
+            <linearGradient id="wineKnotR" x1="117" y1="38" x2="96" y2="63" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#b42d49"/>
+              <stop offset="100%" stop-color="#6f1427"/>
+            </linearGradient>
+          </defs>
+          <path d="M102,56 C114,76 134,104 158,126 L138,116 L132,134 C118,110 106,82 97,62 Z" fill="url(#wineTailR)" stroke="rgba(247,208,214,0.4)" stroke-width="1.15" stroke-linejoin="round"/>
+          <path d="M105,64 C117,84 133,106 148,121" stroke="rgba(247,208,214,0.28)" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M98,45 C118,18 162,8 178,28 C188,42 178,68 150,68 C128,68 110,60 98,55 Z" fill="url(#wineLoopR)" stroke="rgba(247,208,214,0.44)" stroke-width="1.25" stroke-linejoin="round"/>
+          <path d="M100,49 C118,34 150,28 160,40 C166,48 154,58 134,56 C118,55 106,53 100,52 Z" fill="#460a17" opacity="0.72"/>
+          <path d="M106,43 C124,24 158,17 172,30" stroke="rgba(250,218,224,0.34)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M96,38 L108,38 C114,38 117,44 117,51 C117,58 114,63 108,63 L96,63 Z" fill="url(#wineKnotR)" stroke="rgba(247,208,214,0.45)" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M96,42 C105,42 110,45 111,50" stroke="rgba(250,218,224,0.38)" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="curtain-stamp" id="curtainStamp"></div>
   </div>
 
   <div class="theme-fab" id="themeFab" aria-label="Theme">
@@ -3288,6 +3794,14 @@
           <button type="button" class="random-btn" id="randomBotBtn">🎲 Gieo quẻ</button>
           <button type="button" class="ghost-link" id="heroExploreBtn">Khám phá kho nhân vật →</button>
         </div>
+        <div class="kudos-wrap hero-kudos">
+          <button type="button" class="kudos-btn" id="kudosBtn">
+            <span aria-hidden="true">👏</span>
+            <span id="kudosLabel">Tiếp sức cho Mei</span>
+            <span class="kudos-count" id="kudosCount">0</span>
+          </button>
+          <div class="kudos-milestone" id="kudosMilestone" aria-live="polite"></div>
+        </div>
       </div>
       <aside class="hero-feature" id="heroFeature" aria-label="Random character">
         <div class="hero-feature-top">
@@ -3313,7 +3827,7 @@
 <nav class="page-nav" id="pageNav">
       <button type="button" class="page-tab active" data-page="bots" id="tabBots">🤖 Nhân vật</button>
       <button type="button" class="page-tab" data-page="commands" id="tabCommands">📜 Lệnh</button>
-      <button type="button" class="page-tab" data-page="commission" id="tabCommission">✨ Commision &amp; Request</button>
+      <button type="button" class="page-tab" data-page="commission" id="tabCommission">✨ Commission &amp; Request</button>
       <button type="button" class="page-tab" data-page="feedback" id="tabFeedback">💬 Q&A & Feedback</button>
     </nav>
 
@@ -3332,6 +3846,7 @@
             <div id="count" class="count"></div>
           </div>
         </div>
+        <div class="filter-controls" id="filterControls"></div>
         <div class="filters-wrap">
           <div id="filters" class="filters"></div>
         </div>
@@ -3353,6 +3868,9 @@
     </div>
 
     <div class="page-panel" id="page-commands">
+      <div class="cmd-section-wrap" id="cmdGuideBox"></div>
+      <div class="cmd-section-wrap" id="quickCmdSection"></div>
+      <div class="cmd-list-heading" id="cmdListHeading"></div>
       <div class="cmd-list" id="cmdList"></div>
     </div>
 
@@ -3463,6 +3981,7 @@
         <p class="modal-bot-name" id="meetBotName"></p>
         <div id="platformList"></div>
       </div>
+      <div class="meet-modal-links" id="meetModalLinks"></div>
     </div>
   </div>
 
@@ -3536,6 +4055,355 @@
       console.warn("Firebase init:", e);
       window.meiRtdb = null;
     }
+  </script>
+  <!-- Tiện ích (gộp từ lib/site-utils.js) -->
+  <script>
+  (function () {
+function getGreetingByHour(hour, lang = 'vi') {
+  const h = Number.isFinite(hour) ? ((Math.floor(hour) % 24) + 24) % 24 : 12;
+  const isEn = lang === 'en';
+
+  if (h >= 5 && h <= 11) {
+    return {
+      icon: '🌤️',
+      text: isEn ? 'Good morning' : 'Chào buổi sáng',
+    };
+  }
+  if (h >= 12 && h <= 17) {
+    return {
+      icon: '☀️',
+      text: isEn ? 'Good afternoon' : 'Chào buổi chiều',
+    };
+  }
+  if (h >= 18 && h <= 22) {
+    return {
+      icon: '🌙',
+      text: isEn ? 'Good evening' : 'Chào buổi tối',
+    };
+  }
+  return {
+    icon: '🦉',
+    text: isEn ? 'Late night vibes' : 'Cú đêm ghé chơi',
+  };
+}
+
+function formatVisitGreeting(hour, visitCount, lang = 'vi') {
+  const { icon, text } = getGreetingByHour(hour, lang);
+  const count = Math.max(1, Number.isFinite(visitCount) ? Math.floor(visitCount) : 1);
+  if (lang === 'en') {
+    return `${icon} ${text} · Visit #${count}`;
+  }
+  return `${icon} ${text} · Lần ghé #${count}`;
+}
+
+const KUDOS_MILESTONES = [
+  {
+    at: 10,
+    vi: '✨ Đạt mốc 10! Mei đã nhận được năng lượng tích cực rồi nè~',
+    en: '✨ 10 cheers! Mei received your positive energy~',
+  },
+  {
+    at: 25,
+    vi: '🍒 Mốc 25! Cảm ơn bạn đã cổ vũ Mei nhiệt tình quá trời!',
+    en: '🍒 25 cheers! Thank you so much for cheering Mei on!',
+  },
+  {
+    at: 50,
+    vi: '🔥 Mốc 50! Bạn chính thức là fan cứng tiếp sức cho Mei!',
+    en: '🔥 50 cheers! Official super-supporter unlocked!',
+  },
+  {
+    at: 100,
+    vi: '👑 Mốc 100! Quá đỉnh, chúc bạn RP thật nhiều kèo ngon!',
+    en: '👑 100 cheers! Legendary support - happy roleplaying!',
+  },
+  {
+    at: 200,
+    vi: '💫 Mốc 200! Tình yêu vô bờ bến luôn á trời ơi!',
+    en: '💫 200 cheers! Endless love and gratitude!',
+  },
+];
+
+function getKudosMilestone(count, lang = 'vi') {
+  const n = Math.floor(Number(count) || 0);
+  const found = KUDOS_MILESTONES.find((m) => m.at === n);
+  if (!found) return null;
+  return lang === 'en' ? found.en : found.vi;
+}
+
+/* ================================
+ * TAB 1: BOT FILTERING & SORTING
+ * ================================ */
+
+function isBotLocked(bot) {
+  if (!bot) return false;
+  const s = String(bot.status || '').toLowerCase();
+  if (s === 'fix' || s === 'remake' || bot.remaking) return true;
+  if (/^\s*(remake|fix)\s*$/i.test(String(bot.coverLabel || ''))) return true;
+  return false;
+}
+
+function isOpenWorldBot(bot) {
+  if (!bot) return false;
+  if (/open\s*world|openworld/i.test(String(bot.type || ''))) return true;
+  return Array.isArray(bot.tags) && bot.tags.some((t) => /open\s*world|openworld/i.test(String(t)));
+}
+
+function getBotPlatformKeys(bot) {
+  if (!bot || !Array.isArray(bot.platforms)) return [];
+  const keys = new Set();
+  bot.platforms.forEach((p) => {
+    if (!p || p.noLink || !p.url || p.url === '#') return;
+    const label = String(p.label || '').toLowerCase();
+    const url = String(p.url || '').toLowerCase();
+    if (label.includes('ggai') || url.includes('aistudio.google.com')) keys.add('ggai');
+    if (label.includes('tpchar') || url.includes('tpchar')) keys.add('tpchar');
+    if (label.includes('reverie') || url.includes('reverie.im')) keys.add('reverie');
+    if (label.includes('clank') || url.includes('clank.world')) keys.add('clank');
+    if (label.includes('janitor') || url.includes('janitorai.com')) keys.add('janitor');
+  });
+  return Array.from(keys);
+}
+
+function filterAndSortBots(bots, options = {}) {
+  const list = Array.isArray(bots) ? bots.slice() : [];
+  const {
+    query = '',
+    tag = 'All',
+    status = 'all',      // 'all' | 'playable'
+    category = 'all',    // 'all' | 'single' | 'openworld'
+    platform = 'all',    // 'all' | 'ggai' | 'tpchar' | 'reverie' | 'clank' | 'janitor'
+    sort = 'default',    // 'default' | 'likes' | 'az'
+    getLikes = (b) => Number(b?.likes || 0),
+  } = options;
+
+  const q = String(query || '').trim().toLowerCase();
+
+  let filtered = list.filter((bot) => {
+    if (!bot) return false;
+    if (q) {
+      const hay = [bot.name, bot.type, bot.hook, bot.id]
+        .concat(Array.isArray(bot.tags) ? bot.tags : [])
+        .join(' ')
+        .toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    if (tag && tag !== 'All') {
+      if (!Array.isArray(bot.tags) || !bot.tags.includes(tag)) return false;
+    }
+    if (status === 'playable' && isBotLocked(bot)) return false;
+    if (status === 'fix' && !isBotLocked(bot)) return false;
+    if (category === 'openworld' && !isOpenWorldBot(bot)) return false;
+    if (category === 'single' && isOpenWorldBot(bot)) return false;
+    if (platform && platform !== 'all') {
+      if (!getBotPlatformKeys(bot).includes(platform)) return false;
+    }
+    return true;
+  });
+
+  if (sort === 'likes') {
+    filtered.sort((a, b) => (getLikes(b) - getLikes(a)) || String(a.name || '').localeCompare(String(b.name || '')));
+  } else if (sort === 'az') {
+    filtered.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'vi'));
+  }
+
+  return filtered;
+}
+
+function getPlatformOptionsForLang(lang = 'vi') {
+  if (lang === 'en') {
+    return [
+      { id: 'all', label: 'All platforms' },
+      { id: 'reverie', label: 'Reverie' },
+      { id: 'clank', label: 'ClankWorld' },
+      { id: 'janitor', label: 'Janitor AI' },
+    ];
+  }
+  return [
+    { id: 'all', label: 'Mọi nền tảng' },
+    { id: 'ggai', label: 'GGAI' },
+    { id: 'tpchar', label: 'TpChar' },
+  ];
+}
+
+/* ================================
+ * TAB 2: QUICK SLASH COMMANDS
+ * ================================ */
+
+const QUICK_SLASH_COMMANDS = [
+  {
+    num: 1,
+    cmd: '/status',
+    copyText: '/status ',
+    viTitle: 'Xem bảng tâm lý & chỉ số',
+    enTitle: 'Psychological status & stats',
+    viHint: 'Gõ /status hoặc /status [Tên]',
+    enHint: 'Type /status or /status [Name]',
+  },
+  {
+    num: 2,
+    cmd: '/mind',
+    copyText: '/mind ',
+    viTitle: 'Đọc suy nghĩ thầm kín',
+    enTitle: 'Read inner thoughts',
+    viHint: 'Gõ /mind hoặc /mind [Tên]',
+    enHint: 'Type /mind or /mind [Name]',
+  },
+  {
+    num: 3,
+    cmd: '/addnpc:',
+    copyText: '/addnpc: [Tên] | [Vai trò] | [Tính cách]',
+    viTitle: 'Thêm NPC mới vào thế giới',
+    enTitle: 'Add a new NPC to world',
+    viHint: 'Điền tên, vai trò, tính cách',
+    enHint: 'Fill Name | Role | Personality',
+  },
+  {
+    num: 4,
+    cmd: '/checkphone',
+    copyText: '/checkphone ',
+    viTitle: 'Lén kiểm tra điện thoại',
+    enTitle: 'Check character phone',
+    viHint: 'Gõ /checkphone [Tên]',
+    enHint: 'Type /checkphone [Name]',
+  },
+  {
+    num: 5,
+    cmd: '/pov',
+    copyText: '/pov ',
+    viTitle: 'Đổi góc nhìn sang nhân vật khác',
+    enTitle: 'Switch POV to another char',
+    viHint: 'Gõ /pov [Tên]',
+    enHint: 'Type /pov [Name]',
+  },
+  {
+    num: 6,
+    cmd: '/text',
+    copyText: '/text [Tên]: ',
+    viTitle: 'Nhắn tin từ xa khi khác chỗ',
+    enTitle: 'Send remote text message',
+    viHint: 'Gõ /text [Tên]: [Nội dung]',
+    enHint: 'Type /text [Name]: [Message]',
+  },
+  {
+    num: 7,
+    cmd: '/drama',
+    copyText: '/drama ',
+    viTitle: 'Kích hoạt biến cố bất ngờ',
+    enTitle: 'Trigger unexpected drama',
+    viHint: 'Gõ /drama hoặc /drama [gợi ý]',
+    enHint: 'Type /drama or /drama [hint]',
+  },
+];
+
+function extractAuxCommandSection(fullPrompt, index1Based) {
+  const text = String(fullPrompt || '');
+  const n = Math.floor(Number(index1Based) || 0);
+  if (!text || n < 1 || n > 7) return '';
+
+  const startRe = new RegExp(`(^|\\r?\\n)━+\\r?\\n${n}\\.\\s+/`, 'm');
+  const startMatch = startRe.exec(text);
+  if (!startMatch) return '';
+
+  const sectionStart = startMatch.index + (startMatch[1] ? startMatch[1].length : 0);
+  const afterStart = text.slice(sectionStart);
+
+  const nextRe = n < 7
+    ? new RegExp(`\\r?\\n━+\\r?\\n${n + 1}\\.\\s+/`, 'm')
+    : /\r?\n━+\r?\n\s*🌐\s*\[GLOBAL COMMAND RULES\]/m;
+
+  const endMatch = nextRe.exec(afterStart);
+  if (!endMatch) return afterStart.trim();
+  return afterStart.slice(0, endMatch.index).trim();
+}
+
+/* ================================
+ * TAB 4: COMMENT TOPICS & FILTERING
+ * ================================ */
+
+const COMMENT_TOPICS = {
+  chat: {
+    id: 'chat',
+    vi: '💬 Hỏi / Tâm sự',
+    en: '💬 Chat / Question',
+  },
+  report: {
+    id: 'report',
+    vi: '🛠️ Báo lỗi Link / Bot',
+    en: '🛠️ Report Link / Bot',
+  },
+  feedback: {
+    id: 'feedback',
+    vi: '🌟 Góp ý / Đề xuất',
+    en: '🌟 Suggestion / Feedback',
+  },
+};
+
+function normalizeCommentTopic(raw) {
+  if (raw === 'report' || raw === 'feedback' || raw === 'chat') return raw;
+  return 'chat';
+}
+
+function getCommentTopicLabel(topic, lang = 'vi') {
+  const key = normalizeCommentTopic(topic);
+  const item = COMMENT_TOPICS[key] || COMMENT_TOPICS.chat;
+  return lang === 'en' ? item.en : item.vi;
+}
+
+function filterCommentsByTopic(comments, topicFilter = 'all') {
+  const list = Array.isArray(comments) ? comments : [];
+  if (!topicFilter || topicFilter === 'all') return list.slice();
+  return list.filter((c) => {
+    if (!c || c.parentId) return false;
+    return normalizeCommentTopic(c.topic) === topicFilter;
+  });
+}
+
+/* ================================
+ * TAB 3: COMMISSION / REQUEST SUB-TAB
+ * ================================ */
+
+function normalizeCommSubTab(raw) {
+  const s = String(raw || '').toLowerCase().trim();
+  if (s === 'request' || s === 'req' || s === 'free') return 'request';
+  return 'commission';
+}
+
+function resolveTabDestination(rawTab, rawSub) {
+  const t = String(rawTab || '').toLowerCase().trim();
+  let tab = 'bots';
+  if (t === 'commands' || t === 'command' || t === 'lenh' || t === 'lệnh' || t === 'cmd') {
+    tab = 'commands';
+  } else if (t === 'commission' || t === 'comm' || t === 'request' || t === 'commision' || t === 'comms') {
+    tab = 'commission';
+  } else if (t === 'feedback' || t === 'qa' || t === 'q&a' || t === 'faq') {
+    tab = 'feedback';
+  }
+
+  let commSub = normalizeCommSubTab(rawSub);
+  if (!rawSub && t === 'request') {
+    commSub = 'request';
+  }
+  return { tab, commSub };
+}
+
+    window.__meiSiteUtils = {
+      isBotLocked,
+      isOpenWorldBot,
+      getBotPlatformKeys,
+      filterAndSortBots,
+      getPlatformOptionsForLang,
+      QUICK_SLASH_COMMANDS,
+      extractAuxCommandSection,
+      COMMENT_TOPICS,
+      normalizeCommentTopic,
+      getCommentTopicLabel,
+      filterCommentsByTopic,
+      normalizeCommSubTab,
+      resolveTabDestination
+    };
+    window.__meiSiteUtilsExtra = { formatVisitGreeting: formatVisitGreeting, getKudosMilestone: getKudosMilestone };
+  })();
   </script>
 
 <script>
@@ -4237,7 +5105,7 @@
 
 Mỗi Bot Mei đều dùng một lệnh riêng, nên hiện tại không có lệnh đại trà để dùng chung.
 
-Sắp tới Mei cố gắng tạo 4 Lệnh cơ bản như: Văn phong (Hiện đại, Cổ trang, Việt Nam xưa), Anti-OOC, Slow-burn, NSFW.
+Sắp tới Mei cố gắng tạo 5 Lệnh cơ bản như: Văn phong (Hiện đại, Cổ trang, Việt Nam xưa), Anti-OOC, Slow-burn, NSFW, Chuyển sinh.
 
 Mei sẽ trải nghiệm và test nhiều lần để đảm bảo chất lượng trước khi Công Khai.
 
@@ -4722,7 +5590,7 @@ Tạo ra một biến cố, sự kiện bất ngờ hoặc bước ngoặt kịc
 
 Every Mei bot uses its own dedicated commands, so there is currently no universal command set for shared use.
 
-Mei plans to create 4 basic shared commands: Writing Style (Modern, Historical, Old Vietnam), Anti-OOC, Slow-burn, and NSFW.
+Mei plans to create 5 basic shared commands: Writing Style (Modern, Historical, Old Vietnam), Anti-OOC, Slow-burn, NSFW, and Reincarnation/Isekai.
 
 Mei will test them carefully many times to ensure quality before publishing publicly.
 
@@ -4730,7 +5598,7 @@ Note: These commands may only work well with Mei's own bots, because Mei only te
       },
       {
         id: "command",
-        name: "6 Auxiliary Commands - Increase the Fun of Bots",
+        name: "7 Auxiliary Commands - Increase the Fun of Bots",
         chars: 17200,
         tokens: 5200,
         content: `【AUXILIARY COMMAND - This is a command provided by ChatGPT, with some adjustments made by Mei.】
@@ -5207,10 +6075,10 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
       eyebrow:"BOTS & CHARACTERS", tagline:"create what lives in my head",
       footer:"AnnaMei's Web · AI Character · Roleplay · Open World",
       musicError:"Không thể phát nhạc",
-      tabBots:"🤖 Nhân vật", tabCommands:"📜 Lệnh", tabCommission:"✨ Commision & Request",
+      tabBots:"🤖 Nhân vật", tabCommands:"📜 Lệnh", tabCommission:"✨ Commission & Request",
       tabFeedback:"💬 Q&A & Feedback",
       cmdTitle:"Lệnh", cmdDesc:"Chọn một lệnh để xem nội dung.",
-      comTitle:"Commision & Request", comDesc:"Commission · Request · Thanh toán",
+      comTitle:"Commission & Request", comDesc:"Commission · Request · Thanh toán",
       readMore:"Xem thêm", readLess:"Thu gọn",
       meetTitle1:"Nhấn vào link Shopee để mở link Bot ✨",
       meetDesc1:"Sau khi mở link, bước tiếp theo sẽ tự động được mở khóa.",
@@ -5243,10 +6111,10 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
       eyebrow:"BOTS & CHARACTERS", tagline:"create what lives in my head",
       footer:"AnnaMei's Web · AI Character · Roleplay · Open World",
       musicError:"Cannot play music",
-      tabBots:"🤖 Bots", tabCommands:"📜 Commands", tabCommission:"✨ Commision & Request",
+      tabBots:"🤖 Bots", tabCommands:"📜 Commands", tabCommission:"✨ Commission & Request",
       tabFeedback:"💬 Q&A & Feedback",
       cmdTitle:"Commands", cmdDesc:"Pick a command to view its content.",
-      comTitle:"Commision & Request", comDesc:"Commission · Request · Payment",
+      comTitle:"Commission & Request", comDesc:"Commission · Request · Payment",
       readMore:"Read more", readLess:"Show less",
       meetTitle1:"Meet the bot ✨",
       meetDesc1:"Choose a platform below to chat with this character.",
@@ -5276,7 +6144,15 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
 
   var lang = "vi";
   var activeFilter = "All";
+  var botStatusFilter = "all";
+  var botCatFilter = "all";
+  var botPlatFilter = "all";
+  var botSortMode = "default";
+  var ytTopicFilter = "all";
+  var ytSelectedTopic = "chat";
+  var ytSelectedBotTag = "";
   var activePage = "bots";
+  var commSubTab = "commission";
   var pendingNsfwFilter = null;
   var ageVerified = false; /* reset each full page load - only session confirm after yes */
   try { ageVerified = sessionStorage.getItem("mei_age_ok") === "1"; } catch (e) {}
@@ -5615,6 +6491,12 @@ function toggleFav(id) {
     document.getElementById("nsfwNo").textContent = t.nsfwNo;
     renderPolicy();
     activeFilter = "All";
+    botStatusFilter = "all";
+    botCatFilter = "all";
+    botPlatFilter = "all";
+    botSortMode = "default";
+    ytTopicFilter = "all";
+    renderFilterControls();
     renderFilters();
     render();
     renderCommands();
@@ -5729,27 +6611,23 @@ function toggleFav(id) {
     return u.toString().split("#")[0];
   }
 
-  function enterSite(selectedLang) {
-    window.playClick("pop");
+  function enterSite(selectedLang, opts) {
+    var instant = !!(opts && opts.instant);
+    if (!instant) window.playClick("pop");
     try { applyLang(selectedLang); } catch (err) { console.error(err); }
-    try {
-      document.body.classList.add("theme-dark");
-      document.documentElement.classList.add("theme-dark");
-      document.documentElement.style.colorScheme = "dark";
-      localStorage.setItem("mei_theme", "dark");
-      document.querySelectorAll("[data-theme]").forEach(function (btn) {
-        btn.classList.toggle("active", btn.getAttribute("data-theme") === "dark");
-      });
-    } catch (e) {}
+    var reduced = document.body.classList.contains("reduce-motion");
+    if (!instant && typeof window.__meiRunEntranceCurtain === "function") {
+      window.__meiRunEntranceCurtain(selectedLang, reduced);
+    }
     welcome.classList.add("hide");
     mainWrap.classList.add("show");
     musicBox.classList.add("show");
-    setTimeout(tryPlayMusic, 350);
+    if (!instant) setTimeout(tryPlayMusic, 350);
     if (deepLinkTabId) {
-      setTimeout(function () { goToPage(deepLinkTabId); }, 200);
+      setTimeout(function () { goToPage(deepLinkTabId); }, instant ? 20 : 200);
     }
     if (deepLinkBotId) {
-      setTimeout(function () { focusBot(deepLinkBotId); }, 500);
+      setTimeout(function () { focusBot(deepLinkBotId); }, instant ? 40 : 500);
     }
   }
 
@@ -5788,6 +6666,89 @@ function toggleFav(id) {
     window.playClick("soft");
     goToPage(btn.dataset.page);
   });
+
+  function renderFilterControls() {
+    var wrap = document.getElementById("filterControls");
+    if (!wrap) return;
+    var vi = lang === "vi";
+    var utils = window.__meiSiteUtils;
+    var plats = (utils && utils.getPlatformOptionsForLang)
+      ? utils.getPlatformOptionsForLang(lang)
+      : (vi
+        ? [
+            { id: "all", label: "Mọi nền tảng" },
+            { id: "ggai", label: "GGAI" },
+            { id: "tpchar", label: "TpChar" }
+          ]
+        : [
+            { id: "all", label: "All platforms" },
+            { id: "reverie", label: "Reverie" },
+            { id: "clank", label: "ClankWorld" },
+            { id: "janitor", label: "Janitor AI" }
+          ]);
+    if (!plats.some(function (p) { return p.id === botPlatFilter; })) {
+      botPlatFilter = "all";
+    }
+
+    wrap.innerHTML =
+      '<div class="filter-pills-group">' +
+        '<div class="filter-mini-seg" role="group" aria-label="' + (vi ? "Trạng thái" : "Status") + '">' +
+          '<button type="button" class="filter-mini-btn' + (botStatusFilter === "all" ? " active" : "") + '" data-bot-status="all">' + (vi ? "Tất cả" : "All") + "</button>" +
+          '<button type="button" class="filter-mini-btn' + (botStatusFilter === "playable" ? " active" : "") + '" data-bot-status="playable">' + (vi ? "✅ Chơi ngay" : "✅ Playable") + "</button>" +
+          '<button type="button" class="filter-mini-btn' + (botStatusFilter === "fix" ? " active" : "") + '" data-bot-status="fix">' + (vi ? "🛠️ Fix/Remake" : "🛠️ Fix/Remake") + "</button>" +
+        "</div>" +
+        '<div class="filter-mini-seg" role="group" aria-label="' + (vi ? "Loại" : "Category") + '">' +
+          '<button type="button" class="filter-mini-btn' + (botCatFilter === "all" ? " active" : "") + '" data-bot-cat="all">' + (vi ? "Mọi loại" : "All types") + "</button>" +
+          '<button type="button" class="filter-mini-btn' + (botCatFilter === "single" ? " active" : "") + '" data-bot-cat="single">' + (vi ? "Bot lẻ" : "Single") + "</button>" +
+          '<button type="button" class="filter-mini-btn' + (botCatFilter === "openworld" ? " active" : "") + '" data-bot-cat="openworld">OpenWorld</button>' +
+        "</div>" +
+      "</div>" +
+      '<div class="filter-pills-group">' +
+        '<select class="filter-select" id="botPlatSelect" aria-label="' + (vi ? "Lọc nền tảng" : "Filter by platform") + '">' +
+          plats.map(function (p) {
+            return '<option value="' + p.id + '"' + (botPlatFilter === p.id ? " selected" : "") + ">" + escapeHtml(p.label) + "</option>";
+          }).join("") +
+        "</select>" +
+        '<select class="filter-select" id="botSortSelect" aria-label="' + (vi ? "Sắp xếp" : "Sort") + '">' +
+          '<option value="default"' + (botSortMode === "default" ? " selected" : "") + ">" + (vi ? "Sắp xếp: Mặc định" : "Sort: Default") + "</option>" +
+          '<option value="likes"' + (botSortMode === "likes" ? " selected" : "") + ">" + (vi ? "❤️ Nhiều tim nhất" : "❤️ Most liked") + "</option>" +
+          '<option value="az"' + (botSortMode === "az" ? " selected" : "") + ">" + (vi ? "🔤 Tên A → Z" : "🔤 Name A → Z") + "</option>" +
+        "</select>" +
+      "</div>";
+
+    wrap.querySelectorAll("[data-bot-status]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        botStatusFilter = b.getAttribute("data-bot-status") || "all";
+        renderFilterControls();
+        render();
+      });
+    });
+    wrap.querySelectorAll("[data-bot-cat]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        botCatFilter = b.getAttribute("data-bot-cat") || "all";
+        renderFilterControls();
+        render();
+      });
+    });
+    var platSel = document.getElementById("botPlatSelect");
+    if (platSel) {
+      platSel.addEventListener("change", function () {
+        if (window.playClick) window.playClick("soft");
+        botPlatFilter = platSel.value || "all";
+        render();
+      });
+    }
+    var sortSel = document.getElementById("botSortSelect");
+    if (sortSel) {
+      sortSel.addEventListener("change", function () {
+        if (window.playClick) window.playClick("soft");
+        botSortMode = sortSel.value || "default";
+        render();
+      });
+    }
+  }
 
   function renderFilters() {
     var bots = botsForLang();
@@ -5995,6 +6956,7 @@ function toggleFav(id) {
       if (tpcharBtn) tpcharBtn.style.display = "none";
       if (meetOr) meetOr.style.display = "none";
       if (tpcharHint) tpcharHint.style.display = "none";
+      renderMeetModalLinks(bot);
       meetModal.classList.add("show");
       return;
     }
@@ -6067,10 +7029,51 @@ function toggleFav(id) {
 
     setupPasswordGate(bot);
     updatePlatforms({ scroll: !!shopeeUnlockedBots[bot.id] });
+    renderMeetModalLinks(bot);
     meetModal.classList.add("show");
     if (shopeeUnlockedBots[bot.id]) {
       setTimeout(function () { scrollMeetToPlatforms(true); }, 200);
     }
+  }
+  function renderMeetModalLinks(bot) {
+    var box = document.getElementById("meetModalLinks");
+    if (!box) return;
+    var vi = lang === "vi";
+    var botName = (bot && bot.name) ? bot.name : "";
+    box.innerHTML =
+      '<button type="button" class="meet-link-chip" id="meetGoCommands">' +
+        (vi ? "📜 Xem bộ Lệnh RP" : "📜 View RP Commands") +
+      "</button>" +
+      '<button type="button" class="meet-link-chip" id="meetGoReport">' +
+        (vi ? "🛠️ Báo lỗi link / Góp ý cho bot này" : "🛠️ Report broken link / Feedback") +
+      "</button>";
+    var cmdBtn = document.getElementById("meetGoCommands");
+    if (cmdBtn) {
+      cmdBtn.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        closeMeetModal();
+        goToPage("commands");
+      });
+    }
+    var repBtn = document.getElementById("meetGoReport");
+    if (repBtn) {
+      repBtn.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        closeMeetModal();
+        jumpToReportBot(botName);
+      });
+    }
+  }
+  function jumpToReportBot(botName) {
+    ytSelectedTopic = "report";
+    ytSelectedBotTag = botName || "";
+    goToPage("feedback");
+    setTimeout(function () {
+      var box = document.getElementById("ytCommentsBox");
+      if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
+      var ta = document.getElementById("ytTextInput");
+      if (ta) ta.focus();
+    }, 120);
   }
   function closeMeetModal() {
     meetModal.classList.remove("show");
@@ -6428,81 +7431,92 @@ function toggleFav(id) {
     if (lang === "vi") {
       title.textContent = "Vấn đề Bản quyền & Sử dụng AI";
       bodyEl.innerHTML =
-        "<p style=\"text-align:center\">Mei luôn tôn trọng bản quyền hình ảnh, ý tưởng và công sức sáng tạo. Đối với các dự án bot của mình, Mei cam kết:</p>" +
+        "<p style=\"text-align:center\">Mei luôn tôn trọng bản quyền hình ảnh, ý tưởng và công sức sáng tạo. Với mọi dự án bot trên web, Mei cam kết:</p>" +
         "<details class=\"policy-fold\">" +
-        "<summary>Hình ảnh &amp; Bot OCs (nhân vật gốc do Mei tự tạo)</summary>" +
+        "<summary>Hình ảnh &amp; Bot OC (nhân vật gốc do Mei tự tạo)</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>Với bot OC, Mei chỉ dùng ảnh do <strong>AI tạo</strong> hoặc ảnh aesthetic không nhận diện được cá nhân (tay, chân, dáng người, trang phục…) / ảnh minh họa không định danh - tuyệt đối không sao chép ý tưởng, thiết kế hay art của artist khác khi chưa được phép.</p>" +
-        "<p>Mei <strong>không dùng ảnh người thật lộ mặt</strong> để quảng bá / minh họa bot có nội dung NSFW hoặc nhạy cảm. Việc gắn khuôn mặt thật với nội dung 18+ là ranh giới Mei không vượt qua.</p>" +
-        "<p><strong>Ngoại lệ hẹp:</strong> khi bot dựa trên <strong>nhân vật đã tồn tại trong tác phẩm công khai</strong> (phim, truyện…), Mei có thể dùng ảnh liên quan đến nhân vật đó trong phạm vi cho phép và ghi nguồn khi cần. Ngoại lệ này <strong>không áp dụng</strong> cho ảnh đời thường của người thật ngoài đời.</p>" +
+        "<p>Với bot OC, Mei chỉ sử dụng ảnh do <strong>AI tạo</strong> hoặc ảnh aesthetic không nhận diện danh tính (tay, dáng người, trang phục…) / tranh minh họa không định danh - tuyệt đối không sao chép thiết kế hay sử dụng art của artist khác khi chưa được phép.</p>" +
+        "<p>Mei <strong>không dùng ảnh lộ mặt của người thật ngoài đời</strong> để quảng bá hoặc minh họa cho bot có nội dung NSFW / nhạy cảm. Đây là ranh giới Mei tuyệt đối không vượt qua.</p>" +
+        "<p><strong>Ngoại lệ hẹp:</strong> với bot lấy cảm hứng từ <strong>nhân vật hư cấu đã xuất bản công khai</strong> (phim, truyện, manga…), Mei có thể dùng hình ảnh nhân vật đó trong phạm vi hợp lý và ghi nguồn đầy đủ. Ngoại lệ này <strong>không áp dụng</strong> cho người thật ngoài đời.</p>" +
         "</div></details>" +
         "<details class=\"policy-fold\">" +
-        "<summary>Bot / Open World dựa trên tác phẩm có sẵn</summary>" +
-        "<div class=\"fold-body\">Mei có thể thay đổi (phạm vi nhỏ) nhưng không mất đi cái gốc bản chất của tác phẩm. Luôn ghi nguồn đầy đủ và chỉ tạo khi nằm trong phạm vi cho phép hoặc đã có sự đồng ý rõ ràng từ chủ sở hữu - Mei tuyệt đối không thương mại hóa (phi lợi nhuận) dưới bất kỳ hình thức nào.</div>" +
+        "<summary>Bot / OpenWorld dựa trên tác phẩm có sẵn</summary>" +
+        "<div class=\"fold-body\">Mei có thể điều chỉnh một vài chi tiết nhỏ cho hợp trải nghiệm roleplay nhưng vẫn giữ trọn tinh thần và thiết lập gốc của tác phẩm. Mei luôn ghi nguồn đầy đủ, chỉ thực hiện trong phạm vi fanwork phi lợi nhuận và tuyệt đối không thương mại hóa trái phép.</div>" +
         "</details>" +
         "<details class=\"policy-fold\">" +
-        "<summary>Ý tưởng &amp; cốt truyện (Backstory)</summary>" +
+        "<summary>Ý tưởng &amp; Cốt truyện (Backstory)</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>- Tất cả ý tưởng đều do Mei tự sáng tạo và nghĩ ra; Backstory được <strong>viết tay 100%</strong> để luôn đảm bảo sự <strong>chi tiết và cụ thể</strong> của Bot. Các Bot lấy cảm hứng từ tác phẩm / truyện / manga / v.v sẽ được <strong>ghi rõ nguồn</strong>.</p>" +
-        "<p>- Backstory và khung ý tưởng được hoàn thành trước; AI không thay thế bước sáng tạo này.</p>" +
+        "<p>• Toàn bộ kịch bản gốc đều do Mei tự nghĩ và <strong>viết tay 100%</strong> để đảm bảo chiều sâu tâm lý và sự nhất quán của nhân vật. Những bot lấy cảm hứng từ tác phẩm có sẵn đều được <strong>ghi nguồn rõ ràng</strong>.</p>" +
+        "<p>• Khung ý tưởng và backstory luôn được Mei hoàn thành trước; AI không thay thế bước sáng tạo cốt lõi này.</p>" +
         "</div></details>" +
         "<details class=\"policy-fold\">" +
         "<summary>Cách Mei dùng AI (ChatGPT &amp; Gemini)</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>- Mei chỉ dùng <strong>ChatGPT</strong> và <strong>Gemini</strong> <em>sau khi đã hoàn thành Backstory</em> - chủ yếu để <strong>trau chuốt từ ngữ và văn phong</strong>, giúp câu chữ mượt hơn, không phải để AI “viết hộ” toàn bộ bot.</p>" +
-        "<p><strong>- Nội dung NSFW / 18+:</strong> Mei <strong>tự tay viết toàn bộ</strong>. Không phải không có AI hỗ trợ viết cảnh 18+, nhưng Mei luôn tự viết để luôn giữ đúng tính cách, giọng nói, bối cảnh, ranh giới nhân vật. Đặc biệt là Mei thích <strong>thô và trần tục</strong>. Kèm theo đó là những thể loại <em>nặng đô</em> hơn như <strong>BDSM / Loạn luân / Kink / Taboo</strong> - vốn không phải AI nào cũng có thể đáp ứng.</p>" +
-        "<p>- Mei cam kết prompt có lặp từ nhưng <strong>không lặp từ bừa bãi</strong> - nhằm trải nghiệm nhập vai sâu và tốt nhất cho người dùng.</p>" +
+        "<p>• Mei chỉ dùng <strong>ChatGPT</strong> và <strong>Gemini</strong> <em>sau khi đã hoàn thiện backstory</em> - chủ yếu để rà soát lỗi diễn đạt, trau chuốt câu chữ và dịch thuật mượt mà hơn, không phó mặc cho AI tự viết cả con bot.</p>" +
+        "<p><strong>• Nội dung NSFW / 18+:</strong> Mei <strong>tự tay viết toàn bộ</strong>. Dù AI có thể hỗ trợ ở một số nền tảng, Mei vẫn tự viết để giữ đúng tính cách, giọng nói, nhịp cảm xúc và ranh giới nhân vật - đặc biệt là văn phong <strong>trần tục</strong> hoặc các tag nặng như <strong>BDSM / Loạn luân / Kink / Taboo</strong>.</p>" +
+        "<p>• Trong prompt có thể có sự nhấn mạnh có chủ đích để AI giữ vững tính cách nhân vật, tuyệt đối không nhồi nhét lặp từ vô nghĩa.</p>" +
         "</div></details>" +
         "<details class=\"policy-fold\">" +
-        "<summary>Nghiêm cấm sao chép / chiếm dụng bot của Mei</summary>" +
+        "<summary>Nghiêm cấm sao chép, leak prompt hoặc phát tán link</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>Toàn bộ bot, OpenWorld, lệnh, plot và cấu trúc prompt do Mei công bố trên web / nền tảng đều là <strong>sản phẩm sáng tạo của Mei</strong>.</p>" +
-        "<p><strong>Không được:</strong> sao chép nguyên văn hoặc chỉnh sửa nhẹ rồi đăng dưới tên khác; chiếm dụng plot / backstory / hệ thống lệnh của Mei để bán, nhận commission, hoặc xây bot thương mại mà không có sự đồng ý bằng văn bản từ Mei.</p>" +
-        "<p><strong>Cấm chia sẻ link bot:</strong> link bot là để <em>bạn dùng cá nhân</em>. <strong>Không được</strong> share / đăng / gửi công khai link bot (group, page, story, bình luận, tin nhắn…) để người khác vào miễn phí - việc đó hoàn toàn <strong> không tôn trọng công sức</strong> Mei đã bỏ ra. Nếu phát hiện, Mei sẽ lập tức <strong> khóa link và gỡ bot xuống.</strong></p>" +
-        "<p><strong>Phần không công khai vẫn thuộc về Mei:</strong> mọi thông tin, đoạn lệnh, cấu trúc prompt hay nội dung mà Mei <em>không chủ động chia sẻ công khai</em> (kể cả khi vô tình hiện trong giao diện một nền tảng) vẫn là tài sản sáng tạo của Mei. <strong>Không được</strong> sao chép, lưu trữ để dùng riêng, hay tự ý mang sang nền tảng / bot khác.</p>" +
-        "<p><strong>Được:</strong> lấy cảm hứng ý tưởng chung (trope, thể loại) và tự viết lại hoàn toàn bằng công sức của bạn - đó là sáng tạo riêng, không phải bản sao.</p>" +
-        "<p>Vi phạm có thể bị yêu cầu gỡ bỏ trên nền tảng đăng tải. Nếu bạn thấy nội dung của Mei bị sao chép trái phép, vui lòng báo cho Mei qua Facebook để được hỗ trợ xử lý.</p>" +
+        "<p>Toàn bộ bot, OpenWorld, lệnh, plot và cấu trúc prompt do Mei công bố đều là <strong>tài sản sáng tạo của Mei</strong>.</p>" +
+        "<p><strong>Không được phép:</strong> sao chép nguyên văn hoặc sửa nhẹ rồi đăng dưới tên khác; chiếm dụng plot, backstory hay bộ lệnh của Mei để bán, nhận commission hoặc tạo bot thương mại khi chưa có sự đồng ý bằng văn bản từ Mei.</p>" +
+        "<p><strong>Cấm chia sẻ / leak link bot:</strong> link bot chỉ dành cho <em>bạn sử dụng cá nhân</em>. Vui lòng <strong>không</strong> đăng công khai hoặc gửi tràn lan link (trên group, page, story, bình luận…) - nếu phát hiện, Mei buộc phải <strong>khóa link và gỡ bot</strong> để bảo vệ công sức sáng tạo.</p>" +
+        "<p><strong>Phần nội dung ẩn vẫn thuộc về Mei:</strong> mọi đoạn lệnh, cấu trúc system prompt hay ghi chú mà Mei <em>không công khai</em> (kể cả khi vô tình lộ trên giao diện một nền tảng nào đó) vẫn thuộc quyền sáng tạo của Mei - không sao chép, trích xuất hay mang sang nền tảng khác.</p>" +
+        "<p><strong>Được phép:</strong> tham khảo motif/trope chung và tự viết mới hoàn toàn bằng câu chữ, thiết lập của riêng bạn.</p>" +
         "</div></details>" +
-        "<p style=\"text-align:center\">Nếu bạn là chủ sở hữu và có góp ý hoặc yêu cầu gỡ nội dung, vui lòng liên hệ qua Facebook - Mei sẽ xử lý sớm nhất có thể.</p>" +
+        "<details class=\"policy-fold\">" +
+        "<summary>Quyền sở hữu với Bot đặt riêng (Commission)</summary>" +
+        "<div class=\"fold-body\">" +
+        "<p>• <strong>Ý tưởng &amp; OC của khách:</strong> thuộc về bạn - với các đơn chọn chế độ <strong>Private</strong>, Mei cam kết bảo mật plot, không đăng công khai hoặc tái sử dụng cốt truyện riêng của bạn cho người khác.</p>" +
+        "<p>• <strong>Cấu trúc prompt kỹ thuật của Mei:</strong> khách hàng được toàn quyền trải nghiệm và chỉnh sửa cho nhu cầu cá nhân, nhưng không tự ý tách cấu trúc hệ thống / bộ lệnh của Mei để thương mại hóa lại.</p>" +
+        "</div></details>" +
+        "<p style=\"text-align:center\">Nếu bạn là chủ sở hữu bản quyền có yêu cầu chỉnh sửa/gỡ bỏ hoặc phát hiện nội dung của Mei bị sao chép trái phép, vui lòng nhắn qua Facebook để Mei xử lý sớm nhất.</p>" +
         "<p style=\"text-align:center;margin-top:14px;font-style:italic\">Cảm ơn mọi người đã cùng xây dựng một cộng đồng tôn trọng sáng tạo! 🍒</p>";
     } else {
       title.textContent = "Copyright & AI Use";
       bodyEl.innerHTML =
-        "<p style=\"text-align:center\">Mei always respects image rights, ideas, and creative work. For bot projects, Mei commits to:</p>" +
+        "<p style=\"text-align:center\">Mei always respects image rights, creative ideas, and original effort. For every bot project on this site, Mei commits to:</p>" +
         "<details class=\"policy-fold\">" +
-        "<summary>Images &amp; OC bots (original characters by Mei)</summary>" +
+        "<summary>Images &amp; OC Bots (Mei’s original characters)</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>For OC bots, Mei only uses <strong>AI-generated</strong> images or non-identifying aesthetic / illustration images (hands, legs, body silhouette, outfit, etc.) - and never copies another artist’s ideas, designs, or art without permission.</p>" +
-        "<p>Mei <strong>does not use real people’s face photos</strong> to promote or illustrate bots with NSFW or sensitive content. Linking a real identifiable face to 18+ material is a line Mei does not cross.</p>" +
-        "<p><strong>Narrow exception:</strong> when a bot is based on a <strong>public fictional character</strong> from an existing work (film, novel, etc.), Mei may use related imagery within permitted bounds and credit the source when needed. This exception <strong>does not apply</strong> to everyday photos of real private people.</p>" +
+        "<p>For OC bots, Mei only uses <strong>AI-generated</strong> visuals or non-identifying aesthetic / illustration art (hands, silhouettes, outfits, etc.) - never copying or reposting another artist’s design or artwork without permission.</p>" +
+        "<p>Mei <strong>never uses real people’s identifiable face photos</strong> to promote or illustrate NSFW or sensitive bots. Crossing that boundary is strictly off-limits.</p>" +
+        "<p><strong>Narrow exception:</strong> when a bot is based on a <strong>published fictional character</strong> (film, novel, manga, etc.), Mei may use character-related imagery within reasonable fanwork limits with credit where needed. This exception <strong>never applies</strong> to private real-life individuals.</p>" +
         "</div></details>" +
         "<details class=\"policy-fold\">" +
-        "<summary>Bots / Open Worlds based on existing works</summary>" +
-        "<div class=\"fold-body\">Mei may make small changes but never loses the core nature of the original work. Full credit is always given; content is only created within allowed use or with clear consent from the rights holder - Mei never commercializes it for profit in any form.</div>" +
+        "<summary>Bots / OpenWorlds based on existing works</summary>" +
+        "<div class=\"fold-body\">Mei may make minor adjustments for smoother roleplay while staying true to the source material’s core spirit. Full credit is always included; works are strictly non-commercial fan projects and never monetized without permission.</div>" +
         "</details>" +
         "<details class=\"policy-fold\">" +
-        "<summary>Ideas &amp; backstory</summary>" +
+        "<summary>Ideas &amp; Backstory</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>- All ideas are created by Mei; the backstory is <strong>100% hand-written</strong> to keep every bot <strong>detailed and specific</strong>. Bots inspired by other works / novels / manga / etc. are always <strong>clearly credited</strong>.</p>" +
-        "<p>- Backstory and the idea framework are finished first; AI does not replace this creative step.</p>" +
+        "<p>• Every original scenario is conceived and <strong>100% hand-written by Mei</strong> to preserve character depth and consistency. Any bot inspired by existing media is <strong>clearly credited</strong>.</p>" +
+        "<p>• The plot framework and backstory are always completed first; AI never replaces that core creative stage.</p>" +
         "</div></details>" +
         "<details class=\"policy-fold\">" +
         "<summary>How Mei uses AI (ChatGPT &amp; Gemini)</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>- Mei only uses <strong>ChatGPT</strong> and <strong>Gemini</strong> <em>after the backstory is complete</em> - mainly to <strong>polish wording and writing style</strong>, not to let AI write the entire bot.</p>" +
-        "<p><strong>- NSFW / 18+ content:</strong> Mei <strong>writes all of it by hand</strong>. AI can assist with 18+ scenes, but Mei always writes them personally to keep personality, voice, setting, and boundaries accurate. Mei prefers <strong>raw and explicit</strong> tone, including heavier themes such as <strong>BDSM / Incest / Kink / Taboo</strong> - which not every AI can handle well.</p>" +
-        "<p>- Mei allows some word repetition in prompts but <strong>never careless spam</strong> - for deeper, better roleplay for users.</p>" +
+        "<p>• Mei only uses <strong>ChatGPT</strong> and <strong>Gemini</strong> <em>after finishing the backstory</em> - mainly to polish phrasing, grammar, and English localization, never to let AI write the whole bot from scratch.</p>" +
+        "<p><strong>• NSFW / 18+ content:</strong> Mei writes <strong>all 18+ material personally by hand</strong> to preserve exact voice, emotional pacing, and character boundaries - including <strong>raw</strong> tone or heavier tags like <strong>BDSM / Incest / Kink / Taboo</strong>.</p>" +
+        "<p>• Prompts may include intentional structural reinforcement so the character stays in-voice, never careless filler spam.</p>" +
         "</div></details>" +
         "<details class=\"policy-fold\">" +
-        "<summary>Do not copy or claim Mei's bots</summary>" +
+        "<summary>Do not copy, extract prompts, or leak bot links</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>All bots, OpenWorlds, commands, plots, and prompt structures Mei publishes on this site or other platforms are <strong>Mei's original creative work</strong>.</p>" +
-        "<p><strong>Not allowed:</strong> copying them wholesale or with only light edits and posting under another name; using Mei's plots / backstories / command systems to sell bots, take commissions, or build commercial characters without Mei's written permission.</p>" +
-        "<p><strong>Non-public material still belongs to Mei:</strong> any information, command blocks, prompt structure, or content Mei does <em>not</em> intentionally share in public (including text that may appear inside a platform UI) remains Mei's creative property. <strong>Do not</strong> copy it, keep it for private reuse, or move it to another platform / bot.</p>" +
-        "<p><strong>Allowed:</strong> taking general inspiration (tropes, genres) and writing your own work from scratch - that is your creation, not a copy.</p>" +
-        "<p>Infringement may be reported for removal on the hosting platform. If you find Mei's work copied without permission, please message Mei on Facebook so it can be addressed.</p>" +
+        "<p>All bots, OpenWorlds, commands, plots, and prompt architectures published by Mei are <strong>Mei’s creative property</strong>.</p>" +
+        "<p><strong>Not allowed:</strong> copying verbatim or lightly editing and re-uploading under another name; using Mei’s plots, backstories, or command sets to sell bots, take commissions, or build commercial works without written permission.</p>" +
+        "<p><strong>Do not share or leak bot links:</strong> bot links are meant for <em>your personal play only</em>. Please <strong>do not</strong> repost or distribute links publicly (groups, pages, threads, comments) - if leaked, Mei may have to <strong>lock the link or take the bot down</strong>.</p>" +
+        "<p><strong>Non-public material stays Mei’s:</strong> any command blocks, system prompts, or notes Mei does <em>not</em> intentionally release publicly (even if visible inside a hosting platform UI) remain Mei’s work and may not be extracted or moved elsewhere.</p>" +
+        "<p><strong>Allowed:</strong> taking broad inspiration (tropes, genres) and writing your own original work completely from scratch.</p>" +
         "</div></details>" +
-        "<p style=\"text-align:center\">If you are a rights holder and have feedback or a takedown request, please contact Mei on Facebook - it will be handled as soon as possible.</p>" +
+        "<details class=\"policy-fold\">" +
+        "<summary>Rights for Custom Commissions</summary>" +
+        "<div class=\"fold-body\">" +
+        "<p>• <strong>Your OC &amp; plot:</strong> belongs to you - for <strong>Private</strong> commissions, Mei keeps your plot confidential and never publishes or reuses your private storyline.</p>" +
+        "<p>• <strong>Mei’s prompt architecture:</strong> clients have full use for personal play and tweaks, but may not extract Mei’s underlying system/command structure for commercial resale.</p>" +
+        "</div></details>" +
+        "<p style=\"text-align:center\">If you are a rights holder with a takedown/edit request or spot Mei’s work reposted without permission, please message Mei on Facebook so it can be handled promptly.</p>" +
         "<p style=\"text-align:center;margin-top:14px;font-style:italic\">Thank you for helping build a community that respects creators! 🍒</p>";
     }
   }
@@ -6543,7 +7557,8 @@ function toggleFav(id) {
       },
       {
         q: "Mei có dùng AI để tạo bot không?",
-        a: "<p><strong>Có</strong> - nhưng AI chỉ hỗ trợ sau khi Mei đã tự viết backstory, chủ yếu để trau chuốt câu chữ, không phải để “viết hộ” cả bot. Bạn kéo xuống phần <em>Vấn đề Bản quyền &amp; Sử dụng AI</em> sẽ thấy Mei giải thích rõ hơn nhé.</p>"
+        a: "<p><strong>Có</strong> - nhưng AI chỉ hỗ trợ sau khi Mei đã tự viết backstory, chủ yếu để trau chuốt câu chữ, không phải để “viết hộ” cả bot. Bạn có thể đọc thêm ở mục bên dưới.</p>" +
+           '<button type="button" class="faq-jump-btn" data-jump-scroll="#policySection">📜 Xem Bản quyền &amp; Sử dụng AI ↓</button>'
       },
       {
         q: "Mei có cho phép bẻ giới user không?",
@@ -6551,7 +7566,9 @@ function toggleFav(id) {
       },
       {
         q: "Dự định sắp tới của Mei?",
-        a: "<p><strong>→</strong> Tạo và test 5 lệnh (Văn phong, Anti-OOC, Slow-burn, NSFW, Chuyển sinh) để mọi người có thể dùng chung.</p><p><strong>→</strong> Tạo 3 OpenWorld (Tự sáng tạo / Anime / Phim / Truyện / v.v).</p><p><strong>→</strong> Xem xét xóa 3-4 Bot đầu tay của Mei và Remake phiên bản mới (hoặc gỡ hẳn nếu cần).</p>"
+        a: "<p><strong>→</strong> Tạo và test 5 lệnh (Văn phong, Anti-OOC, Slow-burn, NSFW, Chuyển sinh) để mọi người có thể dùng chung.</p>" +
+           "<p><strong>→</strong> Tạo 3 OpenWorld (Tự sáng tạo / Anime / Phim / Truyện / v.v).</p>" +
+           "<p><strong>→</strong> Xem xét xóa 3-4 Bot đầu tay của Mei và Remake phiên bản mới (hoặc gỡ hẳn nếu cần).</p>"
       }
     ] : [
       {
@@ -6580,7 +7597,8 @@ function toggleFav(id) {
       },
       {
         q: "Does Mei use AI to make bots?",
-        a: "<p><strong>Yes</strong> - but only after Mei has written the backstory by hand. AI helps polish wording; it does not write the whole bot. See <em>Copyright &amp; AI Use</em> below for more detail.</p>"
+        a: "<p><strong>Yes</strong> - but only after Mei has written the backstory by hand. AI helps polish wording; it does not write the whole bot.</p>" +
+           '<button type="button" class="faq-jump-btn" data-jump-scroll="#policySection">📜 Jump to Copyright &amp; AI Use ↓</button>'
       },
       {
         q: "Does Mei allow users to break the character / jailbreak the bot?",
@@ -6588,7 +7606,9 @@ function toggleFav(id) {
       },
       {
         q: "What are Mei's upcoming plans?",
-        a: "<p><strong>→</strong> Create and test 5 shared commands (Writing Style, Anti-OOC, Slow-burn, NSFW, Reincarnation/Isekai).</p><p><strong>→</strong> Build 3 OpenWorlds (Original / Anime / Film / Novel / etc.).</p><p><strong>→</strong> Review the first 3-4 early bots - remake them or remove them if needed.</p>"
+        a: "<p><strong>→</strong> Create and test 5 shared commands (Writing Style, Anti-OOC, Slow-burn, NSFW, Reincarnation/Isekai).</p>" +
+           "<p><strong>→</strong> Build 3 OpenWorlds (Original / Anime / Film / Novel / etc.).</p>" +
+           "<p><strong>→</strong> Review the first 3-4 early bots - remake them or remove them if needed.</p>"
       }
     ];
 
@@ -6600,6 +7620,20 @@ function toggleFav(id) {
         "</details>"
       );
     }).join("");
+
+    var botChoices = botsForLang().map(function (b) { return b.name; })
+      .filter(function (name, idx, arr) { return name && arr.indexOf(name) === idx; });
+    var botOptionsHtml =
+      '<option value="">' + (vi ? "🤖 Gắn tên nhân vật (không bắt buộc)" : "🤖 Tag a character (optional)") + "</option>" +
+      botChoices.map(function (name) {
+        return '<option value="' + escapeHtml(name) + '"' + (ytSelectedBotTag === name ? " selected" : "") + ">" + escapeHtml(name) + "</option>";
+      }).join("");
+
+    var topicBtns = [
+      { id: "chat", label: vi ? "💬 Hỏi / Tâm sự" : "💬 Chat / Question" },
+      { id: "report", label: vi ? "🛠️ Báo lỗi Link / Bot" : "🛠️ Report Link / Bot" },
+      { id: "feedback", label: vi ? "🌟 Góp ý / Đề xuất" : "🌟 Suggestion / Feedback" }
+    ];
 
     el.innerHTML =
       '<div class="fb-header-box">' +
@@ -6614,20 +7648,27 @@ function toggleFav(id) {
         : "(More questions may be added later)") + "</p>" +
       '<div class="yt-comments" id="ytCommentsBox">' +
       '<div class="yt-comments-head">' +
-      "<h3>" + (vi ? "Bình luận" : "Comments") + "</h3>" +
+      "<h3>" + (vi ? "Bình luận &amp; Báo lỗi" : "Comments &amp; Reports") + "</h3>" +
       '<span class="yt-count" id="ytCommentCount">0</span>' +
       "</div>" +
       '<div class="yt-compose">' +
       '<div class="yt-avatar" id="ytComposeAvatar">M</div>' +
       '<div class="yt-compose-body">' +
+      '<div class="yt-topic-row" id="ytTopicPicker" role="group" aria-label="' + (vi ? "Chủ đề bình luận" : "Comment topic") + '">' +
+      topicBtns.map(function (tp) {
+        return '<button type="button" class="yt-topic-chip' + (ytSelectedTopic === tp.id ? " active" : "") + '" data-topic="' + tp.id + '">' + tp.label + "</button>";
+      }).join("") +
+      "</div>" +
+      '<select class="yt-bot-select" id="ytBotSelect" aria-label="' + (vi ? "Chọn nhân vật liên quan" : "Select related character") + '">' + botOptionsHtml + "</select>" +
       '<input type="text" class="yt-name-input" id="ytNameInput" maxlength="40" placeholder="' +
         (vi ? "Tên hiển thị (tuỳ chọn)" : "Display name (optional)") + '">' +
       '<textarea class="yt-text-input" id="ytTextInput" rows="2" maxlength="800" placeholder="' +
-        (vi ? "Viết bình luận…" : "Add a comment…") + '"></textarea>' +
+        (vi ? "Viết bình luận hoặc báo link lỗi…" : "Add a comment or report a broken link…") + '"></textarea>' +
       '<div class="yt-compose-actions">' +
       '<button type="button" class="yt-btn cancel" id="ytCancelBtn">' + (vi ? "Hủy" : "Cancel") + "</button>" +
       '<button type="button" class="yt-btn post" id="ytPostBtn" disabled>' + (vi ? "Bình luận" : "Comment") + "</button>" +
       "</div></div></div>" +
+      '<div class="yt-filter-bar" id="ytFilterBar"></div>' +
       '<div class="yt-list" id="ytCommentList"></div>' +
       "</div>" +
       '<div class="fb-form" style="text-align:center;margin-top:20px">' +
@@ -6641,6 +7682,24 @@ function toggleFav(id) {
       '<a class="comm-link secondary" href="' + FB_LINK + '" target="_blank" rel="noopener" onclick="playClick(\'pop\')">' +
       (vi ? "💬 Facebook" : "💬 Facebook") + "</a>" +
       "</div></div>";
+
+    el.querySelectorAll("[data-jump-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        goToPage(btn.getAttribute("data-jump-tab"));
+      });
+    });
+    el.querySelectorAll("[data-jump-scroll]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        var target = document.querySelector(btn.getAttribute("data-jump-scroll"));
+        if (target && target.scrollIntoView) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.classList.add("highlight");
+          setTimeout(function () { target.classList.remove("highlight"); }, 2600);
+        }
+      });
+    });
 
     setupYtComments(vi);
   }
@@ -6684,7 +7743,9 @@ function toggleFav(id) {
         ts: c.ts || Date.now(),
         parentId: c.parentId || null,
         likes: c.likes || 0,
-        edited: !!c.edited
+        edited: !!c.edited,
+        topic: c.topic || "chat",
+        botTag: c.botTag || ""
       };
     });
     window.meiRtdb.ref("comments").set(obj).catch(function () {});
@@ -6698,7 +7759,9 @@ function toggleFav(id) {
       ts: c.ts || Date.now(),
       parentId: c.parentId || null,
       likes: c.likes || 0,
-      edited: !!c.edited
+      edited: !!c.edited,
+      topic: c.topic || "chat",
+      botTag: c.botTag || ""
     }).catch(function () {});
   }
 
@@ -6723,6 +7786,8 @@ function toggleFav(id) {
           parentId: c.parentId || null,
           likes: c.likes || 0,
           edited: !!c.edited,
+          topic: c.topic || "chat",
+          botTag: c.botTag || "",
           likedLocal: false
         });
       });
@@ -6765,6 +7830,22 @@ function toggleFav(id) {
   }
   function ytRenderItem(c, vi, isReply) {
     var liked = !!c.likedLocal;
+    var utils = window.__meiSiteUtils;
+    var topicKey = utils ? utils.normalizeCommentTopic(c.topic) : (c.topic || "chat");
+    var topicLbl = !isReply
+      ? (utils
+        ? utils.getCommentTopicLabel(topicKey, vi ? "vi" : "en")
+        : (topicKey === "report"
+          ? (vi ? "🛠️ Báo lỗi Link / Bot" : "🛠️ Report Link / Bot")
+          : (topicKey === "feedback" ? (vi ? "🌟 Góp ý / Đề xuất" : "🌟 Suggestion / Feedback") : (vi ? "💬 Hỏi / Tâm sự" : "💬 Chat / Question"))))
+      : "";
+    var badgeHtml = "";
+    if (!isReply) {
+      badgeHtml += '<span class="yt-badge' + (topicKey === "report" ? " report" : "") + '">' + escapeHtml(topicLbl) + "</span>";
+      if (c.botTag) {
+        badgeHtml += '<span class="yt-badge bot">🤖 ' + escapeHtml(c.botTag) + "</span>";
+      }
+    }
     return (
       '<div class="yt-item' + (isReply ? " reply" : "") + '" data-cid="' + escapeHtml(String(c.id)) + '">' +
       '<div class="yt-avatar">' + escapeHtml(ytInitials(c.name)) + "</div>" +
@@ -6772,7 +7853,7 @@ function toggleFav(id) {
       '<div class="yt-meta"><span class="yt-author">' + escapeHtml(c.name || (vi ? "Khách" : "Guest")) +
       '</span><span class="yt-time">' + escapeHtml(ytTimeAgo(c.ts, vi)) +
       (c.edited ? (' · ' + (vi ? "đã sửa" : "edited")) : "") +
-      "</span></div>" +
+      "</span>" + badgeHtml + "</div>" +
       '<div class="yt-text" data-text-for="' + escapeHtml(String(c.id)) + '">' + escapeHtml(c.text) + "</div>" +
       '<div class="yt-actions">' +
       '<button type="button" class="yt-like' + (liked ? " on" : "") + '" data-like="' + escapeHtml(String(c.id)) + '">' +
@@ -6791,19 +7872,53 @@ function toggleFav(id) {
       "</div></div>"
     );
   }
+  function renderYtFilterBar(list, vi) {
+    var bar = document.getElementById("ytFilterBar");
+    if (!bar) return;
+    var allRoots = ytRoots(list);
+    var utils = window.__meiSiteUtils;
+    var countBy = function (tp) {
+      if (tp === "all") return allRoots.length;
+      if (utils && utils.filterCommentsByTopic) return utils.filterCommentsByTopic(allRoots, tp).length;
+      return allRoots.filter(function (c) { return (c.topic || "chat") === tp; }).length;
+    };
+    var filters = [
+      { id: "all", label: (vi ? "Tất cả" : "All") + " (" + countBy("all") + ")" },
+      { id: "chat", label: (vi ? "💬 Hỏi / Tâm sự" : "💬 Chat") + " (" + countBy("chat") + ")" },
+      { id: "report", label: (vi ? "🛠️ Báo lỗi" : "🛠️ Reports") + " (" + countBy("report") + ")" },
+      { id: "feedback", label: (vi ? "🌟 Góp ý" : "🌟 Feedback") + " (" + countBy("feedback") + ")" }
+    ];
+    bar.innerHTML = filters.map(function (f) {
+      return '<button type="button" class="yt-filter-chip' + (ytTopicFilter === f.id ? " active" : "") + '" data-yt-filter="' + f.id + '">' + escapeHtml(f.label) + "</button>";
+    }).join("");
+    bar.querySelectorAll("[data-yt-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        ytTopicFilter = btn.getAttribute("data-yt-filter") || "all";
+        renderYtList(vi);
+      });
+    });
+  }
   function renderYtList(vi) {
     var listEl = document.getElementById("ytCommentList");
     var countEl = document.getElementById("ytCommentCount");
     if (!listEl) return;
     var list = getYtComments();
-    var roots = ytRoots(list);
+    renderYtFilterBar(list, vi);
+    var allRoots = ytRoots(list);
+    var utils = window.__meiSiteUtils;
+    var roots = ytTopicFilter === "all"
+      ? allRoots
+      : (utils && utils.filterCommentsByTopic
+        ? utils.filterCommentsByTopic(allRoots, ytTopicFilter)
+        : allRoots.filter(function (c) { return (c.topic || "chat") === ytTopicFilter; }));
     if (countEl) {
       countEl.textContent = list.length + " " + (vi ? "bình luận" : (list.length === 1 ? "comment" : "comments"));
     }
     if (!roots.length) {
       listEl.innerHTML = '<p class="yt-empty">' + (vi
-        ? "Chưa có bình luận nào - hãy là người đầu tiên nhé 💕"
-        : "No comments yet - be the first 💕") + "</p>";
+        ? (ytTopicFilter === "all" ? "Chưa có bình luận nào - hãy là người đầu tiên nhé 💕" : "Chưa có bình luận nào trong mục này ♡")
+        : (ytTopicFilter === "all" ? "No comments yet - be the first 💕" : "No comments in this topic yet ♡")) + "</p>";
       return;
     }
     listEl.innerHTML = roots.map(function (c) {
@@ -6940,6 +8055,25 @@ function toggleFav(id) {
     }
     syncPost();
 
+    var topicPicker = document.getElementById("ytTopicPicker");
+    var botSelect = document.getElementById("ytBotSelect");
+    if (topicPicker) {
+      topicPicker.querySelectorAll("[data-topic]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          if (window.playClick) window.playClick("soft");
+          ytSelectedTopic = chip.getAttribute("data-topic") || "chat";
+          topicPicker.querySelectorAll("[data-topic]").forEach(function (c) {
+            c.classList.toggle("active", c === chip);
+          });
+        });
+      });
+    }
+    if (botSelect) {
+      botSelect.addEventListener("change", function () {
+        ytSelectedBotTag = botSelect.value || "";
+      });
+    }
+
     if (cancelBtn) {
       cancelBtn.addEventListener("click", function () {
         if (window.playClick) window.playClick("soft");
@@ -6953,6 +8087,8 @@ function toggleFav(id) {
       if (window.playClick) window.playClick("pop");
       var name = (nameIn && nameIn.value.trim()) || (vi ? "Khách" : "Guest");
       try { localStorage.setItem("mei_yt_name", name === (vi ? "Khách" : "Guest") ? "" : name); } catch (e) {}
+      var chosenTopic = ytSelectedTopic || "chat";
+      var chosenBot = (botSelect && botSelect.value) || ytSelectedBotTag || "";
       var list = getYtComments();
       var neu = {
         id: ytNewId(),
@@ -6961,13 +8097,17 @@ function toggleFav(id) {
         ts: Date.now(),
         likes: 65,
         likedLocal: false,
-        parentId: null
+        parentId: null,
+        topic: chosenTopic,
+        botTag: chosenBot
       };
       list.push(neu);
       addMyCommentId(neu.id);
       setYtComments(list);
       ytSaveOneToFirebase(neu);
       textIn.value = "";
+      ytSelectedBotTag = "";
+      if (botSelect) botSelect.value = "";
       syncPost();
       renderYtList(vi);
     });
@@ -7235,13 +8375,94 @@ function toggleFav(id) {
       thanks = '<p>Mei sincerely thanks you for trusting and supporting 💕<br>create what lives in my head</p>';
     }
 
+    var statusBanner =
+      '<div class="comm-status-banner" id="commStatusBanner">' +
+      '<div>' +
+      '<div class="comm-status-pill">🟢 ' + (vi ? "Đang mở nhận đơn (Open)" : "Commissions Open") + "</div>" +
+      '<div class="comm-status-meta">' + (vi
+        ? "Thời gian trả đơn cam kết 3-7 ngày"
+        : "Committed turnaround: 3-7 days") + "</div>" +
+      "</div>" +
+      '<div class="comm-status-actions">' +
+      '<button type="button" class="comm-jump-btn primary" data-comm-jump="#briefBuilder">' + (vi ? "💰 Soạn Brief ngay ↓" : "💰 Estimate & Brief ↓") + "</button>" +
+      "</div></div>";
+
+    var subNav =
+      '<div class="comm-sub-nav" id="commSubNav" role="tablist" aria-label="' + (vi ? "Chọn Commission hoặc Request" : "Choose Commission or Request") + '">' +
+      '<button type="button" class="comm-sub-btn' + (commSubTab === "commission" ? " active" : "") + '" id="commSubBtnPaid" role="tab" aria-selected="' + (commSubTab === "commission" ? "true" : "false") + '" data-comm-sub="commission">' +
+      '<span class="comm-sub-title">💼 ' + (vi ? "Commission (Trả phí)" : "Commission (Paid)") + "</span>" +
+      '<span class="comm-sub-desc">' + (vi ? "Đặt riêng theo plot · Deadline 3-7 ngày" : "Custom build · 3-7 day deadline") + "</span>" +
+      "</button>" +
+      '<button type="button" class="comm-sub-btn' + (commSubTab === "request" ? " active" : "") + '" id="commSubBtnFree" role="tab" aria-selected="' + (commSubTab === "request" ? "true" : "false") + '" data-comm-sub="request">' +
+      '<span class="comm-sub-title">🍀 ' + (vi ? "Request (Miễn phí)" : "Request (Free)") + "</span>" +
+      '<span class="comm-sub-desc">' + (vi ? "Gửi ý tưởng cộng đồng qua Form" : "Community ideas via Google Form") + "</span>" +
+      "</button>" +
+      "</div>";
+
     var brief = buildBriefBuilderHtml(vi);
-    el.innerHTML =
-      '<div class="comm-block">' + head + commTabs(tabs) + '<div class="comm-legit">' + legit + '</div></div>' +
+    var commPanel =
+      '<div class="comm-sub-panel' + (commSubTab === "commission" ? " active" : "") + '" id="commSubPanelPaid" role="tabpanel" data-comm-subpanel="commission"' + (commSubTab === "commission" ? "" : " hidden") + ">" +
+      statusBanner +
+      '<div class="comm-block">' + head + commTabs(tabs) + '<div class="comm-legit">' + legit + "</div></div>" +
       brief +
-      '<div class="comm-block">' + request + '</div>' +
-      '<div class="comm-block">' + payment + '</div>' +
-      '<div class="comm-thanks">' + thanks + '</div>';
+      '<div class="comm-block">' + payment + "</div>" +
+      '<div class="comm-thanks">' + thanks + "</div>" +
+      "</div>";
+
+    var reqPanel =
+      '<div class="comm-sub-panel' + (commSubTab === "request" ? " active" : "") + '" id="commSubPanelFree" role="tabpanel" data-comm-subpanel="request"' + (commSubTab === "request" ? "" : " hidden") + ">" +
+      '<div class="comm-block" id="commRequestBlock">' + request + "</div>" +
+      '<div class="comm-switch-hint">' +
+      '<span>' + (vi
+        ? "Muốn đặt viết riêng theo plot, bảo mật Private hoặc cam kết deadline?"
+        : "Want a custom plot, Private mode, or a guaranteed 3-7 day deadline?") + "</span>" +
+      '<button type="button" class="comm-jump-btn primary" data-switch-comm-sub="commission">💼 ' + (vi ? "Xem Commission (Trả phí)" : "View Commission (Paid)") + "</button>" +
+      "</div>" +
+      '<div class="comm-thanks">' + thanks + "</div>" +
+      "</div>";
+
+    el.innerHTML = subNav + commPanel + reqPanel;
+
+    function setCommSubTab(nextSub) {
+      var utils = window.__meiSiteUtils;
+      commSubTab = utils && typeof utils.normalizeCommSubTab === "function"
+        ? utils.normalizeCommSubTab(nextSub)
+        : (nextSub === "request" ? "request" : "commission");
+      el.querySelectorAll("[data-comm-sub]").forEach(function (btn) {
+        var active = btn.getAttribute("data-comm-sub") === commSubTab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      el.querySelectorAll("[data-comm-subpanel]").forEach(function (pn) {
+        var active = pn.getAttribute("data-comm-subpanel") === commSubTab;
+        pn.classList.toggle("active", active);
+        pn.hidden = !active;
+      });
+    }
+
+    el.querySelectorAll("[data-comm-sub]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        setCommSubTab(btn.getAttribute("data-comm-sub"));
+      });
+    });
+
+    el.querySelectorAll("[data-switch-comm-sub]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        setCommSubTab(btn.getAttribute("data-switch-comm-sub"));
+        var navEl = document.getElementById("commSubNav");
+        if (navEl && navEl.scrollIntoView) navEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    el.querySelectorAll("[data-comm-jump]").forEach(function (jb) {
+      jb.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        var target = el.querySelector(jb.getAttribute("data-comm-jump"));
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
 
     var tabBtns = el.querySelectorAll(".comm-tab");
     var tabPanels = el.querySelectorAll(".comm-tab-panel");
@@ -7284,7 +8505,7 @@ function toggleFav(id) {
         '</div></div>' +
         '<div><div class="brief-label">2. Độ sâu Token</div><div class="brief-pills" data-brief="token">' +
         '<button type="button" class="brief-pill active" data-v="s">&lt; 20K</button>' +
-        '<button type="button" class="brief-pill" data-v="m">20K–50K</button>' +
+        '<button type="button" class="brief-pill" data-v="m">20K-50K</button>' +
         '<button type="button" class="brief-pill" data-v="l">50K+</button>' +
         '<button type="button" class="brief-pill" data-v="free">Tự do</button>' +
         '</div></div>' +
@@ -7304,13 +8525,14 @@ function toggleFav(id) {
         '<textarea class="brief-textarea" id="briefPlot" placeholder="VD: Tổng tài chiếm hữu + thư ký ngây thơ, slow-burn hiện đại..."></textarea></div>' +
         '</div>' +
         '<div class="brief-side">' +
-        '<div><div class="brief-label">Ước tính / Hướng xử lý</div><div class="brief-price" id="briefPrice">50.000 – 100.000 VND</div>' +
-        '<div class="brief-meta" id="briefTime">Thời gian trả đơn: 3 – 5 ngày (trễ nhất 7 ngày)</div></div>' +
+        '<div><div class="brief-label">Ước tính / Hướng xử lý</div><div class="brief-price" id="briefPrice">50.000 - 100.000 VND</div>' +
+        '<div class="brief-meta" id="briefTime">Thời gian trả đơn: 3 - 5 ngày (trễ nhất 7 ngày)</div></div>' +
         '<div class="brief-preview" id="briefPreview"></div>' +
         '<div class="brief-actions">' +
         '<button type="button" class="btn-action btn-chat" id="briefCopy">📋 Sao chép Brief</button>' +
         '<a class="btn-action btn-plot" id="briefFb" href="https://www.facebook.com/nnm.aaei/" target="_blank" rel="noopener">Nhắn Facebook Mei ↗</a>' +
-        '</div></div></div>'
+        '</div>' +
+        '</div></div>'
       );
     }
     return (
@@ -7324,7 +8546,7 @@ function toggleFav(id) {
       '</div></div>' +
       '<div><div class="brief-label">2. Token depth</div><div class="brief-pills" data-brief="token">' +
       '<button type="button" class="brief-pill active" data-v="s">&lt; 20K</button>' +
-      '<button type="button" class="brief-pill" data-v="m">20K–50K</button>' +
+      '<button type="button" class="brief-pill" data-v="m">20K-50K</button>' +
       '<button type="button" class="brief-pill" data-v="l">50K+</button>' +
       '<button type="button" class="brief-pill" data-v="free">Flexible</button>' +
       '</div></div>' +
@@ -7345,13 +8567,14 @@ function toggleFav(id) {
       '<textarea class="brief-textarea" id="briefPlot" placeholder="e.g. Possessive CEO + naive secretary, modern slow-burn..."></textarea></div>' +
       '</div>' +
       '<div class="brief-side">' +
-      '<div><div class="brief-label">Estimate / Next step</div><div class="brief-price" id="briefPrice">$2 – $4</div>' +
-      '<div class="brief-meta" id="briefTime">Turnaround: 3 – 5 days (max 7)</div></div>' +
+      '<div><div class="brief-label">Estimate / Next step</div><div class="brief-price" id="briefPrice">$2 - $4</div>' +
+      '<div class="brief-meta" id="briefTime">Turnaround: 3 - 5 days (max 7)</div></div>' +
       '<div class="brief-preview" id="briefPreview"></div>' +
       '<div class="brief-actions">' +
       '<button type="button" class="btn-action btn-chat" id="briefCopy">📋 Copy Brief</button>' +
       '<a class="btn-action btn-plot" id="briefFb" href="https://www.facebook.com/nnm.aaei/" target="_blank" rel="noopener">Message Mei on Facebook ↗</a>' +
-      '</div></div></div>'
+      '</div>' +
+      '</div></div>'
     );
   }
 
@@ -7406,9 +8629,9 @@ function toggleFav(id) {
         if (!c1 && !c2) c1 = " active";
         group.innerHTML =
           '<button type="button" class="brief-pill' + c1 + '" data-v="ck">' +
-          (vi ? "10.000 – 20.000 ký tự" : "10,000 – 20,000 chars") + "</button>" +
+          (vi ? "10.000 - 20.000 ký tự" : "10,000 - 20,000 chars") + "</button>" +
           '<button type="button" class="brief-pill' + c2 + '" data-v="cl">' +
-          (vi ? "20.000 – 25.000 ký tự" : "20,000 – 25,000 chars") + "</button>";
+          (vi ? "20.000 - 25.000 ký tự" : "20,000 - 25,000 chars") + "</button>";
         return;
       }
       if (otherPlat) {
@@ -7425,7 +8648,7 @@ function toggleFav(id) {
       var tok = map[cur] || "s";
       group.innerHTML =
         '<button type="button" class="brief-pill' + (tok === "s" ? " active" : "") + '" data-v="s">&lt; 20K</button>' +
-        '<button type="button" class="brief-pill' + (tok === "m" ? " active" : "") + '" data-v="m">20K–50K</button>' +
+        '<button type="button" class="brief-pill' + (tok === "m" ? " active" : "") + '" data-v="m">20K-50K</button>' +
         '<button type="button" class="brief-pill' + (tok === "l" ? " active" : "") + '" data-v="l">50K+</button>' +
         '<button type="button" class="brief-pill' + (tok === "free" ? " active" : "") + '" data-v="free">' +
         (vi ? "Tự do" : "Flexible") + "</button>";
@@ -7471,10 +8694,10 @@ function toggleFav(id) {
         time = vi
           ? "Mei cần xem đã biết / đã nghiên cứu tác phẩm này chưa trước khi báo giá và nhận đơn."
           : "Mei needs to check whether this work is already known/researched before quoting or accepting.";
-        if (state.token === "ck") tokenLabel = vi ? "10.000 – 20.000 ký tự (Clank)" : "10,000 – 20,000 chars (Clank)";
-        else if (state.token === "cl") tokenLabel = vi ? "20.000 – 25.000 ký tự (Clank)" : "20,000 – 25,000 chars (Clank)";
+        if (state.token === "ck") tokenLabel = vi ? "10.000 - 20.000 ký tự (Clank)" : "10,000 - 20,000 chars (Clank)";
+        else if (state.token === "cl") tokenLabel = vi ? "20.000 - 25.000 ký tự (Clank)" : "20,000 - 25,000 chars (Clank)";
         else tokenLabel = isFreeToken ? (vi ? "Tự do" : "Flexible")
-          : (state.token === "s" ? "< 20K" : (state.token === "m" ? "20K–50K" : "50K+"));
+          : (state.token === "s" ? "< 20K" : (state.token === "m" ? "20K-50K" : "50K+"));
       } else if (isFreeToken) {
         typeLabel = vi ? "Bot lẻ (OC)" : "Single bot (OC)";
         tokenLabel = vi ? "Tự do" : "Flexible";
@@ -7486,24 +8709,24 @@ function toggleFav(id) {
         /* ClankWorld: giới hạn 25.000 ký tự ≈ dưới 10K token → luôn mức giá thấp nhất */
         typeLabel = vi ? "Bot lẻ (OC)" : "Single bot (OC)";
         tokenLabel = state.token === "ck"
-          ? (vi ? "10.000 – 20.000 ký tự (Clank)" : "10,000 – 20,000 chars (Clank)")
-          : (vi ? "20.000 – 25.000 ký tự (Clank)" : "20,000 – 25,000 chars (Clank)");
-        price = vi ? "50.000 – 100.000 VND" : "$2 – $4";
-        time = vi ? "3 – 5 ngày (trễ nhất 7 ngày)" : "3 – 5 days (max 7)";
+          ? (vi ? "10.000 - 20.000 ký tự (Clank)" : "10,000 - 20,000 chars (Clank)")
+          : (vi ? "20.000 - 25.000 ký tự (Clank)" : "20,000 - 25,000 chars (Clank)");
+        price = vi ? "50.000 - 100.000 VND" : "$2 - $4";
+        time = vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)";
       } else {
         typeLabel = vi ? "Bot lẻ (OC)" : "Single bot (OC)";
         /* Match commission: <20K 50-100K/$2-4 ; 20-50K 100-180K/$4-7 ; 50K+ 180K+/from $7 */
         if (state.token === "s") {
-          price = vi ? "50.000 – 100.000 VND" : "$2 – $4";
-          time = vi ? "3 – 5 ngày (trễ nhất 7 ngày)" : "3 – 5 days (max 7)";
+          price = vi ? "50.000 - 100.000 VND" : "$2 - $4";
+          time = vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)";
           tokenLabel = "< 20K";
         } else if (state.token === "m") {
-          price = vi ? "100.000 – 180.000 VND" : "$4 – $7";
-          time = vi ? "3 – 5 ngày (trễ nhất 7 ngày)" : "3 – 5 days (max 7)";
-          tokenLabel = "20K–50K";
+          price = vi ? "100.000 - 180.000 VND" : "$4 - $7";
+          time = vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)";
+          tokenLabel = "20K-50K";
         } else {
           price = vi ? "180.000 VND trở lên" : "from $7";
-          time = vi ? "5 – 7 ngày" : "5 – 7 days";
+          time = vi ? "5 - 7 ngày" : "5 - 7 days";
           tokenLabel = "50K+";
         }
       }
@@ -7679,25 +8902,149 @@ function toggleFav(id) {
       copyBtn.addEventListener("click", function () {
         if (window.playClick) window.playClick("pop");
         var text = window.__meiBriefText || "";
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(vi ? "Đã sao chép brief!" : "Brief copied!");
-          }).catch(function () { window.prompt("Copy:", text); });
-        } else {
-          window.prompt("Copy:", text);
+        copyTextSilently(text, function () {
+          showToast(vi ? "Đã sao chép brief!" : "Brief copied!");
+        });
+      });
+    }
+    var fbBtn = document.getElementById("briefFb");
+    if (fbBtn) {
+      fbBtn.addEventListener("click", function () {
+        if (window.playClick) window.playClick("pop");
+        var text = window.__meiBriefText || "";
+        if (text) {
+          copyTextSilently(text, function () {
+            showToast(vi ? "Đã tự copy Brief! Chỉ cần dán vào Messenger cho Mei nhé 💕" : "Brief auto-copied! Just paste it in Messenger 💕");
+          });
         }
       });
     }
     refresh();
   }
 
+  function copyTextSilently(text, onSuccess) {
+    function execFallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok && typeof onSuccess === "function") onSuccess();
+        return ok;
+      } catch (e) { return false; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        if (typeof onSuccess === "function") onSuccess();
+      }).catch(function () {
+        execFallback();
+      });
+    } else {
+      execFallback();
+    }
+  }
+
   function renderCommands() {
     var t = I18N[lang];
+    var vi = lang === "vi";
+    var guideBox = document.getElementById("cmdGuideBox");
+    if (guideBox) {
+      guideBox.innerHTML =
+        '<div class="cmd-guide-box">' +
+        "<h3>" + (vi ? "📌 Hướng dẫn dán &amp; dùng Lệnh" : "📌 How &amp; Where to Use Commands") + "</h3>" +
+        '<ol class="cmd-guide-steps">' +
+        "<li><strong>" + (vi ? "Cài vào Bot / Phiên chat:" : "Install into Bot / Chat:") + "</strong> " +
+          (vi
+            ? "Mở thẻ lệnh bên dưới, sao chép toàn bộ rồi dán vào <strong>System Prompt / Custom Instructions / Chat Memory</strong>."
+            : "Open a full prompt card below, copy it, and paste into <strong>System Prompt / Custom Instructions / Chat Memory</strong>.") + "</li>" +
+        "<li><strong>" + (vi ? "Gọi nhanh trong khung chat:" : "Trigger during RP:") + "</strong> " +
+          (vi
+            ? "Khi đã cài <em>7 lệnh Phụ Trợ</em> (hoặc copy lẻ từng lệnh bên dưới), bạn chỉ cần gõ ngắn gọn <code>/status</code>, <code>/mind</code>, <code>/drama</code>... ngay trong tin nhắn."
+            : "Once the <em>7 Auxiliary Commands</em> prompt (or an individual command prompt below) is installed, just type <code>/status</code>, <code>/mind</code>, <code>/drama</code>... in chat.") + "</li>" +
+        "</ol></div>";
+    }
+
     var list = COMMANDS[lang] || COMMANDS.vi;
+    var auxCmd = list.find(function (c) { return c.id === "command"; });
+    var fullAuxText = auxCmd ? auxCmd.content : "";
+
+    var quickWrap = document.getElementById("quickCmdSection");
+    if (quickWrap) {
+      var utils = window.__meiSiteUtils;
+      var quickList = (utils && utils.QUICK_SLASH_COMMANDS) || [
+        { num: 1, cmd: "/status", copyText: "/status ", viTitle: "Xem bảng tâm lý & chỉ số", enTitle: "Psychological status & stats", viHint: "Gõ /status hoặc /status [Tên]", enHint: "Type /status or /status [Name]" },
+        { num: 2, cmd: "/mind", copyText: "/mind ", viTitle: "Đọc suy nghĩ thầm kín", enTitle: "Read inner thoughts", viHint: "Gõ /mind hoặc /mind [Tên]", enHint: "Type /mind or /mind [Name]" },
+        { num: 3, cmd: "/addnpc:", copyText: "/addnpc: [Tên] | [Vai trò] | [Tính cách]", viTitle: "Thêm NPC mới vào thế giới", enTitle: "Add a new NPC to world", viHint: "Điền tên, vai trò, tính cách", enHint: "Fill Name | Role | Personality" },
+        { num: 4, cmd: "/checkphone", copyText: "/checkphone ", viTitle: "Lén kiểm tra điện thoại", enTitle: "Check character phone", viHint: "Gõ /checkphone [Tên]", enHint: "Type /checkphone [Name]" },
+        { num: 5, cmd: "/pov", copyText: "/pov ", viTitle: "Đổi góc nhìn sang nhân vật khác", enTitle: "Switch POV to another char", viHint: "Gõ /pov [Tên]", enHint: "Type /pov [Name]" },
+        { num: 6, cmd: "/text", copyText: "/text [Tên]: ", viTitle: "Nhắn tin từ xa khi khác chỗ", enTitle: "Send remote text message", viHint: "Gõ /text [Tên]: [Nội dung]", enHint: "Type /text [Name]: [Message]" },
+        { num: 7, cmd: "/drama", copyText: "/drama ", viTitle: "Kích hoạt biến cố bất ngờ", enTitle: "Trigger unexpected drama", viHint: "Gõ /drama hoặc /drama [gợi ý]", enHint: "Type /drama or /drama [hint]" }
+      ];
+      var sectionPayloads = {};
+      quickWrap.innerHTML =
+        '<div class="quick-cmd-card">' +
+        '<div class="quick-cmd-head">' +
+        "<h3>" + (vi ? "⚡ Copy từng lệnh trong bộ 7 lệnh Phụ Trợ" : "⚡ Copy Individual Prompts (7 Auxiliary Commands)") + "</h3>" +
+        '<span class="quick-cmd-sub">' + (vi ? "Bấm Copy để lấy trọn bộ prompt hướng dẫn của riêng lệnh đó" : "Click Copy to grab the complete prompt rules for that single command") + "</span>" +
+        "</div>" +
+        '<div class="quick-cmd-grid">' +
+        quickList.map(function (item, idx) {
+          var n = item.num || (idx + 1);
+          var fullSection = (utils && utils.extractAuxCommandSection)
+            ? utils.extractAuxCommandSection(fullAuxText, n)
+            : "";
+          var payload = fullSection || item.copyText || item.cmd;
+          sectionPayloads[item.cmd] = payload;
+          var lenLabel = payload.length >= 1000
+            ? ("~" + (payload.length / 1000).toFixed(1) + "K " + t.charsLabel)
+            : (payload.length + " " + t.charsLabel);
+          return (
+            '<div class="quick-cmd-item">' +
+              '<div class="quick-cmd-info">' +
+                '<div class="quick-cmd-code">' + escapeHtml(item.cmd) + "</div>" +
+                '<div class="quick-cmd-title">' + escapeHtml(vi ? item.viTitle : item.enTitle) + "</div>" +
+                '<div class="quick-cmd-hint">' + escapeHtml((vi ? item.viHint : item.enHint) + " · " + lenLabel) + "</div>" +
+              "</div>" +
+              '<button type="button" class="quick-copy-btn" data-quick-cmd="' + escapeHtml(item.cmd) + '" aria-label="' + escapeHtml((vi ? "Copy toàn bộ prompt lệnh " : "Copy full prompt for ") + item.cmd) + '">' +
+                "📋 Copy" +
+              "</button>" +
+            "</div>"
+          );
+        }).join("") +
+        "</div></div>";
+
+      quickWrap.querySelectorAll("[data-quick-cmd]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (window.playClick) window.playClick("pop");
+          var cmdKey = btn.getAttribute("data-quick-cmd") || "";
+          var payload = sectionPayloads[cmdKey] || cmdKey;
+          copyTextSilently(payload, function () {
+            showToast((vi ? "Đã copy toàn bộ lệnh " : "Copied full prompt for ") + cmdKey + " (" + payload.length + " " + t.charsLabel + ")!");
+          });
+        });
+      });
+    }
+
+    var heading = document.getElementById("cmdListHeading");
+    if (heading) {
+      heading.textContent = vi ? "📚 Bộ System Prompt & Ghi chú đầy đủ" : "📚 Full System Prompts & Notes";
+    }
+
     cmdList.innerHTML = list.map(function (cmd) {
+      var badge = cmd.id.indexOf("tips") === 0
+        ? (vi ? "Lưu ý" : "Note")
+        : "System Prompt";
       return (
         '<button type="button" class="cmd-card" data-cmd="' + escapeHtml(cmd.id) + '">' +
-        '<div><div class="cmd-card-name">' + escapeHtml(cmd.name) + "</div>" +
+        '<div><span class="cmd-badge">' + badge + "</span>" +
+        '<div class="cmd-card-name">' + escapeHtml(cmd.name) + "</div>" +
         '<div class="cmd-card-meta">' +
         "<span>" + cmd.chars + " " + t.charsLabel + "</span>" +
         "<span>" + cmd.tokens + " " + t.tokensLabel + "</span>" +
@@ -7743,15 +9090,9 @@ function toggleFav(id) {
   document.getElementById("cmdCopyBtn").addEventListener("click", function () {
     window.playClick("pop");
     var t = I18N[lang];
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(currentCmdContent).then(function () {
-        showToast(t.copied);
-      }).catch(function () {
-        window.prompt("Copy:", currentCmdContent);
-      });
-    } else {
-      window.prompt("Copy:", currentCmdContent);
-    }
+    copyTextSilently(currentCmdContent, function () {
+      showToast(t.copied);
+    });
   });
 
   var music = new Audio("assets/music/music.mp3");
@@ -7866,12 +9207,24 @@ function toggleFav(id) {
   function render(forceIncludeId, forceId) {
     var t = I18N[lang];
     var q = search.value.trim().toLowerCase();
-    var filtered = botsForLang().filter(function (bot) {
-      var hay = [bot.name, bot.type, bot.hook, bot.id].concat(bot.tags || []).join(" ").toLowerCase();
-      var ms = !q || hay.indexOf(q) !== -1;
-      var mt = activeFilter === "All" || bot.tags.indexOf(activeFilter) !== -1;
-      return ms && mt;
-    });
+    var base = botsForLang();
+    var utils = window.__meiSiteUtils;
+    var filtered = utils && utils.filterAndSortBots
+      ? utils.filterAndSortBots(base, {
+          query: q,
+          tag: activeFilter,
+          status: botStatusFilter,
+          category: botCatFilter,
+          platform: botPlatFilter,
+          sort: botSortMode,
+          getLikes: displayLikes
+        })
+      : base.filter(function (bot) {
+          var hay = [bot.name, bot.type, bot.hook, bot.id].concat(bot.tags || []).join(" ").toLowerCase();
+          var ms = !q || hay.indexOf(q) !== -1;
+          var mt = activeFilter === "All" || bot.tags.indexOf(activeFilter) !== -1;
+          return ms && mt;
+        });
     if (forceIncludeId && forceId) {
       var extra = BOT_DATA.find(function (b) { return b.id === forceId; });
       if (extra && !filtered.some(function (b) { return b.id === forceId; })) {
@@ -7886,11 +9239,11 @@ function toggleFav(id) {
       var hasPlot = !isLocked && bot.rentryLink && bot.rentryLink !== "#";
       var likeCount = displayLikes(bot);
       var orderedTags = sortTags(normalizeBotTags(bot.tags.slice()));
-      var plotHref = hasPlot ? escapeHtml(bot.rentryLink) : "javascript:void(0)";
+      var plotHref = hasPlot ? escapeHtml(bot.rentryLink) : "#";
       var plotMissingMsg = isLocked ? (lockCopy.desc || t.plotMissing) : t.plotMissing;
       var plotAttr = hasPlot
-        ? 'onclick="playClick(\'soft\')"'
-        : 'onclick="playClick(\'soft\');alert(' + JSON.stringify(plotMissingMsg) + ');return false;"';
+        ? 'target="_blank" rel="noopener" onclick="playClick(\'soft\')"'
+        : 'data-no-plot="' + escapeHtml(plotMissingMsg) + '"';
       var chatLabel = isLocked ? (lockCopy.chat || t.chat) : t.chat;
       var labelCls = "cover-label" + (isLocked ? " remake-label" : "");
       var remakeNoteHtml = isLocked
@@ -7923,7 +9276,7 @@ function toggleFav(id) {
         remakeNoteHtml +
         '<div class="tags">' + tagsHtml + "</div>" +
         '<div class="btn-group">' +
-        '<a href="' + plotHref + '" target="_blank" class="btn-action btn-plot" ' + plotAttr + ">" + t.plot + "</a>" +
+        '<a href="' + plotHref + '" class="btn-action btn-plot" ' + plotAttr + ">" + t.plot + "</a>" +
         '<button type="button" class="btn-action btn-chat' + (isLocked ? " remake" : "") + '" data-meet="' + escapeHtml(bot.id) + '">' + chatLabel + "</button>" +
         '<button type="button" class="btn-action btn-share" data-share="' + escapeHtml(bot.id) + '" title="Share">🔗</button>' +
         "</div></div></article>"
@@ -7936,7 +9289,14 @@ function toggleFav(id) {
   }
 
   grid.addEventListener("click", function (e) {
-    
+    var noPlotEl = e.target.closest("[data-no-plot]");
+    if (noPlotEl) {
+      e.preventDefault();
+      if (window.playClick) window.playClick("soft");
+      showToast(noPlotEl.getAttribute("data-no-plot") || I18N[lang].plotMissing);
+      return;
+    }
+
     var favBtn = e.target.closest("[data-fav]");
     if (favBtn) {
       if (window.playClick) window.playClick("pop");
@@ -7982,18 +9342,10 @@ function toggleFav(id) {
           shareBtn.classList.remove("share-ok");
         }, 1400);
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () {
-          showToast(I18N[lang].shareCopied);
-          flashShareOk();
-        }).catch(function () {
-          window.prompt("Copy link:", url);
-          flashShareOk();
-        });
-      } else {
-        window.prompt("Copy link:", url);
+      copyTextSilently(url, function () {
+        showToast(I18N[lang].shareCopied);
         flashShareOk();
-      }
+      });
     }
   });
 
@@ -8002,7 +9354,16 @@ function toggleFav(id) {
     var botParam = params.get("bot");
     if (botParam) deepLinkBotId = botParam;
     var tabParam = params.get("tab") || params.get("page");
-    if (tabParam) deepLinkTabId = normalizeTabId(tabParam) || tabParam;
+    var subParam = params.get("sub");
+    if (tabParam) {
+      deepLinkTabId = normalizeTabId(tabParam) || tabParam;
+      if (String(tabParam).toLowerCase().trim() === "request" && !subParam) {
+        commSubTab = "request";
+      }
+    }
+    if (subParam) {
+      commSubTab = (String(subParam).toLowerCase().trim() === "request") ? "request" : "commission";
+    }
   } catch (e) {}
 
   
@@ -8012,14 +9373,14 @@ function toggleFav(id) {
       "Feedback của bạn là vitamin cho Mei đó, Mei uống vào rồi làm ra mấy con bot xịn hơn cho bây bi liền ❤️‍🩹",
       "Plot chưa có? Đừng lo, Mei đang cập nhật dần ✨",
       "Gặp Bot cần qua bước Shopee một xíu… hoặc dùng TpChar nếu bây bi có credit nha!",
-      "Có nhu cầu cần Mei tạo Bot/OpenWorld thì bấm vào tab \"Commision & Request\" nhenn 🍒",
+      "Có nhu cầu cần Mei tạo Bot thì bấm vào tab \"Commission & Request\" nhenn 🍒",
       "Cảm ơn nàng/chàng rất nhiều vì đã ghé xem Web của Mei nhaa~"
     ],
     en: [
       "Your feedback is like a vitamin for Mei - once Mei takes it in, Mei'll whip up even better bots for you! 💕",
       "Missing plot? Mei's updating them gradually ✨",
       "Tap Meet Bot to open platform links right away~",
-      "If you'd like Mei to create a Bot/OpenWorld for you, please head over to the \"Commision & Request\" tab 🍒",
+      "If you'd like Mei to create a Bot for you, please head over to the \"Commission & Request\" tab 🍒",
       "Thank you so much for visiting AnnaMei's Web~"
     ]
   };
@@ -8359,9 +9720,252 @@ function toggleFav(id) {
   showMeiQuote();
     if (window.__meiUpdateVisitLabel) window.__meiUpdateVisitLabel();
     if (window.__meiUpdateRandomLabel) window.__meiUpdateRandomLabel();
+  renderFilterControls();
   renderFilters();
+
+  window.__meiBridge = {
+    getLang: function () { return lang; },
+    showToast: showToast,
+    onUtilsReady: function () {
+      renderFilterControls();
+      render();
+      if (activePage === "commands") renderCommands();
+      if (activePage === "commission") renderComm();
+      if (activePage === "feedback") renderFeedback();
+    }
+  };
+
+  try {
+    var autoParams = new URLSearchParams(window.location.search);
+    if (autoParams.get("autostart") === "1") {
+      var autoLang = autoParams.get("lang") === "en" ? "en" : "vi";
+      enterSite(autoLang, { instant: true });
+    }
+  } catch (e) {}
 })();
 
+</script>
+<!-- Hiệu ứng mở cửa + nút tiếp sức (gộp từ js/site-enhancements.js) -->
+<script>
+(function () {
+const formatVisitGreeting = window.__meiSiteUtilsExtra.formatVisitGreeting;
+const getKudosMilestone = window.__meiSiteUtilsExtra.getKudosMilestone;
+
+
+const VISITS_KEY = 'mei_personal_visits_v1';
+const KUDOS_KEY = 'mei_kudos_total_v1';
+
+function getBridge() {
+  return window.__meiBridge || {};
+}
+
+function getLang() {
+  const b = getBridge();
+  if (typeof b.getLang === 'function') return b.getLang();
+  return document.documentElement.lang === 'en' ? 'en' : 'vi';
+}
+
+function isReduceMotion() {
+  return document.body.classList.contains('reduce-motion');
+}
+
+function playSound(kind) {
+  if (typeof window.playClick === 'function') {
+    window.playClick(kind || 'soft');
+  }
+}
+
+/* ================================
+ * 1. WELCOME VISIT COUNTER & ENTRANCE CURTAIN
+ * ================================ */
+function initEntranceFeature() {
+  let visits = 1;
+  try {
+    const prev = parseInt(localStorage.getItem(VISITS_KEY) || '0', 10) || 0;
+    visits = prev + 1;
+    localStorage.setItem(VISITS_KEY, String(visits));
+  } catch {
+    visits = 1;
+  }
+
+  const hour = new Date().getHours();
+  const pill = document.getElementById('welcomeGreetingPill');
+  if (pill) {
+    const viText = formatVisitGreeting(hour, visits, 'vi');
+    const enText = formatVisitGreeting(hour, visits, 'en');
+    pill.innerHTML = `<span>${viText}</span><span class="pill-sep">·</span><span>${enText}</span>`;
+  }
+
+  const curtain = document.getElementById('entranceCurtain');
+  const stampEl = document.getElementById('curtainStamp');
+  const mainWrap = document.getElementById('mainWrap');
+  let curtainTimer1 = null;
+  let curtainTimer2 = null;
+
+  window.__meiRunEntranceCurtain = function (selectedLang, reduced) {
+    if (!mainWrap) return;
+    if (reduced || !curtain) {
+      mainWrap.classList.remove('entrance-stagger');
+      return;
+    }
+
+    clearTimeout(curtainTimer1);
+    clearTimeout(curtainTimer2);
+
+    if (stampEl) {
+      stampEl.textContent = formatVisitGreeting(new Date().getHours(), visits, selectedLang);
+    }
+
+    curtain.classList.remove('split', 'done');
+    curtain.classList.add('active');
+    curtain.setAttribute('aria-hidden', 'false');
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        curtainTimer1 = setTimeout(() => {
+          curtain.classList.add('split');
+          mainWrap.classList.add('entrance-stagger');
+        }, 420);
+
+        curtainTimer2 = setTimeout(() => {
+          curtain.classList.remove('active', 'split');
+          curtain.classList.add('done');
+          curtain.setAttribute('aria-hidden', 'true');
+        }, 1300);
+      });
+    });
+  };
+}
+
+/* ================================
+ * 2. KUDOS / CHEER FOR MEI BUTTON
+ * ================================ */
+function initKudosFeature() {
+  const btn = document.getElementById('kudosBtn');
+  const labelEl = document.getElementById('kudosLabel');
+  const countEl = document.getElementById('kudosCount');
+  const milestoneEl = document.getElementById('kudosMilestone');
+
+  let count = 0;
+  try {
+    count = parseInt(localStorage.getItem(KUDOS_KEY) || '0', 10) || 0;
+  } catch {
+    count = 0;
+  }
+
+  let milestoneTimer = null;
+
+  function renderKudosText() {
+    const lang = getLang();
+    if (labelEl) {
+      labelEl.textContent = lang === 'en' ? 'Cheer for Mei' : 'Tiếp sức cho Mei';
+    }
+    if (countEl) {
+      countEl.textContent = String(count);
+    }
+    if (btn) {
+      btn.setAttribute(
+        'aria-label',
+        lang === 'en'
+          ? `Cheer for Mei (${count} cheers)`
+          : `Tiếp sức cho Mei (${count} lượt)`
+      );
+    }
+  }
+
+  function spawnParticles() {
+    if (!btn || isReduceMotion()) return;
+    const emojis = ['👏', '🍒', '✨', '💛', '🌸'];
+    const burstCount = 6;
+    for (let i = 0; i < burstCount; i++) {
+      const span = document.createElement('span');
+      span.className = 'kudos-particle';
+      span.textContent = emojis[i % emojis.length];
+      const angle = (-Math.PI * 0.85) + (i / (burstCount - 1)) * (Math.PI * 0.7);
+      const dist = 36 + Math.random() * 28;
+      const dx = Math.round(Math.cos(angle) * dist);
+      const dy = Math.round(Math.sin(angle) * dist - 12);
+      span.style.setProperty('--dx', `${dx}px`);
+      span.style.setProperty('--dy', `${dy}px`);
+      btn.appendChild(span);
+      setTimeout(() => span.remove(), 750);
+    }
+  }
+
+  function triggerKudos() {
+    count += 1;
+    try {
+      localStorage.setItem(KUDOS_KEY, String(count));
+    } catch {}
+
+    if (window.meiRtdb) {
+      try {
+        window.meiRtdb.ref('stats/kudos').transaction((cur) => (typeof cur === 'number' ? cur : 0) + 1).catch(() => {});
+      } catch {}
+    }
+
+    renderKudosText();
+    playSound('pop');
+
+    if (btn && !isReduceMotion()) {
+      btn.classList.remove('popping');
+      void btn.offsetWidth;
+      btn.classList.add('popping');
+      spawnParticles();
+    }
+
+    const lang = getLang();
+    const msg = getKudosMilestone(count, lang);
+    if (msg) {
+      if (milestoneEl) {
+        milestoneEl.textContent = msg;
+        milestoneEl.classList.add('show');
+        clearTimeout(milestoneTimer);
+        milestoneTimer = setTimeout(() => milestoneEl.classList.remove('show'), 4500);
+      }
+      const b = getBridge();
+      if (typeof b.showToast === 'function') b.showToast(msg);
+    }
+  }
+
+  renderKudosText();
+  if (btn) {
+    btn.addEventListener('click', triggerKudos);
+  }
+
+  return {
+    renderKudosText,
+  };
+}
+
+/* ================================
+ * BOOTSTRAP
+ * ================================ */
+function bootstrap() {
+  initEntranceFeature();
+  const kudos = initKudosFeature();
+
+  const obs = new MutationObserver(() => {
+    kudos.renderKudosText();
+  });
+  obs.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang'],
+  });
+
+  const bridge = getBridge();
+  if (typeof bridge.onUtilsReady === 'function') {
+    bridge.onUtilsReady();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrap);
+} else {
+  bootstrap();
+}
+
+})();
 </script>
 </body>
 </html>
