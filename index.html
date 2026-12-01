@@ -3475,65 +3475,117 @@
     .comm-sub-nav {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 0 0 18px;
+      gap: 14px;
+      margin: 6px 0 22px;
     }
     .comm-sub-btn {
+      position: relative;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 4px;
-      padding: 15px 18px;
-      min-height: 68px;
-      border-radius: 16px;
-      border: 1.5px solid var(--line);
-      background: var(--bg-card);
-      color: var(--ink);
+      align-items: center;
+      gap: 13px;
+      padding: 16px 16px 16px 14px;
+      min-height: 88px;
+      border-radius: 28px;
+      border: 2px solid rgba(196, 120, 114, 0.6);
+      background: linear-gradient(150deg, #fffaf7 0%, #fbe3dd 100%);
+      color: #5a2f2b;
       text-align: left;
       cursor: pointer;
       font-family: var(--font-body);
-      box-shadow: 0 4px 0 rgba(80, 45, 40, 0.12), var(--shadow);
-      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.16s ease;
+      box-shadow: 0 6px 0 rgba(155, 77, 72, 0.26), 0 16px 28px rgba(155, 77, 72, 0.16);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, background 0.2s ease, box-shadow 0.18s ease;
     }
     .comm-sub-btn:hover:not(.active) {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+      transform: translateY(-3px);
+      border-color: #b3625d;
+      box-shadow: 0 9px 0 rgba(155, 77, 72, 0.26), 0 20px 32px rgba(155, 77, 72, 0.2);
     }
     .comm-sub-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 rgba(80, 45, 40, 0.16);
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(155, 77, 72, 0.3);
     }
-    .comm-sub-btn.active {
-      background: linear-gradient(155deg, #c47872 0%, #9b4d48 100%);
-      color: #fffaf7;
-      border-color: transparent;
-      box-shadow: 0 5px 0 rgba(105, 42, 38, 0.32), 0 12px 24px rgba(155, 77, 72, 0.24);
+    .comm-sub-icon {
+      flex: none;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 24px; line-height: 1;
+      background: linear-gradient(155deg, #e29a93 0%, #b45a54 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 10px rgba(155, 77, 72, 0.3);
     }
-    body.theme-dark .comm-sub-btn {
-      background: rgba(48, 40, 38, 0.96);
-      color: #faf4f0;
-      border-color: rgba(255, 230, 220, 0.2);
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0, 0, 0, 0.25);
+    .comm-sub-btn[data-comm-sub="request"] .comm-sub-icon {
+      background: linear-gradient(155deg, #a6d9b6 0%, #4f9a6b 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 4px 10px rgba(60, 130, 90, 0.3);
     }
-    body.theme-dark .comm-sub-btn.active {
-      background: linear-gradient(155deg, #d8968f 0%, #b56c66 100%);
-      color: #1a1614;
-      border-color: transparent;
-      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.42), 0 12px 24px rgba(216, 150, 143, 0.22);
+    .comm-sub-text {
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column; gap: 4px;
     }
     .comm-sub-title {
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       line-height: 1.25;
       letter-spacing: -0.01em;
     }
     .comm-sub-desc {
       font-size: 12px;
       line-height: 1.4;
-      opacity: 0.85;
+      opacity: 0.8;
       font-weight: 500;
     }
+    .comm-sub-arrow {
+      flex: none;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 17px; font-weight: 800; line-height: 1;
+      color: #fffaf7;
+      background: #b3625d;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, color 0.2s ease;
+    }
+    /* Chưa chọn mục nào: mũi tên nhích nhẹ để mời bấm */
+    .comm-sub-nav:not(:has(.comm-sub-btn.active)) .comm-sub-arrow {
+      animation: commArrowNudge 1.6s ease-in-out infinite;
+    }
+    @keyframes commArrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+    body.reduce-motion .comm-sub-arrow { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { .comm-sub-arrow { animation: none !important; } }
+    .comm-sub-btn.active {
+      background: linear-gradient(155deg, #c47872 0%, #9b4d48 100%);
+      color: #fffaf7;
+      border-color: transparent;
+      box-shadow: 0 6px 0 rgba(105, 42, 38, 0.34), 0 16px 28px rgba(155, 77, 72, 0.26);
+    }
+    .comm-sub-btn.active .comm-sub-icon {
+      background: #fffaf7;
+      box-shadow: 0 4px 10px rgba(80, 30, 26, 0.3);
+    }
+    .comm-sub-btn.active .comm-sub-arrow {
+      background: #fffaf7;
+      color: #9b4d48;
+      transform: rotate(90deg);
+    }
+    body.theme-dark .comm-sub-btn {
+      background: linear-gradient(150deg, rgba(66, 53, 50, 0.98) 0%, rgba(48, 38, 36, 0.98) 100%);
+      color: #faf4f0;
+      border-color: rgba(224, 163, 156, 0.6);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4), 0 14px 26px rgba(0, 0, 0, 0.3);
+    }
+    body.theme-dark .comm-sub-btn:hover:not(.active) {
+      border-color: #e8aaa3;
+    }
+    body.theme-dark .comm-sub-arrow { background: #d8968f; color: #2a1c1a; }
+    body.theme-dark .comm-sub-btn.active {
+      background: linear-gradient(155deg, #d8968f 0%, #b56c66 100%);
+      color: #1a1614;
+      border-color: transparent;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45), 0 14px 26px rgba(216, 150, 143, 0.24);
+    }
+    body.theme-dark .comm-sub-btn.active .comm-sub-icon { background: #fff4ef; }
+    body.theme-dark .comm-sub-btn.active .comm-sub-arrow { background: #2a1c1a; color: #f3c9c3; }
     .comm-sub-panel {
       display: none;
     }
@@ -3565,10 +3617,13 @@
       color: #f5ebe6;
     }
     @media (max-width: 520px) {
-      .comm-sub-nav { gap: 8px; }
-      .comm-sub-btn { padding: 11px 11px; min-height: 58px; border-radius: 14px; }
-      .comm-sub-title { font-size: clamp(12px, 3.25vw, 13.5px); white-space: nowrap; }
+      .comm-sub-nav { gap: 10px; }
+      .comm-sub-btn { flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 16px 10px 14px; min-height: 124px; border-radius: 24px; }
+      .comm-sub-icon { width: 46px; height: 46px; font-size: 21px; }
+      .comm-sub-text { align-items: center; flex: none; }
+      .comm-sub-title { font-size: clamp(13px, 3.6vw, 14.5px); }
       .comm-sub-desc { font-size: 11px; }
+      .comm-sub-arrow { position: absolute; top: 9px; right: 9px; width: 26px; height: 26px; font-size: 14px; }
     }
     .brief-steps-hint {
       font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 4px; text-align: left;
@@ -3700,7 +3755,6 @@
         <button type="button" class="theme-btn active" data-theme="light" id="themeLightBtn">☀️ Light</button>
         <button type="button" class="theme-btn" data-theme="dark" id="themeDarkBtn">🌙 Dark</button>
       </div>
-      <div class="welcome-greeting-pill" id="welcomeGreetingPill" aria-live="polite"></div>
       <div class="lang-row">
         <button type="button" class="lang-btn vi" id="btnVi"><span class="flag">🇻🇳</span> Tiếng Việt</button>
         <button type="button" class="lang-btn" id="btnEn"><span class="flag">🇬🇧</span> English</button>
@@ -3714,24 +3768,24 @@
         <svg width="96" height="140" viewBox="0 0 96 140" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="wineTailL" x1="92" y1="56" x2="36" y2="132" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#611223"/>
-              <stop offset="52%" stop-color="#8b1d34"/>
-              <stop offset="100%" stop-color="#4e0c1a"/>
+              <stop offset="0%" stop-color="#e8b4ae"/>
+              <stop offset="52%" stop-color="#d4928c"/>
+              <stop offset="100%" stop-color="#c47872"/>
             </linearGradient>
             <linearGradient id="wineLoopL" x1="20" y1="14" x2="92" y2="66" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#a82843"/>
-              <stop offset="48%" stop-color="#7c172c"/>
-              <stop offset="100%" stop-color="#530d1c"/>
+              <stop offset="0%" stop-color="#f0c8c2"/>
+              <stop offset="48%" stop-color="#e0a39c"/>
+              <stop offset="100%" stop-color="#d4928c"/>
             </linearGradient>
             <linearGradient id="wineKnotL" x1="75" y1="38" x2="96" y2="63" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#b42d49"/>
-              <stop offset="100%" stop-color="#6f1427"/>
+              <stop offset="0%" stop-color="#e8b4ae"/>
+              <stop offset="100%" stop-color="#c47872"/>
             </linearGradient>
           </defs>
           <path d="M90,56 C78,76 58,104 34,126 L54,116 L60,134 C74,110 86,82 95,62 Z" fill="url(#wineTailL)" stroke="rgba(247,208,214,0.4)" stroke-width="1.15" stroke-linejoin="round"/>
           <path d="M87,64 C75,84 59,106 44,121" stroke="rgba(247,208,214,0.28)" stroke-width="1.3" stroke-linecap="round"/>
           <path d="M94,45 C74,18 30,8 14,28 C4,42 14,68 42,68 C64,68 82,60 94,55 Z" fill="url(#wineLoopL)" stroke="rgba(247,208,214,0.44)" stroke-width="1.25" stroke-linejoin="round"/>
-          <path d="M92,49 C74,34 42,28 32,40 C26,48 38,58 58,56 C74,55 86,53 92,52 Z" fill="#460a17" opacity="0.72"/>
+          <path d="M92,49 C74,34 42,28 32,40 C26,48 38,58 58,56 C74,55 86,53 92,52 Z" fill="#b8928c" opacity="0.45"/>
           <path d="M86,43 C68,24 34,17 20,30" stroke="rgba(250,218,224,0.34)" stroke-width="1.5" stroke-linecap="round"/>
           <path d="M96,38 L84,38 C78,38 75,44 75,51 C75,58 78,63 84,63 L96,63 Z" fill="url(#wineKnotL)" stroke="rgba(247,208,214,0.45)" stroke-width="1.2" stroke-linejoin="round"/>
           <path d="M96,42 C87,42 82,45 81,50" stroke="rgba(250,218,224,0.38)" stroke-width="1.3" stroke-linecap="round"/>
@@ -3743,24 +3797,24 @@
         <svg width="96" height="140" viewBox="96 0 96 140" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="wineTailR" x1="100" y1="56" x2="156" y2="132" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#611223"/>
-              <stop offset="52%" stop-color="#8b1d34"/>
-              <stop offset="100%" stop-color="#4e0c1a"/>
+              <stop offset="0%" stop-color="#e8b4ae"/>
+              <stop offset="52%" stop-color="#d4928c"/>
+              <stop offset="100%" stop-color="#c47872"/>
             </linearGradient>
             <linearGradient id="wineLoopR" x1="172" y1="14" x2="100" y2="66" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#a82843"/>
-              <stop offset="48%" stop-color="#7c172c"/>
-              <stop offset="100%" stop-color="#530d1c"/>
+              <stop offset="0%" stop-color="#f0c8c2"/>
+              <stop offset="48%" stop-color="#e0a39c"/>
+              <stop offset="100%" stop-color="#d4928c"/>
             </linearGradient>
             <linearGradient id="wineKnotR" x1="117" y1="38" x2="96" y2="63" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#b42d49"/>
-              <stop offset="100%" stop-color="#6f1427"/>
+              <stop offset="0%" stop-color="#e8b4ae"/>
+              <stop offset="100%" stop-color="#c47872"/>
             </linearGradient>
           </defs>
           <path d="M102,56 C114,76 134,104 158,126 L138,116 L132,134 C118,110 106,82 97,62 Z" fill="url(#wineTailR)" stroke="rgba(247,208,214,0.4)" stroke-width="1.15" stroke-linejoin="round"/>
           <path d="M105,64 C117,84 133,106 148,121" stroke="rgba(247,208,214,0.28)" stroke-width="1.3" stroke-linecap="round"/>
           <path d="M98,45 C118,18 162,8 178,28 C188,42 178,68 150,68 C128,68 110,60 98,55 Z" fill="url(#wineLoopR)" stroke="rgba(247,208,214,0.44)" stroke-width="1.25" stroke-linejoin="round"/>
-          <path d="M100,49 C118,34 150,28 160,40 C166,48 154,58 134,56 C118,55 106,53 100,52 Z" fill="#460a17" opacity="0.72"/>
+          <path d="M100,49 C118,34 150,28 160,40 C166,48 154,58 134,56 C118,55 106,53 100,52 Z" fill="#b8928c" opacity="0.45"/>
           <path d="M106,43 C124,24 158,17 172,30" stroke="rgba(250,218,224,0.34)" stroke-width="1.5" stroke-linecap="round"/>
           <path d="M96,38 L108,38 C114,38 117,44 117,51 C117,58 114,63 108,63 L96,63 Z" fill="url(#wineKnotR)" stroke="rgba(247,208,214,0.45)" stroke-width="1.2" stroke-linejoin="round"/>
           <path d="M96,42 C105,42 110,45 111,50" stroke="rgba(250,218,224,0.38)" stroke-width="1.3" stroke-linecap="round"/>
@@ -3789,7 +3843,7 @@
         <h1 class="brand"><span class="brand-deco" aria-hidden="true">🌸</span><span class="brand-deco" aria-hidden="true">✦</span>𝓐𝓷𝓷𝓪𝓜𝓮𝓲<span class="brand-deco" aria-hidden="true">♡</span><span class="brand-deco" aria-hidden="true">🌼</span></h1>
         <div class="brand-ornament" aria-hidden="true">✿ · 🍃 · ✦ · 💕 · 🌸</div>
         <div class="tagline" id="tagline">create what lives in my head</div>
-        <p class="hero-desc" id="heroDesc">Kho nhân vật AI · roleplay · open world do Mei tự xây. Gieo quẻ nếu chưa biết chọn ai.</p>
+        <p class="hero-desc" id="heroDesc" style="display:none"></p>
         <div class="hero-actions">
           <button type="button" class="random-btn" id="randomBotBtn">🎲 Gieo quẻ</button>
           <button type="button" class="ghost-link" id="heroExploreBtn">Khám phá kho nhân vật →</button>
@@ -3886,19 +3940,17 @@
       </div>
 
       <section class="policy-section" id="policySection">
-      <span class="policy-deco" aria-hidden="true">🍒</span>
-      <span class="policy-deco" aria-hidden="true">✨</span>
-      <span class="policy-deco" aria-hidden="true">💫</span>
-      <span class="policy-deco" aria-hidden="true">🌸</span>
-      <h3 id="policyTitle">Vấn đề Bản quyền &amp; Sử dụng AI</h3>
-      <div id="policyBody"></div>
-    </section>
+        <span class="policy-deco" aria-hidden="true">🍒</span>
+        <span class="policy-deco" aria-hidden="true">✨</span>
+        <span class="policy-deco" aria-hidden="true">💫</span>
+        <span class="policy-deco" aria-hidden="true">🌸</span>
+        <h3 id="policyTitle">Vấn đề Bản quyền</h3>
+        <div id="policyBody"></div>
+      </section>
     </div>
 
-
     <footer class="footer">
-      <div class="footer-box" id="footerText">AnnaMei's Web · AI Character · Roleplay · Open World</div>
-      <div class="footer-views" id="visitChip"><span id="visitLabel">Lượt xem</span>: <strong id="visitCount">…</strong></div>
+      <div class="footer-box" id="footerText" style="display:none"></div>
     </footer>
   </div>
 
@@ -6144,11 +6196,9 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
   var botCatFilter = "all";
   var botPlatFilter = "all";
   var botSortMode = "default";
-  var ytTopicFilter = "all";
-  var ytSelectedTopic = "chat";
-  var ytSelectedBotTag = "";
   var activePage = "bots";
-  var commSubTab = "commission";
+  var commSubTab = ""; /* "" = chưa chọn: tab Commission & Request chỉ hiện 2 nút, chưa có nội dung */
+
   var pendingNsfwFilter = null;
   var ageVerified = false; /* reset each full page load - only session confirm after yes */
   try { ageVerified = sessionStorage.getItem("mei_age_ok") === "1"; } catch (e) {}
@@ -6463,7 +6513,8 @@ function toggleFav(id) {
     empty.textContent = t.empty;
     document.getElementById("eyebrow").textContent = t.eyebrow;
     document.getElementById("tagline").textContent = t.tagline;
-    document.getElementById("footerText").textContent = t.footer;
+    var footerText = document.getElementById("footerText");
+    if (footerText) footerText.textContent = t.footer;
     document.getElementById("tabBots").textContent = t.tabBots;
     document.getElementById("tabCommands").textContent = t.tabCommands;
     document.getElementById("tabCommission").textContent = t.tabCommission;
@@ -6491,11 +6542,11 @@ function toggleFav(id) {
     botCatFilter = "all";
     botPlatFilter = "all";
     botSortMode = "default";
-    ytTopicFilter = "all";
     renderFilterControls();
     renderFilters();
     render();
     renderCommands();
+    commSubTab = ""; /* đổi ngôn ngữ -> quay về 2 nút chưa chọn */
     renderComm();
     renderFeedback();
     meiQuoteIndex = 0;
@@ -6588,10 +6639,15 @@ function toggleFav(id) {
     document.body.classList.toggle("tab-other", id !== "bots");
     if (window.__meiUpdateRandomLabel) window.__meiUpdateRandomLabel();
     if (id === "commands" && typeof renderCommands === "function") renderCommands();
-    if (id === "commission" && typeof renderComm === "function") renderComm();
+    if (id === "commission") {
+      /* Mỗi lần vào tab (kể cả vào bằng link): chưa chọn mục nào, người xem tự chọn */
+      commSubTab = "";
+      if (typeof renderComm === "function") renderComm();
+    }
     if (id === "feedback" && typeof renderFeedback === "function") renderFeedback();
     try {
       var u = new URL(window.location.href);
+      u.searchParams.delete("sub");
       if (id === "bots") u.searchParams.delete("tab");
       else u.searchParams.set("tab", id);
       window.history.replaceState({}, "", u.toString());
@@ -7056,19 +7112,15 @@ function toggleFav(id) {
       repBtn.addEventListener("click", function () {
         if (window.playClick) window.playClick("soft");
         closeMeetModal();
-        jumpToReportBot(botName);
+        jumpToReportBot();
       });
     }
   }
-  function jumpToReportBot(botName) {
-    ytSelectedTopic = "report";
-    ytSelectedBotTag = botName || "";
+  function jumpToReportBot() {
     goToPage("feedback");
     setTimeout(function () {
-      var box = document.getElementById("ytCommentsBox");
-      if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
-      var ta = document.getElementById("ytTextInput");
-      if (ta) ta.focus();
+      var box = document.getElementById("fbFormBox");
+      if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "center" });
     }, 120);
   }
   function closeMeetModal() {
@@ -7425,7 +7477,7 @@ function toggleFav(id) {
     var bodyEl = document.getElementById("policyBody");
     if (!title || !bodyEl) return;
     if (lang === "vi") {
-      title.textContent = "Vấn đề Bản quyền & Sử dụng AI";
+      title.textContent = "Vấn đề Bản quyền";
       bodyEl.innerHTML =
         "<p style=\"text-align:center\">Mei luôn tôn trọng bản quyền hình ảnh, ý tưởng và công sức sáng tạo. Với mọi dự án bot trên web, Mei cam kết:</p>" +
         "<details class=\"policy-fold\">" +
@@ -7446,9 +7498,8 @@ function toggleFav(id) {
         "<p>• Khung ý tưởng và backstory luôn được Mei hoàn thành trước; AI không thay thế bước sáng tạo cốt lõi này.</p>" +
         "</div></details>" +
         "<details class=\"policy-fold\">" +
-        "<summary>Cách Mei dùng AI (ChatGPT &amp; Gemini)</summary>" +
+        "<summary>Nội dung NSFW / 18+</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>• Mei chỉ dùng <strong>ChatGPT</strong> và <strong>Gemini</strong> <em>sau khi đã hoàn thiện backstory</em> - chủ yếu để rà soát lỗi diễn đạt, trau chuốt câu chữ và dịch thuật mượt mà hơn, không phó mặc cho AI tự viết cả con bot.</p>" +
         "<p><strong>• Nội dung NSFW / 18+:</strong> Mei <strong>tự tay viết toàn bộ</strong>. Dù AI có thể hỗ trợ ở một số nền tảng, Mei vẫn tự viết để giữ đúng tính cách, giọng nói, nhịp cảm xúc và ranh giới nhân vật - đặc biệt là văn phong <strong>trần tục</strong> hoặc các tag nặng như <strong>BDSM / Loạn luân / Kink / Taboo</strong>.</p>" +
         "<p>• Trong prompt có thể có sự nhấn mạnh có chủ đích để AI giữ vững tính cách nhân vật, tuyệt đối không nhồi nhét lặp từ vô nghĩa.</p>" +
         "</div></details>" +
@@ -7464,13 +7515,13 @@ function toggleFav(id) {
         "<details class=\"policy-fold\">" +
         "<summary>Quyền sở hữu với Bot đặt riêng (Commission)</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>• <strong>Ý tưởng &amp; OC của khách:</strong> thuộc về bạn - với các đơn chọn chế độ <strong>Private</strong>, Mei cam kết bảo mật plot, không đăng công khai hoặc tái sử dụng cốt truyện riêng của bạn cho người khác.</p>" +
+        "<p>• <strong>Ý tưởng &amp; OC của khách:</strong> thuộc về bạn - Mei cam kết bảo mật plot khi bạn yêu cầu giữ riêng, không đăng công khai hoặc tái sử dụng cốt truyện riêng của bạn cho người khác.</p>" +
         "<p>• <strong>Cấu trúc prompt kỹ thuật của Mei:</strong> khách hàng được toàn quyền trải nghiệm và chỉnh sửa cho nhu cầu cá nhân, nhưng không tự ý tách cấu trúc hệ thống / bộ lệnh của Mei để thương mại hóa lại.</p>" +
         "</div></details>" +
         "<p style=\"text-align:center\">Nếu bạn là chủ sở hữu bản quyền có yêu cầu chỉnh sửa/gỡ bỏ hoặc phát hiện nội dung của Mei bị sao chép trái phép, vui lòng nhắn qua Facebook để Mei xử lý sớm nhất.</p>" +
         "<p style=\"text-align:center;margin-top:14px;font-style:italic\">Cảm ơn mọi người đã cùng xây dựng một cộng đồng tôn trọng sáng tạo! 🍒</p>";
     } else {
-      title.textContent = "Copyright & AI Use";
+      title.textContent = "Copyright";
       bodyEl.innerHTML =
         "<p style=\"text-align:center\">Mei always respects image rights, creative ideas, and original effort. For every bot project on this site, Mei commits to:</p>" +
         "<details class=\"policy-fold\">" +
@@ -7491,9 +7542,8 @@ function toggleFav(id) {
         "<p>• The plot framework and backstory are always completed first; AI never replaces that core creative stage.</p>" +
         "</div></details>" +
         "<details class=\"policy-fold\">" +
-        "<summary>How Mei uses AI (ChatGPT &amp; Gemini)</summary>" +
+        "<summary>NSFW / 18+ content</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>• Mei only uses <strong>ChatGPT</strong> and <strong>Gemini</strong> <em>after finishing the backstory</em> - mainly to polish phrasing, grammar, and English localization, never to let AI write the whole bot from scratch.</p>" +
         "<p><strong>• NSFW / 18+ content:</strong> Mei writes <strong>all 18+ material personally by hand</strong> to preserve exact voice, emotional pacing, and character boundaries - including <strong>raw</strong> tone or heavier tags like <strong>BDSM / Incest / Kink / Taboo</strong>.</p>" +
         "<p>• Prompts may include intentional structural reinforcement so the character stays in-voice, never careless filler spam.</p>" +
         "</div></details>" +
@@ -7509,7 +7559,7 @@ function toggleFav(id) {
         "<details class=\"policy-fold\">" +
         "<summary>Rights for Custom Commissions</summary>" +
         "<div class=\"fold-body\">" +
-        "<p>• <strong>Your OC &amp; plot:</strong> belongs to you - for <strong>Private</strong> commissions, Mei keeps your plot confidential and never publishes or reuses your private storyline.</p>" +
+        "<p>• <strong>Your OC &amp; plot:</strong> belongs to you - if you ask me to keep it private, I will not publish or reuse your personal storyline for anyone else.</p>" +
         "<p>• <strong>Mei’s prompt architecture:</strong> clients have full use for personal play and tweaks, but may not extract Mei’s underlying system/command structure for commercial resale.</p>" +
         "</div></details>" +
         "<p style=\"text-align:center\">If you are a rights holder with a takedown/edit request or spot Mei’s work reposted without permission, please message Mei on Facebook so it can be handled promptly.</p>" +
@@ -7540,6 +7590,14 @@ function toggleFav(id) {
         a: "<p>Mei là <strong>người Việt</strong>, hiện đang là <strong>sinh viên</strong>. Làm cả bản Việt và bản quốc tế để nhiều bạn tiếp cận bot hơn - và cũng để công việc này có thể nuôi được đam mê lâu dài.</p>"
       },
       {
+        q: "Mei thường làm thể loại gì?",
+        a: "<ul>" +
+           "<li>Mei làm <strong>tất cả thể loại</strong>, nhưng chủ yếu là bối cảnh <strong>hiện đại</strong> với các mô-típ <strong>dark romance</strong>, <strong>possessive</strong>, <strong>obsessive boyfriend/husband</strong>.</li>" +
+           "<li>Mei <strong>hiếm khi</strong> làm Bot “mì ăn liền”.</li>" +
+           "<li>Mei không thiên về phong cách thuần Việt hay quốc tế, mọi Bot đều có nội dung <strong>trung tính</strong>.</li>" +
+           "</ul>"
+      },
+      {
         q: "Mei thường đăng bot ở đâu? Có định sang nền tảng khác không?",
         a: "<p>Mei thường đăng trên <strong>GGAI (Google AI Studio)</strong>, <strong>Reverie</strong>, <strong>TpChar</strong>, <strong>ClankWorld</strong> và <strong>Janitor AI</strong>.</p>" +
            "<p>Nếu sau này có thêm nền tảng phù hợp, Mei cũng sẵn sàng thử - nhất là nơi:</p>" +
@@ -7550,11 +7608,6 @@ function toggleFav(id) {
            "<li>(Thêm) Có thể hỗ trợ thu nhập cho creator</li>" +
            "</ul>" +
            "<p>Hiện Mei đang cân nhắc thêm <strong>SillyTavern</strong>.</p>"
-      },
-      {
-        q: "Mei có dùng AI để tạo bot không?",
-        a: "<p><strong>Có</strong> - nhưng AI chỉ hỗ trợ sau khi Mei đã tự viết backstory, chủ yếu để trau chuốt câu chữ, không phải để “viết hộ” cả bot. Bạn có thể đọc thêm ở mục bên dưới.</p>" +
-           '<button type="button" class="faq-jump-btn" data-jump-scroll="#policySection">📜 Xem Bản quyền &amp; Sử dụng AI ↓</button>'
       },
       {
         q: "Mei có cho phép bẻ giới user không?",
@@ -7580,6 +7633,14 @@ function toggleFav(id) {
         a: "<p>Mei is <strong>Vietnamese</strong> and currently an <strong>university student</strong>. Both language versions exist so more people can enjoy the bots - and so this craft can support itself a little longer.</p>"
       },
       {
+        q: "What kinds of bots does Mei usually make?",
+        a: "<ul>" +
+           "<li>Mei makes <strong>all genres</strong>, but mostly <strong>modern</strong> settings with <strong>dark romance</strong>, <strong>possessive</strong>, and <strong>obsessive boyfriend/husband</strong> themes.</li>" +
+           "<li>Mei <strong>rarely</strong> makes “instant noodle” bots (the quick, throwaway kind).</li>" +
+           "<li>Mei doesn't lean toward a purely Vietnamese or purely international style - every bot has <strong>neutral</strong> content.</li>" +
+           "</ul>"
+      },
+      {
         q: "Where does Mei usually post bots? Any plans for other platforms?",
         a: "<p>Mei usually posts on <strong>GGAI (Google AI Studio)</strong>, <strong>Reverie</strong>, <strong>TpChar</strong> (Vietnam platform), <strong>ClankWorld</strong>, and <strong>Janitor AI</strong>.</p>" +
            "<p>Other platforms are welcome if they fit, especially when they:</p>" +
@@ -7590,11 +7651,6 @@ function toggleFav(id) {
            "<li>(Bonus) Offer a way for creators to earn</li>" +
            "</ul>" +
            "<p>Mei is currently looking into <strong>SillyTavern</strong>.</p>"
-      },
-      {
-        q: "Does Mei use AI to make bots?",
-        a: "<p><strong>Yes</strong> - but only after Mei has written the backstory by hand. AI helps polish wording; it does not write the whole bot.</p>" +
-           '<button type="button" class="faq-jump-btn" data-jump-scroll="#policySection">📜 Jump to Copyright &amp; AI Use ↓</button>'
       },
       {
         q: "Does Mei allow users to break the character / jailbreak the bot?",
@@ -7617,57 +7673,12 @@ function toggleFav(id) {
       );
     }).join("");
 
-    var botChoices = botsForLang().map(function (b) { return b.name; })
-      .filter(function (name, idx, arr) { return name && arr.indexOf(name) === idx; });
-    var botOptionsHtml =
-      '<option value="">' + (vi ? "🤖 Gắn tên nhân vật (không bắt buộc)" : "🤖 Tag a character (optional)") + "</option>" +
-      botChoices.map(function (name) {
-        return '<option value="' + escapeHtml(name) + '"' + (ytSelectedBotTag === name ? " selected" : "") + ">" + escapeHtml(name) + "</option>";
-      }).join("");
-
-    var topicBtns = [
-      { id: "chat", label: vi ? "💬 Hỏi / Tâm sự" : "💬 Chat / Question" },
-      { id: "report", label: vi ? "🛠️ Báo lỗi Link / Bot" : "🛠️ Report Link / Bot" },
-      { id: "feedback", label: vi ? "🌟 Góp ý / Đề xuất" : "🌟 Suggestion / Feedback" }
-    ];
-
     el.innerHTML =
-      '<div class="fb-header-box">' +
-      "<h2>Q&A & Feedback</h2>" +
-      '<p class="fb-intro">' + (vi
-        ? "Một vài câu Mei hay được hỏi, bình luận cộng đồng, và nơi gửi góp ý 🍒"
-        : "Mei’s FAQ, community comments, and a place for kind feedback 🍒") + "</p>" +
-      "</div>" +
       '<div class="faq-list">' + faqHtml + "</div>" +
       '<p class="faq-note">' + (vi
         ? "(Mei sẽ bổ sung thêm câu hỏi khi cần nhé)"
         : "(More questions may be added later)") + "</p>" +
-      '<div class="yt-comments" id="ytCommentsBox">' +
-      '<div class="yt-comments-head">' +
-      "<h3>" + (vi ? "Bình luận &amp; Báo lỗi" : "Comments &amp; Reports") + "</h3>" +
-      '<span class="yt-count" id="ytCommentCount">0</span>' +
-      "</div>" +
-      '<div class="yt-compose">' +
-      '<div class="yt-avatar" id="ytComposeAvatar">M</div>' +
-      '<div class="yt-compose-body">' +
-      '<div class="yt-topic-row" id="ytTopicPicker" role="group" aria-label="' + (vi ? "Chủ đề bình luận" : "Comment topic") + '">' +
-      topicBtns.map(function (tp) {
-        return '<button type="button" class="yt-topic-chip' + (ytSelectedTopic === tp.id ? " active" : "") + '" data-topic="' + tp.id + '">' + tp.label + "</button>";
-      }).join("") +
-      "</div>" +
-      '<select class="yt-bot-select" id="ytBotSelect" aria-label="' + (vi ? "Chọn nhân vật liên quan" : "Select related character") + '">' + botOptionsHtml + "</select>" +
-      '<input type="text" class="yt-name-input" id="ytNameInput" maxlength="40" placeholder="' +
-        (vi ? "Tên hiển thị (tuỳ chọn)" : "Display name (optional)") + '">' +
-      '<textarea class="yt-text-input" id="ytTextInput" rows="2" maxlength="800" placeholder="' +
-        (vi ? "Viết bình luận hoặc báo link lỗi…" : "Add a comment or report a broken link…") + '"></textarea>' +
-      '<div class="yt-compose-actions">' +
-      '<button type="button" class="yt-btn cancel" id="ytCancelBtn">' + (vi ? "Hủy" : "Cancel") + "</button>" +
-      '<button type="button" class="yt-btn post" id="ytPostBtn" disabled>' + (vi ? "Bình luận" : "Comment") + "</button>" +
-      "</div></div></div>" +
-      '<div class="yt-filter-bar" id="ytFilterBar"></div>' +
-      '<div class="yt-list" id="ytCommentList"></div>' +
-      "</div>" +
-      '<div class="fb-form" style="text-align:center;margin-top:20px">' +
+      '<div class="fb-form" id="fbFormBox" style="text-align:center;margin-top:20px">' +
       "<h3 style=\"text-align:center\">" + (vi ? "Gửi góp ý cho Mei" : "Send feedback to Mei") + "</h3>" +
       '<p class="fb-form-note" style="text-align:center">' + (vi
         ? "Có thể gửi qua Google Form hoặc nhắn trực tiếp Facebook nhé 💕"
@@ -7697,478 +7708,8 @@ function toggleFav(id) {
       });
     });
 
-    setupYtComments(vi);
   }
 
-  /* Comments: Firebase Realtime DB (fallback localStorage if offline) */
-  var meiYtCache = [];
-  var meiYtListening = false;
-  var MY_COMMENTS_KEY = "mei_my_comment_ids";
-
-  function getMyCommentIds() {
-    try { return JSON.parse(localStorage.getItem(MY_COMMENTS_KEY) || "[]"); } catch (e) { return []; }
-  }
-  function addMyCommentId(id) {
-    var a = getMyCommentIds();
-    if (a.indexOf(id) === -1) { a.push(id); try { localStorage.setItem(MY_COMMENTS_KEY, JSON.stringify(a)); } catch (e) {} }
-  }
-  function isMyComment(id) {
-    return getMyCommentIds().indexOf(id) !== -1;
-  }
-
-  function getYtComments() {
-    if (meiYtCache && meiYtCache.length) return meiYtCache.slice();
-    try {
-      var raw = localStorage.getItem("mei_yt_comments");
-      var list = raw ? JSON.parse(raw) : [];
-      return Array.isArray(list) ? list : [];
-    } catch (e) { return []; }
-  }
-  function setYtComments(list) {
-    meiYtCache = list || [];
-    try { localStorage.setItem("mei_yt_comments", JSON.stringify(meiYtCache)); } catch (e) {}
-  }
-
-  function ytPushToFirebase(list) {
-    if (!window.meiRtdb) return;
-    var obj = {};
-    (list || []).forEach(function (c) {
-      if (c && c.id) obj[c.id] = {
-        name: c.name || "",
-        text: c.text || "",
-        ts: c.ts || Date.now(),
-        parentId: c.parentId || null,
-        likes: c.likes || 0,
-        edited: !!c.edited,
-        topic: c.topic || "chat",
-        botTag: c.botTag || ""
-      };
-    });
-    window.meiRtdb.ref("comments").set(obj).catch(function () {});
-  }
-
-  function ytSaveOneToFirebase(c) {
-    if (!window.meiRtdb || !c || !c.id) return;
-    window.meiRtdb.ref("comments/" + c.id).set({
-      name: c.name || "",
-      text: c.text || "",
-      ts: c.ts || Date.now(),
-      parentId: c.parentId || null,
-      likes: c.likes || 0,
-      edited: !!c.edited,
-      topic: c.topic || "chat",
-      botTag: c.botTag || ""
-    }).catch(function () {});
-  }
-
-  function ytDeleteFromFirebase(id) {
-    if (!window.meiRtdb || !id) return;
-    window.meiRtdb.ref("comments/" + id).remove().catch(function () {});
-  }
-
-  function ytStartFirebaseListen(onUpdate) {
-    if (!window.meiRtdb || meiYtListening) return;
-    meiYtListening = true;
-    window.meiRtdb.ref("comments").on("value", function (snap) {
-      var val = snap.val() || {};
-      var list = [];
-      Object.keys(val).forEach(function (id) {
-        var c = val[id] || {};
-        list.push({
-          id: id,
-          name: c.name || "",
-          text: c.text || "",
-          ts: c.ts || 0,
-          parentId: c.parentId || null,
-          likes: c.likes || 0,
-          edited: !!c.edited,
-          topic: c.topic || "chat",
-          botTag: c.botTag || "",
-          likedLocal: false
-        });
-      });
-      meiYtCache = list;
-      try { localStorage.setItem("mei_yt_comments", JSON.stringify(list)); } catch (e) {}
-      if (typeof onUpdate === "function") onUpdate(list);
-    });
-  }
-  function ytInitials(name) {
-    var s = (name || "?").trim();
-    if (!s) return "?";
-    var parts = s.split(/\s+/);
-    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-    return s.slice(0, 2).toUpperCase();
-  }
-  function ytTimeAgo(ts, vi) {
-    var sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-    if (sec < 60) return vi ? "vừa xong" : "just now";
-    var min = Math.floor(sec / 60);
-    if (min < 60) return vi ? (min + " phút trước") : (min + " min ago");
-    var hr = Math.floor(min / 60);
-    if (hr < 24) return vi ? (hr + " giờ trước") : (hr + " hours ago");
-    var d = Math.floor(hr / 24);
-    if (d < 30) return vi ? (d + " ngày trước") : (d + " days ago");
-    var mo = Math.floor(d / 30);
-    return vi ? (mo + " tháng trước") : (mo + " months ago");
-  }
-  function ytNewId() {
-    return "c" + Date.now() + Math.floor(Math.random() * 10000);
-  }
-  function ytRoots(list) {
-    return list.filter(function (c) { return !c.parentId; }).sort(function (a, b) {
-      return (b.ts || 0) - (a.ts || 0);
-    });
-  }
-  function ytReplies(list, parentId) {
-    return list.filter(function (c) { return c.parentId === parentId; }).sort(function (a, b) {
-      return (a.ts || 0) - (b.ts || 0);
-    });
-  }
-  function ytRenderItem(c, vi, isReply) {
-    var liked = !!c.likedLocal;
-    var utils = window.__meiSiteUtils;
-    var topicKey = utils ? utils.normalizeCommentTopic(c.topic) : (c.topic || "chat");
-    var topicLbl = !isReply
-      ? (utils
-        ? utils.getCommentTopicLabel(topicKey, vi ? "vi" : "en")
-        : (topicKey === "report"
-          ? (vi ? "🛠️ Báo lỗi Link / Bot" : "🛠️ Report Link / Bot")
-          : (topicKey === "feedback" ? (vi ? "🌟 Góp ý / Đề xuất" : "🌟 Suggestion / Feedback") : (vi ? "💬 Hỏi / Tâm sự" : "💬 Chat / Question"))))
-      : "";
-    var badgeHtml = "";
-    if (!isReply) {
-      badgeHtml += '<span class="yt-badge' + (topicKey === "report" ? " report" : "") + '">' + escapeHtml(topicLbl) + "</span>";
-      if (c.botTag) {
-        badgeHtml += '<span class="yt-badge bot">🤖 ' + escapeHtml(c.botTag) + "</span>";
-      }
-    }
-    return (
-      '<div class="yt-item' + (isReply ? " reply" : "") + '" data-cid="' + escapeHtml(String(c.id)) + '">' +
-      '<div class="yt-avatar">' + escapeHtml(ytInitials(c.name)) + "</div>" +
-      '<div class="yt-item-body">' +
-      '<div class="yt-meta"><span class="yt-author">' + escapeHtml(c.name || (vi ? "Khách" : "Guest")) +
-      '</span><span class="yt-time">' + escapeHtml(ytTimeAgo(c.ts, vi)) +
-      (c.edited ? (' · ' + (vi ? "đã sửa" : "edited")) : "") +
-      "</span>" + badgeHtml + "</div>" +
-      '<div class="yt-text" data-text-for="' + escapeHtml(String(c.id)) + '">' + escapeHtml(c.text) + "</div>" +
-      '<div class="yt-actions">' +
-      '<button type="button" class="yt-like' + (liked ? " on" : "") + '" data-like="' + escapeHtml(String(c.id)) + '">' +
-      (liked ? "❤️" : "🤍") + " " + (c.likes || 0) + "</button>" +
-      '<button type="button" class="yt-action-btn" data-reply="' + escapeHtml(String(c.id)) + '">' +
-      (vi ? "💬 Trả lời" : "💬 Reply") + "</button>" +
-      (isMyComment(c.id) ? (
-        '<button type="button" class="yt-action-btn" data-edit="' + escapeHtml(String(c.id)) + '">' +
-        (vi ? "✏️ Sửa" : "✏️ Edit") + "</button>" +
-        '<button type="button" class="yt-action-btn danger" data-del="' + escapeHtml(String(c.id)) + '">' +
-        (vi ? "🗑️ Xóa" : "🗑️ Delete") + "</button>"
-      ) : "") +
-      "</div>" +
-      '<div class="yt-reply-block" id="yt-reply-' + escapeHtml(String(c.id)) + '" style="display:none"></div>' +
-      '<div class="yt-edit-box" id="yt-edit-' + escapeHtml(String(c.id)) + '" style="display:none"></div>' +
-      "</div></div>"
-    );
-  }
-  function renderYtFilterBar(list, vi) {
-    var bar = document.getElementById("ytFilterBar");
-    if (!bar) return;
-    var allRoots = ytRoots(list);
-    var utils = window.__meiSiteUtils;
-    var countBy = function (tp) {
-      if (tp === "all") return allRoots.length;
-      if (utils && utils.filterCommentsByTopic) return utils.filterCommentsByTopic(allRoots, tp).length;
-      return allRoots.filter(function (c) { return (c.topic || "chat") === tp; }).length;
-    };
-    var filters = [
-      { id: "all", label: (vi ? "Tất cả" : "All") + " (" + countBy("all") + ")" },
-      { id: "chat", label: (vi ? "💬 Hỏi / Tâm sự" : "💬 Chat") + " (" + countBy("chat") + ")" },
-      { id: "report", label: (vi ? "🛠️ Báo lỗi" : "🛠️ Reports") + " (" + countBy("report") + ")" },
-      { id: "feedback", label: (vi ? "🌟 Góp ý" : "🌟 Feedback") + " (" + countBy("feedback") + ")" }
-    ];
-    bar.innerHTML = filters.map(function (f) {
-      return '<button type="button" class="yt-filter-chip' + (ytTopicFilter === f.id ? " active" : "") + '" data-yt-filter="' + f.id + '">' + escapeHtml(f.label) + "</button>";
-    }).join("");
-    bar.querySelectorAll("[data-yt-filter]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (window.playClick) window.playClick("soft");
-        ytTopicFilter = btn.getAttribute("data-yt-filter") || "all";
-        renderYtList(vi);
-      });
-    });
-  }
-  function renderYtList(vi) {
-    var listEl = document.getElementById("ytCommentList");
-    var countEl = document.getElementById("ytCommentCount");
-    if (!listEl) return;
-    var list = getYtComments();
-    renderYtFilterBar(list, vi);
-    var allRoots = ytRoots(list);
-    var utils = window.__meiSiteUtils;
-    var roots = ytTopicFilter === "all"
-      ? allRoots
-      : (utils && utils.filterCommentsByTopic
-        ? utils.filterCommentsByTopic(allRoots, ytTopicFilter)
-        : allRoots.filter(function (c) { return (c.topic || "chat") === ytTopicFilter; }));
-    if (countEl) {
-      countEl.textContent = list.length + " " + (vi ? "bình luận" : (list.length === 1 ? "comment" : "comments"));
-    }
-    if (!roots.length) {
-      listEl.innerHTML = '<p class="yt-empty">' + (vi
-        ? (ytTopicFilter === "all" ? "Chưa có bình luận nào - hãy là người đầu tiên nhé 💕" : "Chưa có bình luận nào trong mục này ♡")
-        : (ytTopicFilter === "all" ? "No comments yet - be the first 💕" : "No comments in this topic yet ♡")) + "</p>";
-      return;
-    }
-    listEl.innerHTML = roots.map(function (c) {
-      var html = ytRenderItem(c, vi, false);
-      var reps = ytReplies(list, c.id);
-      if (reps.length) {
-        html += '<div class="yt-reply-block" style="display:block;margin-left:46px">' +
-          reps.map(function (r) { return ytRenderItem(r, vi, true); }).join("") +
-          "</div>";
-      }
-      return html;
-    }).join("");
-  }
-  function ytClosePanels() {
-    document.querySelectorAll(".yt-reply-block[id^='yt-reply-']").forEach(function (el) {
-      el.style.display = "none";
-      el.innerHTML = "";
-    });
-    document.querySelectorAll(".yt-edit-box").forEach(function (el) {
-      el.style.display = "none";
-      el.innerHTML = "";
-    });
-  }
-  function ytShowReplyForm(id, vi) {
-    ytClosePanels();
-    var box = document.getElementById("yt-reply-" + id);
-    if (!box) return;
-    box.style.display = "block";
-    box.innerHTML =
-      '<div class="yt-compose" style="margin:0">' +
-      '<div class="yt-avatar">' + escapeHtml(ytInitials("")) + "</div>" +
-      '<div class="yt-compose-body">' +
-      '<input type="text" class="yt-name-input yt-reply-name" maxlength="40" placeholder="' +
-        (vi ? "Tên hiển thị (tuỳ chọn)" : "Display name (optional)") + '">' +
-      '<textarea class="yt-text-input yt-reply-text" rows="2" maxlength="800" placeholder="' +
-        (vi ? "Viết trả lời…" : "Write a reply…") + '"></textarea>' +
-      '<div class="yt-compose-actions">' +
-      '<button type="button" class="yt-btn cancel yt-reply-cancel">' + (vi ? "Hủy" : "Cancel") + "</button>" +
-      '<button type="button" class="yt-btn post yt-reply-post">' + (vi ? "💬 Trả lời" : "💬 Reply") + "</button>" +
-      "</div></div></div>";
-    try {
-      var saved = localStorage.getItem("mei_yt_name");
-      var nameIn = box.querySelector(".yt-reply-name");
-      if (saved && nameIn) nameIn.value = saved;
-    } catch (e) {}
-    var post = box.querySelector(".yt-reply-post");
-    var cancel = box.querySelector(".yt-reply-cancel");
-    var textIn = box.querySelector(".yt-reply-text");
-    var nameIn = box.querySelector(".yt-reply-name");
-    cancel.addEventListener("click", function () {
-      if (window.playClick) window.playClick("soft");
-      ytClosePanels();
-    });
-    post.addEventListener("click", function () {
-      var text = String(textIn.value || "").trim();
-      if (!text) return;
-      if (window.playClick) window.playClick("pop");
-      var name = (nameIn && nameIn.value.trim()) || (vi ? "Khách" : "Guest");
-      try { if (nameIn && nameIn.value.trim()) localStorage.setItem("mei_yt_name", nameIn.value.trim()); } catch (e) {}
-      var list = getYtComments();
-      var neu = {
-        id: ytNewId(),
-        parentId: id,
-        name: name,
-        text: text,
-        ts: Date.now(),
-        likes: 35,
-        likedLocal: false
-      };
-      list.push(neu);
-      addMyCommentId(neu.id);
-      setYtComments(list);
-      ytSaveOneToFirebase(neu);
-      ytClosePanels();
-      renderYtList(vi);
-    });
-    textIn.focus();
-  }
-  function ytShowEditForm(id, vi) {
-    ytClosePanels();
-    var list = getYtComments();
-    var item = list.find(function (c) { return String(c.id) === String(id); });
-    if (!item) return;
-    var box = document.getElementById("yt-edit-" + id);
-    if (!box) return;
-    box.style.display = "block";
-    box.innerHTML =
-      '<textarea class="yt-edit-text" maxlength="800"></textarea>' +
-      '<div class="yt-edit-actions">' +
-      '<button type="button" class="yt-btn cancel yt-edit-cancel">' + (vi ? "Hủy" : "Cancel") + "</button>" +
-      '<button type="button" class="yt-btn post yt-edit-save">' + (vi ? "Lưu" : "Save") + "</button>" +
-      "</div>";
-    var ta = box.querySelector(".yt-edit-text");
-    ta.value = item.text || "";
-    box.querySelector(".yt-edit-cancel").addEventListener("click", function () {
-      if (window.playClick) window.playClick("soft");
-      ytClosePanels();
-    });
-    box.querySelector(".yt-edit-save").addEventListener("click", function () {
-      var text = String(ta.value || "").trim();
-      if (!text) return;
-      if (window.playClick) window.playClick("pop");
-      item.text = text;
-      item.edited = true;
-      setYtComments(list);
-      ytSaveOneToFirebase(item);
-      ytClosePanels();
-      renderYtList(vi);
-    });
-    ta.focus();
-  }
-  function setupYtComments(vi) {
-    var nameIn = document.getElementById("ytNameInput");
-    var textIn = document.getElementById("ytTextInput");
-    var postBtn = document.getElementById("ytPostBtn");
-    var cancelBtn = document.getElementById("ytCancelBtn");
-    var av = document.getElementById("ytComposeAvatar");
-    if (!textIn || !postBtn) return;
-
-    function syncPost() {
-      postBtn.disabled = !String(textIn.value || "").trim();
-    }
-    function syncAvatar() {
-      if (av) av.textContent = ytInitials(nameIn && nameIn.value ? nameIn.value : (vi ? "B" : "G"));
-    }
-    textIn.addEventListener("input", syncPost);
-    if (nameIn) {
-      nameIn.addEventListener("input", syncAvatar);
-      try {
-        var saved = localStorage.getItem("mei_yt_name");
-        if (saved) nameIn.value = saved;
-      } catch (e) {}
-      syncAvatar();
-    }
-    syncPost();
-
-    var topicPicker = document.getElementById("ytTopicPicker");
-    var botSelect = document.getElementById("ytBotSelect");
-    if (topicPicker) {
-      topicPicker.querySelectorAll("[data-topic]").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          if (window.playClick) window.playClick("soft");
-          ytSelectedTopic = chip.getAttribute("data-topic") || "chat";
-          topicPicker.querySelectorAll("[data-topic]").forEach(function (c) {
-            c.classList.toggle("active", c === chip);
-          });
-        });
-      });
-    }
-    if (botSelect) {
-      botSelect.addEventListener("change", function () {
-        ytSelectedBotTag = botSelect.value || "";
-      });
-    }
-
-    if (cancelBtn) {
-      cancelBtn.addEventListener("click", function () {
-        if (window.playClick) window.playClick("soft");
-        textIn.value = "";
-        syncPost();
-      });
-    }
-    postBtn.addEventListener("click", function () {
-      var text = String(textIn.value || "").trim();
-      if (!text) return;
-      if (window.playClick) window.playClick("pop");
-      var name = (nameIn && nameIn.value.trim()) || (vi ? "Khách" : "Guest");
-      try { localStorage.setItem("mei_yt_name", name === (vi ? "Khách" : "Guest") ? "" : name); } catch (e) {}
-      var chosenTopic = ytSelectedTopic || "chat";
-      var chosenBot = (botSelect && botSelect.value) || ytSelectedBotTag || "";
-      var list = getYtComments();
-      var neu = {
-        id: ytNewId(),
-        name: name,
-        text: text,
-        ts: Date.now(),
-        likes: 65,
-        likedLocal: false,
-        parentId: null,
-        topic: chosenTopic,
-        botTag: chosenBot
-      };
-      list.push(neu);
-      addMyCommentId(neu.id);
-      setYtComments(list);
-      ytSaveOneToFirebase(neu);
-      textIn.value = "";
-      ytSelectedBotTag = "";
-      if (botSelect) botSelect.value = "";
-      syncPost();
-      renderYtList(vi);
-    });
-
-    /* Realtime comments from Firebase */
-    ytStartFirebaseListen(function () {
-      renderYtList(vi);
-    });
-
-    var listEl = document.getElementById("ytCommentList");
-    if (listEl) {
-      listEl.addEventListener("click", function (e) {
-        var likeBtn = e.target.closest("[data-like]");
-        if (likeBtn) {
-          if (window.playClick) window.playClick("soft");
-          var id = likeBtn.getAttribute("data-like");
-          var list = getYtComments();
-          var item = list.find(function (c) { return String(c.id) === String(id); });
-          if (!item) return;
-          if (item.likedLocal) {
-            item.likedLocal = false;
-            item.likes = Math.max(0, (item.likes || 0) - 1);
-          } else {
-            item.likedLocal = true;
-            item.likes = (item.likes || 0) + 1;
-          }
-          setYtComments(list);
-          ytSaveOneToFirebase(item);
-          renderYtList(vi);
-          return;
-        }
-        var replyBtn = e.target.closest("[data-reply]");
-        if (replyBtn) {
-          if (window.playClick) window.playClick("soft");
-          ytShowReplyForm(replyBtn.getAttribute("data-reply"), vi);
-          return;
-        }
-        var editBtn = e.target.closest("[data-edit]");
-        if (editBtn) {
-          if (window.playClick) window.playClick("soft");
-          ytShowEditForm(editBtn.getAttribute("data-edit"), vi);
-          return;
-        }
-        var delBtn = e.target.closest("[data-del]");
-        if (delBtn) {
-          if (window.playClick) window.playClick("soft");
-          var id2 = delBtn.getAttribute("data-del");
-          if (!isMyComment(id2)) return;
-          var msg = vi ? "Xóa bình luận này?" : "Delete this comment?";
-          if (!window.confirm(msg)) return;
-          var before = getYtComments();
-          var toRemove = before.filter(function (c) {
-            return String(c.id) === String(id2) || String(c.parentId) === String(id2);
-          });
-          var list2 = before.filter(function (c) {
-            return String(c.id) !== String(id2) && String(c.parentId) !== String(id2);
-          });
-          setYtComments(list2);
-          toRemove.forEach(function (c) { ytDeleteFromFirebase(c.id); });
-          renderYtList(vi);
-        }
-      });
-    }
-    renderYtList(vi);
-  }
 
   function commTabs(tabs) {
     var nav = '<div class="comm-tabs" role="tablist">' + tabs.map(function (t, i) {
@@ -8192,7 +7733,7 @@ function toggleFav(id) {
       head =
         '<h3>💼 Commission (Bot / NSFW)</h3>' +
         '<ul>' +
-        '<li>Mei nhận làm commission trên <strong>GGAI</strong>, <strong>Reverie</strong>, <strong>ClankWorld</strong> và <strong>Janitor AI</strong>.</li>' +
+        '<li>Mei nhận làm commission trên <strong>GGAI</strong>.</li>' +
         '<li>Nếu bạn muốn Mei làm ở nền tảng khác? Được hết! Mei hoàn toàn có thể làm Prompt phù hợp với lượng giới hạn Token của nền tảng bạn muốn. Chỉ là Mei không hoạt động chính thức ở đó.</li>' +
         '</ul>' +
         '<div class="comm-callout warn"><strong>⚠️ Lưu ý:</strong>' +
@@ -8216,7 +7757,7 @@ function toggleFav(id) {
           '<h4>⏱️ Thời gian hoàn thành</h4>' +
           '<ul>' +
           '<li><strong>Bot lẻ:</strong> khoảng <strong>3-5 ngày</strong>, trễ nhất <strong>7 ngày</strong> tùy mức độ phức tạp - Đây là thời gian cố định Mei luôn tuân thủ!</li>' +
-          '<li><strong>Bot NP (nhiều nhân vật):</strong> thời gian hoàn thành sẽ <strong>tăng thêm</strong> tùy theo số lượng nhân vật.</li>' +
+          '<li><strong>Bot NP (nhiều nhân vật):</strong> khoảng <strong>5-10 ngày</strong>, trễ nhất <strong>14 ngày</strong> tùy số lượng nhân vật.</li>' +
           '<li><strong>Bot từ tác phẩm có thật:</strong> khoảng <strong>7-14 ngày</strong>, không hơn <strong>2 tuần</strong> vì Mei cần dành vài ngày để cày lại và nghiên cứu sâu hơn trước khi tạo Bot.</li>' +
           '</ul>' },
         { title: '✨ Quyền lợi', body:
@@ -8229,10 +7770,11 @@ function toggleFav(id) {
           '<li>Link Bot được gửi riêng, bảo mật thông tin của bạn.</li>' +
           '<li>Bot đã hoàn chỉnh thì mới gửi mã chuyển khoản, không trả trước.</li>' +
           '<li>Sau khi giao dịch xong, nếu trong quá trình trải nghiệm có điểm nào chưa ưng ý, bạn cứ thoải mái nhắn Mei điều chỉnh lại nhé.</li>' +
-          '<li>Không chỉ là Plain Text đơn thuần, có thể order thêm các yêu cầu về mã code giao diện (HTML, CSS...)</li>' +
+          '<li>Không chỉ là Plain Text đơn thuần, có thể order thêm mã code giao diện/lệnh (HTML, CSS…). <strong>Không phụ thu</strong> — vẫn tính theo lượng token.</li>' +
           '<li>Có quyền nhờ Mei chụp / gửi bản đang làm dở để biết tiến độ hoàn thành tới đâu.</li>' +
           '<li>Được setup profile user miễn phí.</li>' +
           '<li>Đặt <strong>Bot NP</strong> (nhiều nhân vật) vẫn được hưởng đầy đủ các quyền lợi trên, giá chỉ tính theo lượng Tokens, không phụ thu thêm theo số lượng nhân vật.</li>' +
+          '<li>Tất cả các mục (Profile, Past, Backstory, Lore, Open scene…) đều do <strong>Mei tự tay viết</strong>. Riêng phần <strong>Commands / Lệnh</strong> sẽ lấy bộ lệnh gốc của Mei rồi chỉnh lại cho khớp với bot của bạn.</li>' +
           '</ul>' },
         { title: '💲 Giá', body:
           '<h4>💲 Giá (Tính theo lượng Tokens)</h4>' +
@@ -8252,7 +7794,16 @@ function toggleFav(id) {
           '<li>Bot từ những tác phẩm có thật mà Mei không biết.</li>' +
           '<li>Thể loại <strong>Game</strong> và <strong>Tu tiên</strong>: Mei chưa đủ kinh nghiệm và vốn từ để truyền tải đúng chất. Khi Mei đã tự tin hơn Mei sẽ mở nhận đơn.</li>' +
           '<li><strong>Nội dung máu me / giết người quá nặng.</strong></li>' +
-          '</ul>' }
+          '</ul>' },
+        { title: '📋 Quy trình', body:
+          '<h4>📋 Quy trình đặt Commission</h4>' +
+          '<ol style="padding-left:1.2em;line-height:1.75">' +
+          '<li><strong>Nhắn Mei</strong> để hỏi xem hiện có nhận đơn không.</li>' +
+          '<li><strong>Viết brief</strong> (dùng bảng Ước tính giá &amp; Soạn Brief trên web cũng được).</li>' +
+          '<li><strong>Mei hỏi thêm</strong> nếu cần làm rõ ý tưởng, vibe hoặc chi tiết.</li>' +
+          '<li><strong>Mei viết theo từng phần</strong> và cho bạn xem trước — bạn chốt phần đó rồi mới viết tiếp.</li>' +
+          '<li>Khi bạn <strong>chốt hết</strong>, Mei gửi <strong>link bot</strong> và <strong>mã giao dịch</strong>.</li>' +
+          '</ol>' }
       ];
 
       legit =
@@ -8308,7 +7859,7 @@ function toggleFav(id) {
           '<h4>⏱️ Turnaround time</h4>' +
           '<ul>' +
           '<li><strong>Single bot:</strong> about <strong>3-5 days</strong>, at latest <strong>7 days</strong> depending on complexity - this is a fixed timeframe Mei always follows!</li>' +
-          '<li><strong>NP bots (multiple characters):</strong> the turnaround time <strong>increases</strong> depending on the number of characters.</li>' +
+          '<li><strong>NP bots (multiple characters):</strong> about <strong>5-10 days</strong>, at latest <strong>14 days</strong> depending on the number of characters.</li>' +
           '<li><strong>Bots based on existing works:</strong> about <strong>7-14 days</strong>, no more than <strong>2 weeks</strong>, because Mei needs a few days to re-study and research before building.</li>' +
           '</ul>' },
         { title: '✨ Benefits', body:
@@ -8321,10 +7872,11 @@ function toggleFav(id) {
           '<li>Your bot link is sent to you directly and your personal information stays confidential.</li>' +
           '<li>Payment details are only sent once the bot is complete - no upfront payment.</li>' +
           '<li>After the transaction, if anything feels off while you experience the bot, feel free to message Mei for adjustments.</li>' +
-          '<li>Not just plain text - you can also order interface code (HTML, CSS…).</li>' +
+          '<li>Not just plain text - you can also order interface/command code (HTML, CSS…). <strong>No extra fee</strong> — still based on token count.</li>' +
           '<li>You may ask Mei to share a screenshot / draft of work in progress to see how far along it is.</li>' +
           '<li>Free user profile setup.</li>' +
           '<li>Ordering an <strong>NP bot</strong> (multiple characters) still includes every benefit above, and the price is based on token count only.</li>' +
+          '<li>Every section (Profile, Past, Backstory, Lore, Open scene…) is <strong>handwritten by Mei</strong>. Only the <strong>Commands</strong> start from Mei’s base command set and are adjusted to fit your bot.</li>' +
           '</ul>' },
         { title: '💲 Price', body:
           '<h4>💲 Price (based on token count)</h4>' +
@@ -8334,11 +7886,6 @@ function toggleFav(id) {
           '<li>Under 20,000 tokens: <strong>$2-4</strong></li>' +
           '<li>20,000 - 50,000 tokens: <strong>$4-7</strong></li>' +
           '<li>Over 50,000 tokens: <strong>from $7</strong> depending on complexity.</li>' +
-          '</ul>' +
-          '<h4>🔒 Public vs Private</h4>' +
-          '<ul>' +
-          '<li><strong>Public:</strong> The prices above apply as-is.</li>' +
-          '<li><strong>Private (only for you):</strong><strong> +$2</strong> fee on top of the price above.</li>' +
           '</ul>' },
         { title: '🚫 Not accepted', body:
           '<h4>🚫 Mei does NOT take</h4>' +
@@ -8349,7 +7896,16 @@ function toggleFav(id) {
           '<li>Bots based on existing works that Mei doesn’t know.</li>' +
           '<li><strong>Game</strong> genres: Mei does not yet have enough experience or vocabulary to carry the tone properly. Orders will open when Mei is more confident.</li>' +
           '<li><strong>Extreme gore / murder-heavy content.</strong></li>' +
-          '</ul>' }
+          '</ul>' },
+        { title: '📋 Process', body:
+          '<h4>📋 Commission process</h4>' +
+          '<ol style="padding-left:1.2em;line-height:1.75">' +
+          '<li><strong>Message Mei</strong> to check if commissions are open.</li>' +
+          '<li><strong>Write a brief</strong> (you can use the Price estimate &amp; Brief box on this page).</li>' +
+          '<li><strong>Mei may ask more questions</strong> to clarify the idea, vibe, or details.</li>' +
+          '<li><strong>Mei writes section by section</strong> and shows you each part — you confirm it before Mei continues.</li>' +
+          '<li>Once everything is <strong>confirmed</strong>, Mei sends the <strong>bot link</strong> and <strong>payment details</strong>.</li>' +
+          '</ol>' }
       ];
 
       legit =
@@ -8363,7 +7919,7 @@ function toggleFav(id) {
         '<ul>' +
         '<li>No need to write too much - just bullet the core ideas clearly.</li>' +
         '<li>Done out of passion, so there is no Deadline commitment.</li>' +
-        '<li>Mei will do her best to fulfill <strong>100% of Request forms</strong> submitted.</li>' +
+        '<li>Mei will do my best to fulfill <strong>100% of Request forms</strong> submitted.</li>' +
         '<li>The bot will be posted publicly so the whole community can enjoy it together.</li>' +
         '</ul>' +
         '<a class="comm-link secondary" href="' + FORM_LINK + '" target="_blank" rel="noopener">📋 Open Google Form</a>';
@@ -8391,12 +7947,20 @@ function toggleFav(id) {
     var subNav =
       '<div class="comm-sub-nav" id="commSubNav" role="tablist" aria-label="' + (vi ? "Chọn Commission hoặc Request" : "Choose Commission or Request") + '">' +
       '<button type="button" class="comm-sub-btn' + (commSubTab === "commission" ? " active" : "") + '" id="commSubBtnPaid" role="tab" aria-selected="' + (commSubTab === "commission" ? "true" : "false") + '" data-comm-sub="commission">' +
-      '<span class="comm-sub-title">💼 ' + (vi ? "Commission (Trả phí)" : "Commission (Paid)") + "</span>" +
+      '<span class="comm-sub-icon" aria-hidden="true">💼</span>' +
+      '<span class="comm-sub-text">' +
+      '<span class="comm-sub-title">' + (vi ? "Commission (Trả phí)" : "Commission (Paid)") + "</span>" +
       '<span class="comm-sub-desc">' + (vi ? "Đặt riêng theo plot · Deadline 3-7 ngày" : "Custom build · 3-7 day deadline") + "</span>" +
+      "</span>" +
+      '<span class="comm-sub-arrow" aria-hidden="true">→</span>' +
       "</button>" +
       '<button type="button" class="comm-sub-btn' + (commSubTab === "request" ? " active" : "") + '" id="commSubBtnFree" role="tab" aria-selected="' + (commSubTab === "request" ? "true" : "false") + '" data-comm-sub="request">' +
-      '<span class="comm-sub-title">🍀 ' + (vi ? "Request (Miễn phí)" : "Request (Free)") + "</span>" +
+      '<span class="comm-sub-icon" aria-hidden="true">🍀</span>' +
+      '<span class="comm-sub-text">' +
+      '<span class="comm-sub-title">' + (vi ? "Request (Miễn phí)" : "Request (Free)") + "</span>" +
       '<span class="comm-sub-desc">' + (vi ? "Gửi ý tưởng cộng đồng qua Form" : "Community ideas via Google Form") + "</span>" +
+      "</span>" +
+      '<span class="comm-sub-arrow" aria-hidden="true">→</span>' +
       "</button>" +
       "</div>";
 
@@ -8496,7 +8060,12 @@ function toggleFav(id) {
         '<div class="brief-form">' +
         '<div><div class="brief-label">1. Loại dự án</div><div class="brief-pills" data-brief="type">' +
         '<button type="button" class="brief-pill active" data-v="oc">Bot lẻ (OC)</button>' +
+        '<button type="button" class="brief-pill" data-v="np">Bot (NP)</button>' +
         '<button type="button" class="brief-pill" data-v="canon">Từ tác phẩm có sẵn</button>' +
+        '</div>' +
+        '<div id="briefNpWrap" style="display:none;margin-top:8px">' +
+        '<div class="brief-label">Số nhân vật NP (tối đa 20)</div>' +
+        '<input type="number" id="briefNpCount" min="2" max="20" value="2" class="brief-textarea" style="min-height:42px;max-width:140px" />' +
         '</div></div>' +
         '<div><div class="brief-label">2. Độ sâu Token</div><div class="brief-pills" data-brief="token">' +
         '<button type="button" class="brief-pill active" data-v="s">&lt; 20K</button>' +
@@ -8506,9 +8075,6 @@ function toggleFav(id) {
         '</div></div>' +
         '<div><div class="brief-label">3. Nền tảng chính</div><div class="brief-pills" data-brief="plat">' +
         '<button type="button" class="brief-pill active" data-v="GGAI">GGAI</button>' +
-        '<button type="button" class="brief-pill" data-v="Reverie">Reverie</button>' +
-        '<button type="button" class="brief-pill" data-v="ClankWorld">ClankWorld</button>' +
-        '<button type="button" class="brief-pill" data-v="Janitor AI">Janitor AI</button>' +
         '<button type="button" class="brief-pill" data-v="Khác">Khác</button>' +
         '</div></div>' +
         '<div class="brief-checks">' +
@@ -8521,7 +8087,7 @@ function toggleFav(id) {
         '</div>' +
         '<div class="brief-side">' +
         '<div><div class="brief-label">Ước tính / Hướng xử lý</div><div class="brief-price" id="briefPrice">50.000 - 100.000 VND</div>' +
-        '<div class="brief-meta" id="briefTime">Thời gian trả đơn: 3 - 5 ngày (trễ nhất 7 ngày)</div></div>' +
+        '<div class="brief-meta" id="briefTime" style="display:none"></div></div>' +
         '<div class="brief-preview" id="briefPreview"></div>' +
         '<div class="brief-actions">' +
         '<button type="button" class="btn-action btn-chat" id="briefCopy">📋 Sao chép Brief</button>' +
@@ -8537,7 +8103,12 @@ function toggleFav(id) {
       '<div class="brief-form">' +
       '<div><div class="brief-label">1. Project type</div><div class="brief-pills" data-brief="type">' +
       '<button type="button" class="brief-pill active" data-v="oc">Single bot (OC)</button>' +
+      '<button type="button" class="brief-pill" data-v="np">Bot (NP)</button>' +
       '<button type="button" class="brief-pill" data-v="canon">Based on existing work</button>' +
+      '</div>' +
+      '<div id="briefNpWrap" style="display:none;margin-top:8px">' +
+      '<div class="brief-label">NP character count (max 20)</div>' +
+      '<input type="number" id="briefNpCount" min="2" max="20" value="2" class="brief-textarea" style="min-height:42px;max-width:140px" />' +
       '</div></div>' +
       '<div><div class="brief-label">2. Token depth</div><div class="brief-pills" data-brief="token">' +
       '<button type="button" class="brief-pill active" data-v="s">&lt; 20K</button>' +
@@ -8553,7 +8124,6 @@ function toggleFav(id) {
       '<button type="button" class="brief-pill" data-v="Other">Other</button>' +
       '</div></div>' +
       '<div class="brief-checks">' +
-      '<label><input type="checkbox" id="briefPrivate" /> Private bot</label>' +
       '<label><input type="checkbox" id="briefHtml" /> Include HTML/CSS UI code</label>' +
       '<label><input type="checkbox" id="briefNsfw" checked /> NSFW elements (18+ confirmed)</label>' +
       '</div>' +
@@ -8563,7 +8133,7 @@ function toggleFav(id) {
       '</div>' +
       '<div class="brief-side">' +
       '<div><div class="brief-label">Estimate / Next step</div><div class="brief-price" id="briefPrice">$2 - $4</div>' +
-      '<div class="brief-meta" id="briefTime">Turnaround: 3 - 5 days (max 7)</div></div>' +
+      '<div class="brief-meta" id="briefTime" style="display:none"></div></div>' +
       '<div class="brief-preview" id="briefPreview"></div>' +
       '<div class="brief-actions">' +
       '<button type="button" class="btn-action btn-chat" id="briefCopy">📋 Copy Brief</button>' +
@@ -8661,10 +8231,20 @@ function toggleFav(id) {
       state.type = selected("type") || "oc";
       state.token = selected("token") || (mode === "clank" ? "ck" : (mode === "other" ? "free" : "s"));
       state.plat = selected("plat") || "GGAI";
+      var npWrap = document.getElementById("briefNpWrap");
+      if (npWrap) npWrap.style.display = (state.type === "np") ? "block" : "none";
+      var npEl = document.getElementById("briefNpCount");
+      var npCount = 2;
+      if (npEl) {
+        npCount = parseInt(npEl.value || "2", 10) || 2;
+        if (npCount < 2) npCount = 2;
+        if (npCount > 20) npCount = 20;
+        npEl.value = String(npCount);
+      }
+      state.npCount = npCount;
       syncExtraFields();
 
-      var privEl = document.getElementById("briefPrivate");
-      var priv = privEl ? !!privEl.checked : false;
+      var priv = false;
       var html = !!(document.getElementById("briefHtml") || {}).checked;
       var nsfw = !!(document.getElementById("briefNsfw") || {}).checked;
       var plot = (document.getElementById("briefPlot") || {}).value || "";
@@ -8694,48 +8274,66 @@ function toggleFav(id) {
         else tokenLabel = isFreeToken ? (vi ? "Tự do" : "Flexible")
           : (state.token === "s" ? "< 20K" : (state.token === "m" ? "20K-50K" : "50K+"));
       } else if (isFreeToken) {
-        typeLabel = vi ? "Bot lẻ (OC)" : "Single bot (OC)";
+        typeLabel = state.type === "np"
+          ? (vi ? ("Bot NP (" + state.npCount + " nhân vật)") : ("NP bot (" + state.npCount + " characters)"))
+          : (vi ? "Bot lẻ (OC)" : "Single bot (OC)");
         tokenLabel = vi ? "Tự do" : "Flexible";
         price = vi ? "Không báo giá theo token" : "No token-based price";
-        time = vi
-          ? "Mei viết tự do theo plot, không ràng buộc độ dài / số token. Giá sẽ trao đổi riêng nếu cần."
-          : "Mei writes freely based on the plot  -  no length/token requirement. Price discussed separately if needed.";
+        if (state.type === "np") {
+          time = vi
+            ? "Bot NP · viết tự do: khoảng 5-14 ngày tùy số nhân vật & độ dài (trao đổi khi chat)."
+            : "NP bot · flexible length: about 5-14 days depending on character count & length (discuss in chat).";
+        } else {
+          time = vi
+            ? "Mei viết tự do theo plot, không ràng buộc độ dài / số token. Giá sẽ trao đổi riêng nếu cần."
+            : "Mei writes freely based on the plot  -  no length/token requirement. Price discussed separately if needed.";
+        }
       } else if (state.token === "ck" || state.token === "cl") {
         /* ClankWorld: giới hạn 25.000 ký tự ≈ dưới 10K token → luôn mức giá thấp nhất */
-        typeLabel = vi ? "Bot lẻ (OC)" : "Single bot (OC)";
+        typeLabel = state.type === "np"
+          ? (vi ? ("Bot NP (" + state.npCount + " nhân vật)") : ("NP bot (" + state.npCount + " characters)"))
+          : (vi ? "Bot lẻ (OC)" : "Single bot (OC)");
         tokenLabel = state.token === "ck"
           ? (vi ? "10.000 - 20.000 ký tự (Clank)" : "10,000 - 20,000 chars (Clank)")
           : (vi ? "20.000 - 25.000 ký tự (Clank)" : "20,000 - 25,000 chars (Clank)");
         price = vi ? "50.000 - 100.000 VND" : "$2 - $4";
-        time = vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)";
+        if (state.type === "np") {
+          time = vi ? "5 - 7 ngày (trễ nhất 10 ngày, tùy số nhân vật)" : "5 - 7 days (max 10, depends on character count)";
+        } else {
+          time = vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)";
+        }
       } else {
-        typeLabel = vi ? "Bot lẻ (OC)" : "Single bot (OC)";
+        typeLabel = state.type === "np"
+          ? (vi ? ("Bot NP (" + state.npCount + " nhân vật)") : ("NP bot (" + state.npCount + " characters)"))
+          : (vi ? "Bot lẻ (OC)" : "Single bot (OC)");
         /* Match commission: <20K 50-100K/$2-4 ; 20-50K 100-180K/$4-7 ; 50K+ 180K+/from $7 */
         if (state.token === "s") {
           price = vi ? "50.000 - 100.000 VND" : "$2 - $4";
-          time = vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)";
           tokenLabel = "< 20K";
+          time = state.type === "np"
+            ? (vi ? "5 - 7 ngày (trễ nhất 10 ngày, tùy số nhân vật)" : "5 - 7 days (max 10, depends on character count)")
+            : (vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)");
         } else if (state.token === "m") {
           price = vi ? "100.000 - 180.000 VND" : "$4 - $7";
-          time = vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)";
           tokenLabel = "20K-50K";
+          time = state.type === "np"
+            ? (vi ? "7 - 10 ngày (trễ nhất 12 ngày, tùy số nhân vật)" : "7 - 10 days (max 12, depends on character count)")
+            : (vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)");
         } else {
           price = vi ? "180.000 VND trở lên" : "from $7";
-          time = vi ? "5 - 7 ngày" : "5 - 7 days";
           tokenLabel = "50K+";
+          time = state.type === "np"
+            ? (vi ? "10 - 14 ngày (trễ nhất 14 ngày, tùy số nhân vật)" : "10 - 14 days (max 14, depends on character count)")
+            : (vi ? "5 - 7 ngày" : "5 - 7 days");
         }
       }
       if (html && !isCanon && !isFreeToken) {
-        price += vi ? " (+ code UI thỏa thuận thêm)" : " (+ UI code by agreement)";
-      }
-      if (!vi && priv && !isCanon && !isFreeToken) {
-        price += " (+$2 Private)";
+        price += vi ? " (kèm HTML/CSS, không phụ thu)" : " (incl. HTML/CSS, no extra fee)";
       }
 
       document.getElementById("briefPrice").textContent = price;
-      document.getElementById("briefTime").textContent = (isCanon || isFreeToken)
-        ? time
-        : ((vi ? "Thời gian trả đơn: " : "Turnaround: ") + time);
+      var briefTimeEl = document.getElementById("briefTime");
+      if (briefTimeEl) { briefTimeEl.style.display = "none"; briefTimeEl.textContent = ""; }
 
       var lines;
       if (vi) {
@@ -8778,7 +8376,6 @@ function toggleFav(id) {
           "• Type: " + typeLabel,
           scaleLineEn,
           "• Platform: " + platDisplay,
-          "• Mode: " + (priv ? "Private" : "Public / as agreed"),
           "• Extra: " + [
             nsfw ? "NSFW/18+ (18+ confirmed)" : "SFW",
             html ? "Include HTML/CSS" : null
@@ -8884,7 +8481,7 @@ function toggleFav(id) {
         }
       });
     }
-    ["briefPrivate", "briefHtml", "briefNsfw"].forEach(function (id) {
+    ["briefHtml", "briefNsfw", "briefNpCount"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener("change", refresh);
     });
@@ -8972,6 +8569,10 @@ function toggleFav(id) {
 
     var quickWrap = document.getElementById("quickCmdSection");
     if (quickWrap) {
+      quickWrap.innerHTML = "";
+      quickWrap.style.display = "none";
+    }
+    if (false && quickWrap) {
       var utils = window.__meiSiteUtils;
       var quickList = (utils && utils.QUICK_SLASH_COMMANDS) || [
         { num: 1, cmd: "/status", copyText: "/status ", viTitle: "Xem bảng tâm lý & chỉ số", enTitle: "Psychological status & stats", viHint: "Gõ /status hoặc /status [Tên]", enHint: "Type /status or /status [Name]" },
@@ -9352,12 +8953,6 @@ function toggleFav(id) {
     var subParam = params.get("sub");
     if (tabParam) {
       deepLinkTabId = normalizeTabId(tabParam) || tabParam;
-      if (String(tabParam).toLowerCase().trim() === "request" && !subParam) {
-        commSubTab = "request";
-      }
-    }
-    if (subParam) {
-      commSubTab = (String(subParam).toLowerCase().trim() === "request") ? "request" : "commission";
     }
   } catch (e) {}
 
@@ -9572,12 +9167,7 @@ function toggleFav(id) {
       var lab = document.getElementById("heroFeatureLabel");
       if (lab) lab.textContent = (lang === "vi") ? "Nhân vật hôm nay" : "Featured character";
       var desc = document.getElementById("heroDesc");
-      if (desc) {
-        var onBots = !document.body.classList.contains("tab-other");
-        desc.textContent = (lang === "vi")
-          ? "Kho nhân vật AI · roleplay · open world do Mei tự xây." + (onBots ? " Gieo quẻ nếu chưa biết chọn ai." : "")
-          : "AI characters · roleplay · open worlds by Mei." + (onBots ? " Feeling lost? Roll a random bot." : "");
-      }
+      if (desc) { desc.style.display = "none"; desc.textContent = ""; }
       if (meetBtn) meetBtn.textContent = (lang === "vi") ? "Gặp Bot" : "Meet Bot";
       if (plotBtn) plotBtn.textContent = (lang === "vi") ? "Đọc Plot" : "Read Plot";
       if (detailBtn) detailBtn.title = (lang === "vi") ? "Xem chi tiết trong kho" : "View in roster";
@@ -9808,7 +9398,8 @@ function initEntranceFeature() {
     clearTimeout(curtainTimer2);
 
     if (stampEl) {
-      stampEl.textContent = formatVisitGreeting(new Date().getHours(), visits, selectedLang);
+      stampEl.textContent = "";
+      stampEl.style.display = "none";
     }
 
     curtain.classList.remove('split', 'done');
