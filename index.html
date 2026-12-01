@@ -579,6 +579,41 @@
       color: #1a1614;
     }
     #botsHeroWrap { margin-bottom: 4px; }
+    .mood-picker {
+      position: relative; overflow: hidden; margin: 0 auto 18px; padding: 16px 18px;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(118deg, rgba(255,248,243,.88), rgba(255,255,255,.48));
+      box-shadow: 0 8px 24px rgba(60,35,30,.08);
+    }
+    body.theme-dark .mood-picker {
+      background: linear-gradient(118deg, rgba(54,44,42,.94), rgba(42,36,34,.84));
+    }
+    .mood-picker::after {
+      content: "✦"; position: absolute; right: 18px; top: 8px;
+      color: var(--accent); font-size: 30px; opacity: .42; pointer-events: none;
+    }
+    .mood-heading { margin: 0 0 4px; color: var(--ink); font: 600 21px/1.2 var(--font-display); }
+    .mood-subtitle { margin: 0 0 12px; color: var(--muted); font-size: 11.5px; }
+    .mood-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mood-chip {
+      border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px;
+      background: rgba(255,255,255,.62); color: var(--ink); font: 500 11.5px var(--font-body);
+      cursor: pointer; box-shadow: 0 2px 0 rgba(80,45,40,.08);
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    body.theme-dark .mood-chip { background: rgba(255,255,255,.06); }
+    .mood-chip:hover, .mood-chip:focus-visible {
+      transform: translateY(-2px); border-color: var(--accent); background: rgba(196,120,114,.16);
+      outline: none;
+    }
+    .mood-result { min-height: 1.2em; margin: 10px 0 0; color: var(--accent-2); font-size: 11.5px; font-weight: 600; }
+    body.theme-dark .mood-result { color: #e0a39c; }
+    @media (max-width: 560px) {
+      .mood-picker { padding: 14px; }
+      .mood-heading { font-size: 19px; }
+      .mood-options { gap: 7px; }
+      .mood-chip { padding: 7px 10px; font-size: 10.5px; }
+    }
     .page-panel { display: none; }
     .page-panel.active { display: block; }
 
@@ -3152,7 +3187,8 @@
     body.tab-other #randomBotBtn,
     body.tab-other #heroExploreBtn,
     body.tab-other .hero-actions,
-    body.tab-other #heroFeature { display: none !important; }
+    body.tab-other #heroFeature,
+    body.tab-other .mood-picker { display: none !important; }
     body.tab-other .hero-split .hero-box .hero-desc { margin-bottom: 0; }
 
     /* ===== Màn chọn ngôn ngữ: video sakura nằm ngay SAU bảng chọn (nền trong mờ để lộ video) ===== */
@@ -3877,6 +3913,18 @@
       </aside>
     </header>
 </div>
+
+<section class="mood-picker" aria-labelledby="moodTitle">
+      <h2 class="mood-heading" id="moodTitle">Tâm trạng hôm nay của bạn?</h2>
+      <p class="mood-subtitle" id="moodSubtitle">Chọn một chiếc vibe, Mei tìm nhân vật hợp gu cho bạn ✨</p>
+      <div class="mood-options" role="group" aria-label="Choose a story mood">
+        <button type="button" class="mood-chip" data-mood="slow" id="moodSlow">🌷 Yêu chậm thôi</button>
+        <button type="button" class="mood-chip" data-mood="dark" id="moodDark">🖤 Red flag cuốn hút</button>
+        <button type="button" class="mood-chip" data-mood="drama" id="moodDrama">🌪️ Drama tới bến</button>
+        <button type="button" class="mood-chip" data-mood="wonder" id="moodWonder">🌙 Lạc vào thế giới khác</button>
+      </div>
+      <p class="mood-result" id="moodResult" aria-live="polite"></p>
+    </section>
 
 <nav class="page-nav" id="pageNav">
       <button type="button" class="page-tab active" data-page="bots" id="tabBots">🤖 Nhân vật</button>
@@ -6121,6 +6169,9 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
       plot:"📖 Đọc Plot", chat:"💬 Gặp Bot", plotMissing:"Plot chưa được cập nhật💦",
       characters:"character", characters_plural:"characters",
       eyebrow:"BOTS & CHARACTERS", tagline:"create what lives in my head",
+      moodTitle:"Tâm trạng hôm nay của bạn?", moodSubtitle:"Chọn một chiếc vibe, Mei tìm nhân vật hợp gu cho bạn ✨",
+      moodSlow:"🌷 Yêu chậm thôi", moodDark:"🖤 Red flag cuốn hút", moodDrama:"🌪️ Drama tới bến", moodWonder:"🌙 Lạc vào thế giới khác",
+      moodPicked:"Mei chọn {name} cho vibe này — khung nhân vật phía trên đang chờ bạn đó ✨", moodNoMatch:"Vibe này đang hơi bí ẩn… Mei gieo một nhân vật bất ngờ cho bạn nhé ✨",
       footer:"AnnaMei's Web · AI Character · Roleplay · Open World",
       musicError:"Không thể phát nhạc",
       tabBots:"🤖 Nhân vật", tabCommands:"📜 Lệnh", tabCommission:"✨ Commission & Request",
@@ -6157,6 +6208,9 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
       plot:"📖 Read Plot", chat:"💬 Meet Bot", plotMissing:"Plot is not available yet💦",
       characters:"character", characters_plural:"characters",
       eyebrow:"BOTS & CHARACTERS", tagline:"create what lives in my head",
+      moodTitle:"What story mood are you in?", moodSubtitle:"Pick a vibe and Mei will find a character for you ✨",
+      moodSlow:"🌷 Slow-burn romance", moodDark:"🖤 Irresistible red flags", moodDrama:"🌪️ Bring on the drama", moodWonder:"🌙 Somewhere otherworldly",
+      moodPicked:"Mei picked {name} for this vibe — your featured character is waiting above ✨", moodNoMatch:"This vibe is feeling mysterious… Mei picked a surprise for you ✨",
       footer:"AnnaMei's Web · AI Character · Roleplay · Open World",
       musicError:"Cannot play music",
       tabBots:"🤖 Bots", tabCommands:"📜 Commands", tabCommission:"✨ Commission & Request",
@@ -6513,6 +6567,12 @@ function toggleFav(id) {
     empty.textContent = t.empty;
     document.getElementById("eyebrow").textContent = t.eyebrow;
     document.getElementById("tagline").textContent = t.tagline;
+    document.getElementById("moodTitle").textContent = t.moodTitle;
+    document.getElementById("moodSubtitle").textContent = t.moodSubtitle;
+    document.getElementById("moodSlow").textContent = t.moodSlow;
+    document.getElementById("moodDark").textContent = t.moodDark;
+    document.getElementById("moodDrama").textContent = t.moodDrama;
+    document.getElementById("moodWonder").textContent = t.moodWonder;
     var footerText = document.getElementById("footerText");
     if (footerText) footerText.textContent = t.footer;
     document.getElementById("tabBots").textContent = t.tabBots;
@@ -9262,6 +9322,40 @@ function toggleFav(id) {
         setTimeout(function () { card.classList.remove("highlight"); }, 2400);
       }, 80);
     }
+
+    window.__meiPickMoodBot = function (mood) {
+      var patterns = {
+        slow: /slow.?burn|romance|tình cảm|slowburn/i,
+        dark: /dark|yandere|red flag|possessive|obsessive|stalker|chiếm hữu/i,
+        drama: /drama|ntr|affair|forbidden|ex\b|3p|harem|jealous|ghen|mập mờ/i,
+        wonder: /open.?world|second life|system|vampire|werewolf|mind.?reading|amnesia|mystery|fantasy/i
+      };
+      var pool = (typeof botsForLang === "function" ? botsForLang() : []).filter(isRollable);
+      var pattern = patterns[mood];
+      var matches = pattern ? pool.filter(function (bot) {
+        return pattern.test([bot.type || "", bot.hook || ""].concat(bot.tags || []).join(" "));
+      }) : [];
+      var chosen = matches.length
+        ? matches[Math.floor(Math.random() * matches.length)]
+        : (pool.length ? pool[Math.floor(Math.random() * pool.length)] : null);
+      var result = document.getElementById("moodResult");
+      if (!chosen) {
+        if (result) result.textContent = lang === "vi" ? "Chưa có nhân vật trong ngôn ngữ này — thử đổi ngôn ngữ nha 💦" : "No characters in this language yet — try switching languages 💦";
+        return;
+      }
+      paint(chosen);
+      if (result) {
+        var copy = matches.length ? I18N[lang].moodPicked : I18N[lang].moodNoMatch;
+        result.textContent = copy.replace("{name}", chosen.name || "?");
+      }
+      if (window.playClick) window.playClick("pop");
+    };
+
+    document.querySelectorAll("[data-mood]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (window.__meiPickMoodBot) window.__meiPickMoodBot(button.getAttribute("data-mood"));
+      });
+    });
 
     if (btn) {
       btn.addEventListener("click", function () {
