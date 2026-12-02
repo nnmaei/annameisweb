@@ -1049,6 +1049,7 @@
       transition: opacity 0.25s ease, visibility 0.25s ease;
     }
     .modal-overlay.show { opacity: 1; visibility: visible; }
+
     .modal-box {
       width: min(420px, 100%); max-height: 90vh; overflow-y: auto;
       background: #3c3d3f; color: #f0e8e4; border-radius: 16px;
@@ -2485,14 +2486,6 @@
       box-shadow: none;
     }
 
-    .faq-tools { margin: 0 0 16px; text-align: left; }
-    .faq-search {
-      width: 100%; border: 1px solid var(--line); border-radius: 14px;
-      padding: 11px 14px; margin-bottom: 10px; background: var(--bg-input);
-      color: var(--ink); font: 13px var(--font-body); outline: none;
-    }
-    .faq-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(183,131,123,.17); }
-    .faq-empty { margin: 4px 0 18px; color: var(--muted); text-align: center; font-size: 13px; }
     .faq-list { margin: 0 0 22px; text-align: left; }
     .faq-item[hidden] { display: none !important; }
     .faq-item {
@@ -3931,7 +3924,6 @@
 
     <div class="page-panel" id="page-commands">
       <div class="cmd-section-wrap" id="quickCmdSection"></div>
-      <div class="cmd-list-heading" id="cmdListHeading"></div>
       <div class="cmd-list" id="cmdList"></div>
     </div>
 
@@ -7100,9 +7092,20 @@ function toggleFav(id) {
     var vi = lang === "vi";
     var botName = (bot && bot.name) ? bot.name : "";
     box.innerHTML =
+      '<button type="button" class="meet-link-chip" id="meetGoCommission">' +
+        (vi ? "💼 Commission & Request" : "💼 Commission & Request") +
+      "</button>" +
       '<button type="button" class="meet-link-chip" id="meetGoReport">' +
         (vi ? "🛠️ Báo lỗi link / Góp ý cho bot này" : "🛠️ Report broken link / Feedback") +
       "</button>";
+    var commBtn = document.getElementById("meetGoCommission");
+    if (commBtn) {
+      commBtn.addEventListener("click", function () {
+        if (window.playClick) window.playClick("soft");
+        closeMeetModal();
+        goToPage("commission");
+      });
+    }
     var repBtn = document.getElementById("meetGoReport");
     if (repBtn) {
       repBtn.addEventListener("click", function () {
@@ -7670,11 +7673,7 @@ function toggleFav(id) {
     }).join("");
 
     el.innerHTML =
-      '<div class="faq-tools">' +
-        '<input type="search" class="faq-search" id="faqSearch" placeholder="' + (vi ? "Tìm câu hỏi..." : "Search questions...") + '" aria-label="' + (vi ? "Tìm câu hỏi thường gặp" : "Search frequently asked questions") + '">' +
-      "</div>" +
       '<div class="faq-list">' + faqHtml + "</div>" +
-      '<p class="faq-empty" id="faqEmpty" style="display:none">' + (vi ? "Không tìm thấy câu hỏi phù hợp 💦" : "No matching questions found 💦") + "</p>" +
       '<p class="faq-note">' + (vi
         ? "(Mei sẽ bổ sung thêm câu hỏi khi cần nhé)"
         : "(More questions may be added later)") + "</p>" +
@@ -7689,24 +7688,6 @@ function toggleFav(id) {
       '<a class="comm-link secondary" href="' + FB_LINK + '" target="_blank" rel="noopener" onclick="playClick(\'pop\')">' +
       (vi ? "💬 Facebook" : "💬 Facebook") + "</a>" +
       "</div></div>";
-
-    var faqSearch = document.getElementById("faqSearch");
-    var faqEmpty = document.getElementById("faqEmpty");
-    function normalizeFaqText(value) {
-      return String(value || "").toLowerCase().normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-    }
-    function updateFaqResults() {
-      var query = normalizeFaqText(faqSearch ? faqSearch.value : "").trim();
-      var visibleCount = 0;
-      el.querySelectorAll(".faq-item").forEach(function (item) {
-        var visible = !query || normalizeFaqText(item.textContent).indexOf(query) !== -1;
-        item.hidden = !visible;
-        if (visible) visibleCount++;
-      });
-      if (faqEmpty) faqEmpty.style.display = visibleCount ? "none" : "block";
-    }
-    if (faqSearch) faqSearch.addEventListener("input", updateFaqResults);
 
     el.querySelectorAll("[data-jump-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -7745,7 +7726,7 @@ function toggleFav(id) {
     var supportImg = "assets/support-tips.png";
     var vi = (lang === "vi");
 
-    var head, tabs, legit, request, payment, thanks;
+    var head, tabs, legit, request, payment;
 
     if (vi) {
       head =
@@ -7842,12 +7823,11 @@ function toggleFav(id) {
 
       payment =
         '<h3>💳 Thanh toán &amp; Hỗ trợ / Tips</h3>' +
-        '<p style="text-align:center"><strong>Việt Nam:</strong> Sacombank · 060336259420 · N***** T** T*** AN</p>' +
+        '<p style="text-align:center"><strong>Việt Nam:</strong> Sacombank · 060336259420 · ****** *** **** A*</p>' +
         '<p style="text-align:center">Bạn cũng có thể <strong>ủng hộ</strong> Mei qua QR hoặc Ko-fi bên dưới - Mei cảm ơn rất nhiều 💕</p>' +
         '<p style="text-align:center;margin-top:12px"><a class="comm-link secondary" href="' + PAYPAL_LINK + '" target="_blank" rel="noopener">☕ Ko-fi</a></p>' +
         '<div class="support-img-wrap"><img src="' + supportImg + '" alt="Support / Tips - Anna Mei"></div>';
 
-      thanks = '<p>Mei xin cảm ơn bạn đã tin tưởng và ủng hộ 💕<br>create what lives in my head</p>';
     } else {
       head =
         '<h3>💼 Commission (Bot / NSFW)</h3>' +
@@ -7947,7 +7927,6 @@ function toggleFav(id) {
         '<p style="text-align:center">You can <strong>support</strong> Mei via Ko-fi below - Mei thanks you so much 💕</p>' +
         '<p style="text-align:center"><a class="comm-link secondary" href="' + PAYPAL_LINK + '" target="_blank" rel="noopener">☕ Ko-fi</a></p>';
 
-      thanks = '<p>Mei sincerely thanks you for trusting and supporting 💕<br>create what lives in my head</p>';
     }
 
     var statusBanner =
@@ -7990,22 +7969,21 @@ function toggleFav(id) {
       '<div class="comm-block">' + head + commTabs(tabs) + '<div class="comm-legit">' + legit + "</div></div>" +
       brief +
       '<div class="comm-block">' + payment + "</div>" +
-      '<div class="comm-thanks">' + thanks + "</div>" +
       "</div>";
 
     var reqPanel =
       '<div class="comm-sub-panel' + (commSubTab === "request" ? " active" : "") + '" id="commSubPanelFree" role="tabpanel" data-comm-subpanel="request"' + (commSubTab === "request" ? "" : " hidden") + ">" +
       '<div class="comm-block" id="commRequestBlock">' + request + "</div>" +
-      '<div class="comm-thanks">' + thanks + "</div>" +
       "</div>";
 
     el.innerHTML = subNav + commPanel + reqPanel;
 
     function setCommSubTab(nextSub) {
       var utils = window.__meiSiteUtils;
-      commSubTab = utils && typeof utils.normalizeCommSubTab === "function"
+      var normalizedSub = utils && typeof utils.normalizeCommSubTab === "function"
         ? utils.normalizeCommSubTab(nextSub)
         : (nextSub === "request" ? "request" : "commission");
+      commSubTab = normalizedSub === commSubTab ? "" : normalizedSub;
       el.querySelectorAll("[data-comm-sub]").forEach(function (btn) {
         var active = btn.getAttribute("data-comm-sub") === commSubTab;
         btn.classList.toggle("active", active);
@@ -8628,11 +8606,6 @@ function toggleFav(id) {
           });
         });
       });
-    }
-
-    var heading = document.getElementById("cmdListHeading");
-    if (heading) {
-      heading.textContent = vi ? "📚 Bộ System Prompt & Ghi chú đầy đủ" : "📚 Full System Prompts & Notes";
     }
 
     cmdList.innerHTML = list.map(function (cmd) {
@@ -9442,6 +9415,7 @@ function initKudosFeature() {
   const milestoneEl = document.getElementById('kudosMilestone');
 
   let count = 0;
+  let globalCount = null;
   try {
     count = parseInt(localStorage.getItem(KUDOS_KEY) || '0', 10) || 0;
   } catch {
@@ -9456,7 +9430,7 @@ function initKudosFeature() {
       labelEl.textContent = lang === 'en' ? 'Cheer for Mei' : 'Tiếp sức cho Mei';
     }
     if (countEl) {
-      countEl.textContent = String(count);
+      countEl.textContent = String(globalCount === null ? count : globalCount);
     }
     if (btn) {
       btn.setAttribute(
@@ -9495,8 +9469,16 @@ function initKudosFeature() {
 
     if (window.meiRtdb) {
       try {
-        window.meiRtdb.ref('stats/kudos').transaction((cur) => (typeof cur === 'number' ? cur : 0) + 1).catch(() => {});
-      } catch {}
+        const transaction = window.meiRtdb.ref('stats/kudos')
+          .transaction((cur) => (typeof cur === 'number' && Number.isFinite(cur) ? cur : 0) + 1);
+        if (transaction && typeof transaction.catch === 'function') {
+          transaction.catch((error) => {
+            console.warn('Kudos write failed; this browser count is saved locally:', error && (error.code || error.message));
+          });
+        }
+      } catch (error) {
+        console.warn('Kudos write unavailable; this browser count is saved locally:', error && error.message);
+      }
     }
 
     renderKudosText();
@@ -9524,6 +9506,22 @@ function initKudosFeature() {
   }
 
   renderKudosText();
+  if (window.meiRtdb) {
+    try {
+      const kudosRef = window.meiRtdb.ref('stats/kudos');
+      kudosRef.on('value', (snapshot) => {
+        const value = snapshot.val();
+        if (typeof value === 'number' && Number.isFinite(value)) {
+          globalCount = Math.max(0, Math.floor(value));
+          renderKudosText();
+        }
+      }, (error) => {
+        console.warn('Kudos live sync failed; using this browser count:', error && (error.code || error.message));
+      });
+    } catch (error) {
+      console.warn('Kudos live sync unavailable; using this browser count:', error && error.message);
+    }
+  }
   if (btn) {
     btn.addEventListener('click', triggerKudos);
   }
