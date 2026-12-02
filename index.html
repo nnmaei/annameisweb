@@ -7039,6 +7039,7 @@ function toggleFav(id) {
       /* auto-unlock Shopee for EN; NSFW notice still shown (no password) */
       if (bot && bot.id) shopeeUnlockedBots[bot.id] = true;
       setupPasswordGate(bot);
+      renderMeetModalLinks(bot);
       updatePlatforms({ scroll: true });
       meetModal.classList.add("show");
       setTimeout(function () { scrollMeetToPlatforms(true); }, 200);
@@ -7096,7 +7097,7 @@ function toggleFav(id) {
         (vi ? "💼 Commission & Request" : "💼 Commission & Request") +
       "</button>" +
       '<button type="button" class="meet-link-chip" id="meetGoReport">' +
-        (vi ? "🛠️ Báo lỗi link / Góp ý cho bot này" : "🛠️ Report broken link / Feedback") +
+        (vi ? "🛠️ Báo lỗi link / Góp ý cho bot này" : "🛠️ Fix Link / Bot Feedback") +
       "</button>";
     var commBtn = document.getElementById("meetGoCommission");
     if (commBtn) {
