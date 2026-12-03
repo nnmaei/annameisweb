@@ -3097,7 +3097,10 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
+      background: #231820 url("assets/sakura-mobile.jpg") center / cover no-repeat;
     }
+    /* Mobile browsers can force ambient video into their native player. Keep the same sakura scene, still, on touch devices. */
+    .sakura-bg.sakura-static video { display: none !important; }
     .sakura-bg video {
       position: absolute;
       inset: 0;
@@ -3939,7 +3942,7 @@
   </div>
 
   <div class="sakura-bg" id="sakuraBg" aria-hidden="true">
-    <video autoplay muted loop playsinline webkit-playsinline="true" preload="metadata" poster="" disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback">
+    <video muted loop playsinline webkit-playsinline="true" preload="none" poster="assets/sakura-mobile.jpg" disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback">
       <source src="assets/sakura.mp4" type="video/mp4" />
     </video>
   </div>
@@ -6676,11 +6679,12 @@ function toggleFav(id) {
   })();
 
   
-  /* Sakura video bg  -  pause/hide when reduce-motion */
+  /* Sakura ambience: use a still image on touch devices to avoid iOS native-player takeovers. */
   (function setupSakuraVideo() {
     var wrap = document.getElementById("sakuraBg");
     if (!wrap) return;
     var vid = wrap.querySelector("video");
+    var touchDevice = window.matchMedia("(pointer: coarse)").matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     if (vid) {
       vid.playsInline = true;
       vid.controls = false;
@@ -6688,11 +6692,20 @@ function toggleFav(id) {
       vid.setAttribute("playsinline", "");
       vid.setAttribute("webkit-playsinline", "true");
       vid.setAttribute("disablepictureinpicture", "");
+      if (touchDevice) {
+        wrap.classList.add("sakura-static");
+        vid.pause();
+        vid.removeAttribute("src");
+        Array.prototype.forEach.call(vid.querySelectorAll("source"), function (source) {
+          source.removeAttribute("src");
+        });
+        vid.load();
+      }
     }
     function sync() {
       var off = document.body.classList.contains("reduce-motion");
       wrap.style.display = off ? "none" : "";
-      if (!vid) return;
+      if (!vid || touchDevice) return;
       if (off) {
         try { vid.pause(); } catch (e) {}
       } else {
