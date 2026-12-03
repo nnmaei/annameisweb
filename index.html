@@ -3090,7 +3090,7 @@
     body.reduce-motion .click-burst { display: none !important; }
 
   
-    /* Sakura video ambience */
+    /* Sakura still-image ambience; avoids autoplay/native-player issues on mobile. */
     .sakura-bg {
       pointer-events: none;
       position: fixed;
@@ -3098,27 +3098,6 @@
       z-index: 0;
       overflow: hidden;
       background: #231820 url("assets/sakura-mobile.jpg") center / cover no-repeat;
-    }
-    /* Mobile browsers can force ambient video into their native player. Keep the same sakura scene, still, on touch devices. */
-    .sakura-bg.sakura-static video { display: none !important; }
-    .sakura-bg video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-      opacity: 0.28;
-      filter: saturate(0.95) brightness(0.85);
-    }
-    body.theme-dark .sakura-bg video {
-      opacity: 0.34;
-      filter: saturate(0.9) brightness(0.7);
-    }
-    /* Light theme: keep sakura petals clearly visible without muddy grey haze */
-    body:not(.theme-dark) .sakura-bg video {
-      opacity: 0.62;
-      filter: saturate(1.07) brightness(1.07);
     }
     .sakura-bg::after {
       content: "";
@@ -3169,8 +3148,7 @@
     body.tab-other #heroFeature { display: none !important; }
     body.tab-other .hero-split .hero-box .hero-desc { margin-bottom: 0; }
 
-    /* ===== Màn chọn ngôn ngữ: video sakura nằm ngay SAU bảng chọn (nền trong mờ để lộ video) ===== */
-    :root { --welcome-video-opacity: 0.6; }
+    /* ===== Màn chọn ngôn ngữ: sakura still image sits behind the translucent welcome panel ===== */
     body:not(.theme-dark) #welcome {
       background:
         radial-gradient(ellipse at 30% 20%, rgba(232, 215, 201, 0.28), transparent 50%),
@@ -3183,11 +3161,9 @@
         radial-gradient(ellipse at 70% 80%, rgba(60, 40, 38, 0.25), transparent 45%),
         linear-gradient(160deg, rgba(42, 36, 34, 0.45) 0%, rgba(31, 27, 25, 0.38) 50%, rgba(24, 20, 18, 0.5) 100%);
     }
-    .sakura-bg video, .sakura-bg::after { transition: opacity 0.55s ease; }
-    body:has(#welcome:not(.hide)) .sakura-bg video { opacity: var(--welcome-video-opacity) !important; }
+    .sakura-bg::after { transition: opacity 0.55s ease; }
     body:has(#welcome:not(.hide)) .sakura-bg::after { opacity: 0.35; }
     body:not(.theme-dark) .sakura-bg::after { opacity: 0.14; }
-    body:not(.theme-dark):has(#welcome:not(.hide)) .sakura-bg video { opacity: 0.68 !important; }
     body:not(.theme-dark):has(#welcome:not(.hide)) .sakura-bg::after { opacity: 0.14; }
     /* ẩn mấy thứ nổi phía sau khi đang ở màn chọn ngôn ngữ */
     body:has(#welcome:not(.hide)) :is(.theme-fab, .float-dock, .deco) { visibility: hidden; }
@@ -3941,11 +3917,7 @@
     <button type="button" class="theme-btn" data-theme="dark" id="themeDarkFab">🌙</button>
   </div>
 
-  <div class="sakura-bg" id="sakuraBg" aria-hidden="true">
-    <video muted loop playsinline webkit-playsinline="true" preload="none" poster="assets/sakura-mobile.jpg" disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback">
-      <source src="assets/sakura.mp4" type="video/mp4" />
-    </video>
-  </div>
+  <div class="sakura-bg" aria-hidden="true"></div>
 
   <div class="wrap" id="mainWrap">
     <div id="botsHeroWrap">
@@ -6679,50 +6651,6 @@ function toggleFav(id) {
   })();
 
   
-  /* Sakura ambience: use a still image on touch devices to avoid iOS native-player takeovers. */
-  (function setupSakuraVideo() {
-    var wrap = document.getElementById("sakuraBg");
-    if (!wrap) return;
-    var vid = wrap.querySelector("video");
-    var touchDevice = window.matchMedia("(pointer: coarse)").matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    if (vid) {
-      vid.playsInline = true;
-      vid.controls = false;
-      vid.muted = true;
-      vid.setAttribute("playsinline", "");
-      vid.setAttribute("webkit-playsinline", "true");
-      vid.setAttribute("disablepictureinpicture", "");
-      if (touchDevice) {
-        wrap.classList.add("sakura-static");
-        vid.pause();
-        vid.removeAttribute("src");
-        Array.prototype.forEach.call(vid.querySelectorAll("source"), function (source) {
-          source.removeAttribute("src");
-        });
-        vid.load();
-      }
-    }
-    function sync() {
-      var off = document.body.classList.contains("reduce-motion");
-      wrap.style.display = off ? "none" : "";
-      if (!vid || touchDevice) return;
-      if (off) {
-        try { vid.pause(); } catch (e) {}
-      } else {
-        try {
-          vid.muted = true;
-          if (vid.paused) {
-            var p = vid.play();
-            if (p && p.catch) p.catch(function () {});
-          }
-        } catch (e) {}
-      }
-    }
-    sync();
-    var obs = new MutationObserver(sync);
-    obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  })();
-
   showMeiQuote();
   setTimeout(seedLikesFromHtml, 800);
     if (window.__meiUpdateVisitLabel) window.__meiUpdateVisitLabel();
