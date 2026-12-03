@@ -14,12 +14,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #302c2e;
-      --muted: #766e70;
-      --line: rgba(70, 60, 64, 0.14);
-      --accent: #a64956;
-      --accent-2: #743641;
-      --cream: #f7efed;
+      --ink: #433b3a;
+      --muted: #7d7271;
+      --line: rgba(91, 72, 70, 0.14);
+      --accent: #a45d67;
+      --accent-2: #80505a;
+      --cream: #fbf5f1;
       --shadow: 0 14px 36px rgba(60, 35, 30, 0.16);
       --radius: 16px;
       --bubble: 0 5px 0 rgba(80, 45, 40, 0.16), 0 8px 18px rgba(80, 40, 35, 0.1);
@@ -30,10 +30,10 @@
       --nsfw-bg: #5c2a2a;
       --golden: #b8923a;
       --golden-bg: rgba(184, 146, 58, 0.14);
-      --bg-body: #f1e4e3;
-      --bg-card: rgba(250, 246, 243, 0.96);
-      --bg-toolbar: rgba(250, 246, 243, 0.78);
-      --bg-input: rgba(255, 255, 255, 0.72);
+      --bg-body: #f4eeea;
+      --bg-card: rgba(251, 248, 245, 0.97);
+      --bg-toolbar: rgba(251, 248, 245, 0.84);
+      --bg-input: rgba(255, 255, 255, 0.82);
       --hook: #4b4c4e;
     }
     * { box-sizing: border-box; }
@@ -44,9 +44,9 @@
       font-family: var(--font-body); color: var(--ink);
       background-color: var(--bg-body);
       background-image:
-        radial-gradient(ellipse 80% 50% at 70% 15%, rgba(255, 245, 235, 0.35), transparent 55%),
-        radial-gradient(ellipse 60% 40% at 15% 80%, rgba(60, 50, 45, 0.25), transparent 50%),
-        linear-gradient(165deg, #f8eeed 0%, #f1e4e3 42%, #e8d7d6 100%);
+        radial-gradient(ellipse 80% 50% at 70% 15%, rgba(255, 250, 245, 0.62), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 15% 80%, rgba(142, 92, 86, 0.1), transparent 50%),
+        linear-gradient(165deg, #faf6f2 0%, #f4eeea 48%, #eee5e0 100%);
       background-attachment: fixed;
       overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -771,6 +771,20 @@
     }
     .btn-chat:hover { background: linear-gradient(160deg, #9b5962, #87505a); transform: translateY(-2px); }
     .btn-chat:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(120,55,50,0.28); }
+    .btn-info {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(166,73,86,0.16), rgba(213,145,154,0.11));
+      color: #80454d; border: 1px solid rgba(166,73,86,0.28);
+      box-shadow: 0 3px 0 rgba(80,45,40,0.1), inset 0 1px 0 rgba(255,255,255,0.38);
+      font-weight: 700; letter-spacing: 0.7px;
+    }
+    .btn-info::after { content: "↗"; display: inline-block; margin-left: 6px; font-size: 13px; transition: transform 0.18s ease; }
+    .btn-info:hover {
+      background: linear-gradient(135deg, #a64956, #8f4b55); color: #fff8f3;
+      border-color: rgba(166,73,86,0.48); box-shadow: 0 4px 0 rgba(120,55,50,0.2);
+      transform: translateY(-2px);
+    }
+    .btn-info:hover::after { transform: translate(2px, -1px); }
     .btn-share {
       flex: 0 0 auto; width: 36px; padding: 9px 0;
       background: rgba(255,255,255,0.7); color: var(--ink);
@@ -1059,6 +1073,30 @@
       -webkit-overflow-scrolling: touch;
       scroll-behavior: smooth;
     }
+    .bot-info-box { width: min(560px, 100%); }
+    .bot-info-type {
+      display: inline-flex; align-items: center; margin: 0 0 12px; padding: 5px 10px;
+      border-radius: 999px; background: rgba(213,145,154,0.14); color: #efb6bd;
+      font-size: 9px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+    }
+    .bot-info-hook {
+      max-height: min(42vh, 380px); overflow: auto; margin: 4px 0 14px; padding: 14px 15px;
+      border: 1px solid rgba(240,232,228,0.12); border-radius: 13px;
+      background: rgba(0,0,0,0.13); color: rgba(240,232,228,0.88);
+      font-size: 13px; line-height: 1.75; white-space: pre-line;
+      -webkit-overflow-scrolling: touch;
+    }
+    .bot-info-hook a { color: #efb6bd; text-decoration: underline; text-underline-offset: 2px; }
+    .bot-info-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+    .bot-info-tags .tag { font-size: 10px; padding: 4px 9px; }
+    .bot-info-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .bot-info-actions .btn-action {
+      min-height: 44px; display: flex; align-items: center; justify-content: center;
+      padding: 10px 8px; font-size: 11px;
+    }
+    .bot-info-actions .btn-chat { color: #fff8f3; }
+    .bot-info-actions .btn-info-plot-missing { cursor: pointer; }
+    body.theme-dark .bot-info-hook { border-color: rgba(224,145,156,0.2); background: rgba(0,0,0,0.18); }
     #meetStep2 {
       scroll-margin-top: 12px;
     }
@@ -2041,10 +2079,10 @@
       box-shadow: none !important;
     }
     body.theme-dark .hero-box {
-      background: transparent !important;
-      border-color: rgba(221, 207, 196, 0.28) !important;
-      box-shadow: none !important;
-      backdrop-filter: none;
+      background: rgba(35, 30, 34, 0.82) !important;
+      border-color: rgba(224, 145, 156, 0.28) !important;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.035) !important;
+      backdrop-filter: blur(6px);
     }
     body.theme-dark .title,
     body.theme-dark .brand,
@@ -2084,6 +2122,15 @@
     body.theme-dark .btn-chat {
       background: linear-gradient(160deg, #b69089, #9a7d77);
       color: #29252a !important;
+    }
+    body.theme-dark .btn-info {
+      background: linear-gradient(135deg, rgba(173,76,91,0.22), rgba(255,255,255,0.045));
+      color: #efb6bd !important; border-color: rgba(224,145,156,0.32);
+      box-shadow: 0 3px 0 rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+    body.theme-dark .btn-info:hover {
+      background: linear-gradient(135deg, #ad4c5b, #813744); color: #fff8f7 !important;
+      border-color: rgba(239,182,189,0.48);
     }
     body.theme-dark .btn-share {
       background: rgba(255, 255, 255, 0.12);
@@ -3097,17 +3144,19 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
+      transform: scale(1.02);
+      filter: blur(1.2px) saturate(0.84);
       background: #231820 url("assets/sakura-mobile.jpg") center / cover no-repeat;
     }
     .sakura-bg::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(255,248,244,0.14) 0%, rgba(255,248,244,0.02) 45%, rgba(255,248,244,0.14) 100%);
+      background: linear-gradient(180deg, rgba(250,244,239,0.56) 0%, rgba(250,244,239,0.4) 48%, rgba(250,244,239,0.58) 100%);
       pointer-events: none;
     }
     body.theme-dark .sakura-bg::after {
-      background: linear-gradient(180deg, rgba(28,22,22,0.28) 0%, rgba(28,22,22,0.12) 45%, rgba(28,22,22,0.36) 100%);
+      background: linear-gradient(180deg, rgba(20,15,20,0.64) 0%, rgba(20,15,20,0.56) 48%, rgba(20,15,20,0.7) 100%);
     }
     body.reduce-motion .sakura-bg { display: none !important; }
 
@@ -3162,9 +3211,7 @@
         linear-gradient(160deg, rgba(42, 36, 34, 0.45) 0%, rgba(31, 27, 25, 0.38) 50%, rgba(24, 20, 18, 0.5) 100%);
     }
     .sakura-bg::after { transition: opacity 0.55s ease; }
-    body:has(#welcome:not(.hide)) .sakura-bg::after { opacity: 0.35; }
-    body:not(.theme-dark) .sakura-bg::after { opacity: 0.14; }
-    body:not(.theme-dark):has(#welcome:not(.hide)) .sakura-bg::after { opacity: 0.14; }
+    body:has(#welcome:not(.hide)) .sakura-bg::after { opacity: 0.65; }
     /* ẩn mấy thứ nổi phía sau khi đang ở màn chọn ngôn ngữ */
     body:has(#welcome:not(.hide)) :is(.theme-fab, .float-dock, .deco) { visibility: hidden; }
 
@@ -4116,6 +4163,18 @@
         <div id="platformList"></div>
       </div>
       <div class="meet-modal-links" id="meetModalLinks"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay bot-info-modal" id="botInfoModal">
+    <div class="modal-box bot-info-box" role="dialog" aria-modal="true" aria-labelledby="botInfoTitle">
+      <button type="button" class="modal-close" id="botInfoClose" aria-label="Close">&times;</button>
+      <div class="modal-step-label" id="botInfoEyebrow">BOT FILE</div>
+      <h3 class="modal-title" id="botInfoTitle"></h3>
+      <div class="bot-info-type" id="botInfoType"></div>
+      <div class="bot-info-hook" id="botInfoHook"></div>
+      <div class="bot-info-tags" id="botInfoTags"></div>
+      <div class="bot-info-actions" id="botInfoActions"></div>
     </div>
   </div>
 
@@ -6188,7 +6247,7 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
   var I18N = {
     vi: {
       search:"Tìm nhân vật...", empty:"Không tìm thấy nhân vật nào phù hợp ♡",
-      plot:"📖 Đọc Plot", chat:"💬 Gặp Bot", plotMissing:"Plot chưa được cập nhật💦",
+      plot:"📖 Đọc Plot", chat:"💬 Gặp Bot", info:"✦ Xem thông tin", plotMissing:"Plot chưa được cập nhật💦",
       characters:"character", characters_plural:"characters",
       eyebrow:"BOTS & CHARACTERS", tagline:"create what lives in my head",
       footer:"Avelle's Web · AI Character · Roleplay · Open World",
@@ -6224,7 +6283,7 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
     },
     en: {
       search:"Search characters...", empty:"No matching character found ♡",
-      plot:"📖 Read Plot", chat:"💬 Meet Bot", plotMissing:"Plot is not available yet💦",
+      plot:"📖 Read Plot", chat:"💬 Meet Bot", info:"✦ View details", plotMissing:"Plot is not available yet💦",
       characters:"character", characters_plural:"characters",
       eyebrow:"BOTS & CHARACTERS", tagline:"create what lives in my head",
       footer:"Avelle's Web · AI Character · Roleplay · Open World",
@@ -6911,6 +6970,8 @@ function toggleFav(id) {
   });
 
   var meetModal = document.getElementById("meetModal");
+  var botInfoModal = document.getElementById("botInfoModal");
+  var currentInfoBot = null;
   var shopeeBtn = document.getElementById("shopeeBtn");
   if (shopeeBtn) shopeeBtn.href = "#";
 
@@ -7011,6 +7072,67 @@ function toggleFav(id) {
       cardNote: (bot && bot.remakeNote) || t.remakeCardNote || ""
     };
   }
+
+  function openBotInfoModal(bot) {
+    if (!bot || !botInfoModal) return;
+    currentInfoBot = bot;
+    var t = I18N[lang] || I18N.vi;
+    var lockKind = getBotLockKind(bot);
+    var lockCopy = lockKind ? lockKindCopy(lockKind, t, bot) : null;
+    var hasPlot = !lockKind && bot.rentryLink && bot.rentryLink !== "#";
+    var plotMissingMsg = lockCopy ? (lockCopy.desc || t.plotMissing) : t.plotMissing;
+    var tags = sortTags(normalizeBotTags((bot.tags || []).slice()));
+    var tagsHtml = tags.map(function (tag) {
+      var cls = "tag";
+      if (isNsfwTag(tag)) cls += " nsfw";
+      if (isOpenWorldTag(tag)) cls += " openworld";
+      return '<span class="' + cls + '">' + escapeHtml(tag) + "</span>";
+    }).join("");
+
+    document.getElementById("botInfoEyebrow").textContent = lang === "vi" ? "HỒ SƠ NHÂN VẬT" : "CHARACTER FILE";
+    document.getElementById("botInfoTitle").textContent = bot.name || bot.id;
+    document.getElementById("botInfoType").textContent = bot.type || "BOT";
+    document.getElementById("botInfoHook").innerHTML = formatHookHtml(bot.hook || "");
+    document.getElementById("botInfoTags").innerHTML = tagsHtml;
+    document.getElementById("botInfoActions").innerHTML =
+      (hasPlot
+        ? '<a class="btn-action btn-plot" href="' + escapeHtml(bot.rentryLink) + '" target="_blank" rel="noopener">' + t.plot + "</a>"
+        : '<button type="button" class="btn-action btn-plot btn-info-plot-missing" data-info-no-plot="' + escapeHtml(plotMissingMsg) + '">' + t.plot + "</button>") +
+      '<button type="button" class="btn-action btn-chat' + (lockKind ? " remake" : "") + '" data-info-meet>' + (lockCopy ? (lockCopy.chat || t.chat) : t.chat) + "</button>";
+    botInfoModal.classList.add("show");
+  }
+
+  function closeBotInfoModal() {
+    if (botInfoModal) botInfoModal.classList.remove("show");
+    currentInfoBot = null;
+  }
+
+  document.getElementById("botInfoClose").addEventListener("click", function () {
+    if (window.playClick) window.playClick("soft");
+    closeBotInfoModal();
+  });
+  botInfoModal.addEventListener("click", function (e) {
+    if (e.target === botInfoModal) {
+      closeBotInfoModal();
+      return;
+    }
+    var missingPlot = e.target.closest("[data-info-no-plot]");
+    if (missingPlot) {
+      if (window.playClick) window.playClick("soft");
+      showToast(missingPlot.getAttribute("data-info-no-plot") || I18N[lang].plotMissing);
+      return;
+    }
+    var meetAction = e.target.closest("[data-info-meet]");
+    if (meetAction && currentInfoBot) {
+      if (window.playClick) window.playClick("pop");
+      var bot = currentInfoBot;
+      closeBotInfoModal();
+      openMeetModal(bot);
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && botInfoModal && botInfoModal.classList.contains("show")) closeBotInfoModal();
+  });
 
   function openMeetModal(bot) {
     currentMeetBot = bot;
@@ -8914,15 +9036,8 @@ function toggleFav(id) {
       var lockKind = getBotLockKind(bot);
       var isLocked = !!lockKind;
       var lockCopy = isLocked ? lockKindCopy(lockKind, t, bot) : null;
-      var hasPlot = !isLocked && bot.rentryLink && bot.rentryLink !== "#";
       var likeCount = displayLikes(bot);
       var orderedTags = sortTags(normalizeBotTags(bot.tags.slice()));
-      var plotHref = hasPlot ? escapeHtml(bot.rentryLink) : "#";
-      var plotMissingMsg = isLocked ? (lockCopy.desc || t.plotMissing) : t.plotMissing;
-      var plotAttr = hasPlot
-        ? 'target="_blank" rel="noopener" onclick="playClick(\'soft\')"'
-        : 'data-no-plot="' + escapeHtml(plotMissingMsg) + '"';
-      var chatLabel = isLocked ? (lockCopy.chat || t.chat) : t.chat;
       var labelCls = "cover-label" + (isLocked ? " remake-label" : "");
       var remakeNoteHtml = isLocked
         ? '<p class="card-remake-note">' + escapeHtml(lockCopy.cardNote || "") + "</p>"
@@ -8954,8 +9069,7 @@ function toggleFav(id) {
         remakeNoteHtml +
         '<div class="tags">' + tagsHtml + "</div>" +
         '<div class="btn-group">' +
-        '<a href="' + plotHref + '" class="btn-action btn-plot" ' + plotAttr + ">" + t.plot + "</a>" +
-        '<button type="button" class="btn-action btn-chat' + (isLocked ? " remake" : "") + '" data-meet="' + escapeHtml(bot.id) + '">' + chatLabel + "</button>" +
+        '<button type="button" class="btn-action btn-info" data-info="' + escapeHtml(bot.id) + '">' + t.info + "</button>" +
         '<button type="button" class="btn-action btn-share" data-share="' + escapeHtml(bot.id) + '" title="Share">🔗</button>' +
         "</div></div></article>"
       );
@@ -8997,6 +9111,13 @@ function toggleFav(id) {
         hook.classList.add("clamped");
         expandBtn.textContent = t.readMore;
       }
+      return;
+    }
+    var infoBtn = e.target.closest("[data-info]");
+    if (infoBtn) {
+      if (window.playClick) window.playClick("soft");
+      var infoBot = BOT_DATA.find(function (b) { return b.id === infoBtn.dataset.info; });
+      if (infoBot) openBotInfoModal(infoBot);
       return;
     }
     var meetBtn = e.target.closest("[data-meet]");
