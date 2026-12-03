@@ -3,9 +3,9 @@ ANNA MEI BOT ARCHIVE — AVATAR SETUP
 1) Website favicon/avatar
 --------------------------------
 Put your website avatar image at:
-assets/site-avatar.png
+assets/site-avatar.jpg
 
-This is the small icon shown in the browser tab. Square 256x256 or 512x512 PNG works best.
+This is the icon shown in the browser tab and on the welcome screen. Square JPEG or PNG images work best.
 
 2) Bot avatars
 --------------------------------
