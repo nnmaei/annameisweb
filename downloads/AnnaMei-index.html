@@ -2957,10 +2957,12 @@
       color: var(--muted);
       line-height: 1.55;
     }
-    .legit-head p.legit-rename-note {
+    .legit-head .legit-rename-note {
       width: min(520px, 100%);
       margin: 10px auto 0;
     }
+    .legit-rename-note p { margin: 0; }
+    .legit-rename-note p + p { margin-top: 8px; }
     .legit-tabs {
       display: flex;
       gap: 8px;
@@ -4125,7 +4127,7 @@
       <div class="legit-head">
         <h3 id="legitTitle">✅ Legit</h3>
         <p id="legitIntro"></p>
-        <p class="legit-rename-note" id="legitNote"></p>
+        <div class="legit-rename-note" id="legitNote"></div>
       </div>
       <div class="legit-tabs" id="legitTabs">
         <button type="button" class="legit-tab active" data-legit-tab="all">All</button>
@@ -7487,9 +7489,9 @@ function toggleFav(id) {
     document.getElementById("legitIntro").textContent = vi
       ? "Một phần feedback & proof từ khách đặt commission. Ave cập nhật dần 💕"
       : "A selection of client feedback & proofs from commissions. Updated over time 💕";
-    document.getElementById("legitNote").textContent = vi
-      ? "Ave đã có kinh nghiệm nhận commission từ trước rồi! Một số proof bên dưới là từ thời Ave còn dùng tên cũ; vẫn là cùng một người làm, chỉ đổi tên thôi nha 💕 Nếu bạn vẫn còn băn khoăn, cứ nhắn tin riêng cho Ave để Ave gửi xem đầy đủ bằng chứng giao dịch nhé."
-      : "Ave has previous commission experience! Some proofs below are from when Ave used a previous name; it is still the same creator, just a name change 💕 If you still have any questions, feel free to message Ave privately and Ave can show you the full transaction proofs.";
+    document.getElementById("legitNote").innerHTML = vi
+      ? "<p>Ave đã có kinh nghiệm nhận commission từ trước rồi!</p><p>Một số proof bên dưới là từ thời Ave còn dùng tên cũ; vẫn là cùng một người làm, chỉ đổi tên thôi nha 💕</p><p>Nếu bạn vẫn còn băn khoăn, cứ nhắn tin riêng cho Ave để Ave gửi xem đầy đủ bằng chứng giao dịch nhé.</p>"
+      : "<p>Ave has previous commission experience!</p><p>Some proofs below are from when Ave used a previous name; it is still the same creator, just a name change 💕</p><p>If you still have any questions, feel free to message Ave privately and Ave can show you the full transaction proofs.</p>";
     document.getElementById("legitFoot").textContent = vi
       ? "Thông tin nhạy cảm của khách đã được che"
       : "Client's sensitive info is covered";
@@ -7997,7 +7999,7 @@ function toggleFav(id) {
 
       legit =
         '<h4>✅ Legit / Feedback</h4>' +
-        '<p class="legit-rename-note">Ave đã có kinh nghiệm nhận commission từ trước rồi! Một số proof trong mục Legit là từ thời Ave còn dùng tên cũ; vẫn là cùng một người làm, chỉ đổi tên thôi nha 💕 Bạn nào vẫn còn băn khoăn, cứ nhắn tin riêng cho Ave để Ave gửi xem đầy đủ bằng chứng giao dịch nhé.</p>' +
+        '<div class="legit-rename-note"><p>Ave đã có kinh nghiệm nhận commission từ trước rồi!</p><p>Một số proof trong mục Legit là từ thời Ave còn dùng tên cũ; vẫn là cùng một người làm, chỉ đổi tên thôi nha 💕</p><p>Bạn nào vẫn còn băn khoăn, cứ nhắn tin riêng cho Ave để Ave gửi xem đầy đủ bằng chứng giao dịch nhé.</p></div>' +
         '<a class="comm-link secondary" href="#" data-open-legit="1" role="button">✅ Legit</a>';
 
       request =
@@ -8099,7 +8101,7 @@ function toggleFav(id) {
 
       legit =
         '<h4>✅ Legit / Feedback</h4>' +
-        '<p class="legit-rename-note">Ave has previous commission experience! Some proofs in the Legit section are from when Ave used a previous name; it is still the same creator, just a name change 💕 If you still have any questions, feel free to message Ave privately and Ave can share the full transaction proofs with you.</p>' +
+        '<div class="legit-rename-note"><p>Ave has previous commission experience!</p><p>Some proofs in the Legit section are from when Ave used a previous name; it is still the same creator, just a name change 💕</p><p>If you still have any questions, feel free to message Ave privately and Ave can share the full transaction proofs with you.</p></div>' +
         '<a class="comm-link secondary" href="#" data-open-legit="1" role="button">✅ Legit</a>';
 
       request =
