@@ -3681,6 +3681,8 @@
     body.theme-dark .yt-badge.report { background: rgba(240, 130, 130, 0.2); color: #e1c5c9; }
     .yt-badge.bot { background: rgba(120, 100, 95, 0.14); color: var(--muted); }
     .policy-section.highlight { animation: highlightPulse 1.4s ease 2; }
+    .known-works-link { color: var(--accent-2); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    body.theme-dark .known-works-link { color: var(--accent-2); }
 
     /* Dark mode: richer cherry undertones, balanced with charcoal and soft rose highlights. */
     body.theme-dark {
@@ -4144,7 +4146,8 @@
       <div class="modal-step-label" id="canonCheckLabel">📚</div>
       <h3 class="modal-title" id="canonCheckTitle">Từ tác phẩm có sẵn</h3>
       <p class="modal-desc" id="canonCheckDesc">Loại này cần Ave check trước xem đã biết / đã nghiên cứu tác phẩm đó chưa, rồi mới báo giá và nhận đơn.</p>
-      <p class="modal-desc secondary" id="canonCheckDesc2">Hãy nhắn Ave trên Facebook để trao đổi nhé.</p>
+      <p class="modal-desc secondary" id="canonCheckDesc2">Trước khi nhắn Ave, bạn xem thử danh sách tác phẩm Ave đã xem/đọc nhé.</p>
+      <a class="modal-btn secondary" id="canonWorksList" href="https://docs.google.com/document/d/1Txt22If-RwuCXS7BybmAbTE59JtdEZWkRJOHihRkANY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">📚 Xem danh sách tác phẩm Ave đã xem/đọc</a>
       <a class="modal-btn primary" id="canonCheckYes" href="https://www.facebook.com/avelle.cherry/" target="_blank" rel="noopener">Liên hệ Ave</a>
       <button type="button" class="modal-btn secondary" id="canonCheckNo">Hủy</button>
     </div>
@@ -7820,6 +7823,7 @@ function toggleFav(id) {
         '<li>Bằng việc đặt Commission NSFW, Ave không có trách nhiệm kiểm tra tuổi của bạn. Bạn cam kết mình đã đủ 18 tuổi và tự chịu trách nhiệm khi trải nghiệm nội dung người lớn.</li>' +
         '<li>Đối với Bot từ tác phẩm có thật:' +
         '<ul>' +
+        '<li>Trước khi nhắn hỏi commission từ tác phẩm có sẵn, bạn vui lòng xem <a class="known-works-link" href="https://docs.google.com/document/d/1Txt22If-RwuCXS7BybmAbTE59JtdEZWkRJOHihRkANY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">danh sách tác phẩm Ave đã xem/đọc</a> trước nhé.</li>' +
         '<li>Ave xin phép chỉ nhận đơn những tác phẩm Ave đã biết.</li>' +
         '<li>Những tác phẩm Ave chưa biết bạn có thể đưa vào “Request”, Ave sẽ dành thời gian ra nghiên cứu.</li>' +
         '</ul></li>' +
@@ -7920,6 +7924,7 @@ function toggleFav(id) {
         '<li>By ordering NSFW content, you confirm that you are 18 or older. Ave is not responsible for verifying your age, and you take full responsibility for experiencing adult content.</li>' +
         '<li>For bots based on existing works:' +
         '<ul>' +
+        '<li>Before messaging about an existing-work commission, please check <a class="known-works-link" href="https://docs.google.com/document/d/1Txt22If-RwuCXS7BybmAbTE59JtdEZWkRJOHihRkANY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Ave’s watch/read list</a>.</li>' +
         '<li>Ave only accepts orders for works that Ave already knows.</li>' +
         '<li>For works Ave doesn’t know yet, you can submit them through “Request” and Ave will take the time to research them.</li>' +
         '</ul></li>' +
@@ -8483,16 +8488,19 @@ function toggleFav(id) {
       var desc2 = document.getElementById("canonCheckDesc2");
       var yes = document.getElementById("canonCheckYes");
       var no = document.getElementById("canonCheckNo");
+      var worksList = document.getElementById("canonWorksList");
       if (vi) {
         if (title) title.textContent = "Từ tác phẩm có sẵn";
         if (desc) desc.textContent = "Loại này cần Ave check trước xem đã biết / đã nghiên cứu tác phẩm đó chưa, rồi mới báo giá và nhận đơn.";
-        if (desc2) desc2.textContent = "Hãy nhắn Ave trên Facebook để trao đổi nhé.";
+        if (desc2) desc2.textContent = "Trước khi nhắn Ave, bạn vui lòng xem trước danh sách tác phẩm Ave đã xem/đọc nhé.";
+        if (worksList) worksList.textContent = "📚 Xem danh sách tác phẩm Ave đã xem/đọc";
         if (yes) yes.textContent = "Liên hệ Ave";
         if (no) no.textContent = "Hủy";
       } else {
         if (title) title.textContent = "Based on existing work";
         if (desc) desc.textContent = "For this type, Ave needs to check first whether the work is already known/researched before quoting or accepting the order.";
-        if (desc2) desc2.textContent = "Please message Ave on Facebook to discuss.";
+        if (desc2) desc2.textContent = "Please check Ave's watch/read list before messaging.";
+        if (worksList) worksList.textContent = "📚 View Ave's watch/read list";
         if (yes) yes.textContent = "Contact Ave";
         if (no) no.textContent = "Cancel";
       }
