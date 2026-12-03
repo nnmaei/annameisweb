@@ -1,1 +1,1 @@
-Put your website avatar here as site-avatar.png
+Website avatar is currently stored as assets/site-avatar.jpg. Replace this file if updating it.
