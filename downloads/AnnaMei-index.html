@@ -3761,6 +3761,17 @@
     body.theme-dark .fb-chat-placeholder {
       border-color: rgba(224, 145, 156, 0.2) !important;
     }
+    .legit-rename-note {
+      margin: 10px auto 0; padding: 9px 14px; max-width: 520px;
+      border-radius: 14px; font-size: 12.5px; line-height: 1.55; text-align: center;
+      background: rgba(166, 73, 86, 0.1); border: 1px dashed rgba(166, 73, 86, 0.38);
+      color: var(--ink);
+    }
+    /* Trong khối Commission: canh trái, rộng bằng khung như các đoạn khác */
+    .comm-legit .legit-rename-note { text-align: left; margin: 6px 0 14px; max-width: none; }
+    body.theme-dark .legit-rename-note {
+      background: rgba(213, 145, 154, 0.12); border-color: rgba(213, 145, 154, 0.42); color: #f0e8e4;
+    }
     body.theme-dark .hero-feature {
       box-shadow: 0 12px 30px rgba(90, 30, 46, 0.18), 0 0 0 1px rgba(224, 145, 156, 0.08) inset;
     }
@@ -4110,6 +4121,7 @@
       <div class="legit-head">
         <h3 id="legitTitle">✅ Legit</h3>
         <p id="legitIntro"></p>
+        <p class="legit-rename-note" id="legitNote"></p>
       </div>
       <div class="legit-tabs" id="legitTabs">
         <button type="button" class="legit-tab active" data-legit-tab="all">All</button>
@@ -7471,6 +7483,9 @@ function toggleFav(id) {
     document.getElementById("legitIntro").textContent = vi
       ? "Một phần feedback & proof từ khách đặt commission. Ave cập nhật dần 💕"
       : "A selection of client feedback & proofs from commissions. Updated over time 💕";
+    document.getElementById("legitNote").textContent = vi
+      ? "Một số proof bên dưới là từ thời Ave còn dùng tên cũ. Vẫn là một người làm, chỉ đổi tên thôi nha 💕"
+      : "Some proofs below are from before Ave changed names. Same creator, just a new name 💕";
     document.getElementById("legitFoot").textContent = vi
       ? "Thông tin nhạy cảm của khách đã được che"
       : "Client's sensitive info is covered";
@@ -7978,7 +7993,7 @@ function toggleFav(id) {
 
       legit =
         '<h4>✅ Legit / Feedback</h4>' +
-        '<p>Ave đã có kinh nghiệm nhận commission trước đây. Bạn có thể xem feedback từ khách và xác nhận chuyển khoản tại nút <strong>✅ Legit</strong> bên dưới. <em>(Luôn cập nhật thêm)</em></p>' +
+        '<p class="legit-rename-note">Một số proof trong mục Legit là từ thời Ave còn dùng tên cũ. Vẫn là một người làm, chỉ đổi tên thôi nha 💕</p>' +
         '<a class="comm-link secondary" href="#" data-open-legit="1" role="button">✅ Legit</a>';
 
       request =
@@ -8080,7 +8095,7 @@ function toggleFav(id) {
 
       legit =
         '<h4>✅ Legit / Feedback</h4>' +
-        '<p>Ave has previous commission experience. You can view past client feedback and payment proofs at the <strong>✅ Legit</strong> button below. <em>(Updated regularly)</em></p>' +
+        '<p class="legit-rename-note">Some proofs in Legit are from before Ave changed names. Same creator, just a new name 💕</p>' +
         '<a class="comm-link secondary" href="#" data-open-legit="1" role="button">✅ Legit</a>';
 
       request =
