@@ -4055,9 +4055,9 @@
         <button id="musicButton" class="music-button" type="button" aria-label="Play">▷</button>
         <div class="music-panel-info">
           <div class="music-label">♫ NOW PLAYING</div>
-          <div class="music-title" id="musicTitle">Wo Ai Ni</div>
+          <div class="music-title" id="musicTitle" title="wo ai ni x ngọt như ly soda | Trash Dee (orei remix) ft. nmoc">wo ai ni x ngọt như ly soda | Trash Dee (orei remix) ft. nmoc</div>
           <div class="music-artist" id="musicArtist"></div>
-          <a class="music-source" id="musicSource" href="https://youtu.be/NDdxyzbdap8?si=BnMqQr4Vb06bD8NN" target="_blank" rel="noopener" title="YouTube source">🎬 Source </a>
+          <a class="music-source" id="musicSource" href="https://youtu.be/-CRawiIRRCw?si=icEd--VZri5c69LT" target="_blank" rel="noopener" title="YouTube source">🎬 Source </a>
           <input id="musicProgress" class="music-progress" type="range" min="0" max="100" value="0" step="0.1" />
         </div>
         <div id="musicTime" class="music-time">0:00</div>
@@ -8748,9 +8748,9 @@ function toggleFav(id) {
   var MUSIC_TRACKS = {
     vi: {
       src: "assets/music/woaini.mp3",
-      title: "Wo Ai Ni",
+      title: "wo ai ni x ngọt như ly soda | Trash Dee (orei remix) ft. nmoc",
       artist: "",
-      source: "https://youtu.be/NDdxyzbdap8?si=BnMqQr4Vb06bD8NN"
+      source: "https://youtu.be/-CRawiIRRCw?si=icEd--VZri5c69LT"
     },
     en: {
       src: "assets/music/music.mp3",
@@ -8770,7 +8770,10 @@ function toggleFav(id) {
     var titleEl = document.getElementById("musicTitle");
     var artistEl = document.getElementById("musicArtist");
     var sourceEl = document.getElementById("musicSource");
-    if (titleEl) titleEl.textContent = track.title;
+    if (titleEl) {
+      titleEl.textContent = track.title;
+      titleEl.title = track.title;
+    }
     if (artistEl) {
       artistEl.textContent = track.artist;
       artistEl.style.display = track.artist ? "" : "none";
