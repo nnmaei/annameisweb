@@ -1081,15 +1081,14 @@
       font-size: 9px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
     }
     .bot-info-hook {
-      max-height: min(42vh, 380px); overflow: auto; margin: 4px 0 14px; padding: 14px 15px;
+      box-sizing: border-box; min-height: 180px; max-height: min(42vh, 380px);
+      overflow: auto; margin: 4px 0 18px; padding: 18px 17px;
       border: 1px solid rgba(240,232,228,0.12); border-radius: 13px;
       background: rgba(0,0,0,0.13); color: rgba(240,232,228,0.88);
       font-size: 13px; line-height: 1.75; white-space: pre-line;
       -webkit-overflow-scrolling: touch;
     }
     .bot-info-hook a { color: #efb6bd; text-decoration: underline; text-underline-offset: 2px; }
-    .bot-info-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
-    .bot-info-tags .tag { font-size: 10px; padding: 4px 9px; }
     .bot-info-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .bot-info-actions .btn-action {
       min-height: 44px; display: flex; align-items: center; justify-content: center;
@@ -4191,7 +4190,6 @@
       <h3 class="modal-title" id="botInfoTitle"></h3>
       <div class="bot-info-type" id="botInfoType"></div>
       <div class="bot-info-hook" id="botInfoHook"></div>
-      <div class="bot-info-tags" id="botInfoTags"></div>
       <div class="bot-info-actions" id="botInfoActions"></div>
     </div>
   </div>
@@ -7098,19 +7096,10 @@ function toggleFav(id) {
     var lockCopy = lockKind ? lockKindCopy(lockKind, t, bot) : null;
     var hasPlot = !lockKind && bot.rentryLink && bot.rentryLink !== "#";
     var plotMissingMsg = lockCopy ? (lockCopy.desc || t.plotMissing) : t.plotMissing;
-    var tags = sortTags(normalizeBotTags((bot.tags || []).slice()));
-    var tagsHtml = tags.map(function (tag) {
-      var cls = "tag";
-      if (isNsfwTag(tag)) cls += " nsfw";
-      if (isOpenWorldTag(tag)) cls += " openworld";
-      return '<span class="' + cls + '">' + escapeHtml(tag) + "</span>";
-    }).join("");
-
     document.getElementById("botInfoEyebrow").textContent = lang === "vi" ? "HỒ SƠ NHÂN VẬT" : "CHARACTER FILE";
     document.getElementById("botInfoTitle").textContent = bot.name || bot.id;
     document.getElementById("botInfoType").textContent = bot.type || "BOT";
     document.getElementById("botInfoHook").innerHTML = formatHookHtml(bot.hook || "");
-    document.getElementById("botInfoTags").innerHTML = tagsHtml;
     document.getElementById("botInfoActions").innerHTML =
       (hasPlot
         ? '<a class="btn-action btn-plot" href="' + escapeHtml(bot.rentryLink) + '" target="_blank" rel="noopener">' + t.plot + "</a>"
