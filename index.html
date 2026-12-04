@@ -4731,6 +4731,7 @@ function resolveTabDestination(rawTab, rawSub) {
       name: "Ren Elias",
       type: "Possessive / Mind-Reading",
       hook: "|| Làm sao để 'đá' gã bạn trai vừa chiếm hữu vừa có khả năng đọc được suy nghĩ?  \n\n - image credit: tensor + gpt + gemini -",
+      longHook: ``,
       likes: 0,
       coverLabel: "FIX/BOT",
       shopeeLink: "https://s.shopee.vn/8fTeOS4G3P",
@@ -4749,6 +4750,7 @@ function resolveTabDestination(rawTab, rawSub) {
       name: "Ren Elias",
       type: "Possessive / Mind-Reading",
       hook: "|| How to ‘dump’ my possessive boyfriend who can read minds? \n\n - image credit: tensor + gpt + gemini -",
+      longHook: ``,
       likes: 0,
       coverLabel: "FIX/BOT",
       avatar: "assets/bots/elias.png",
@@ -7146,7 +7148,7 @@ function toggleFav(id) {
     document.getElementById("botInfoEyebrow").textContent = lang === "vi" ? "HỒ SƠ NHÂN VẬT" : "CHARACTER FILE";
     document.getElementById("botInfoTitle").textContent = bot.name || bot.id;
     document.getElementById("botInfoType").textContent = bot.type || "BOT";
-    document.getElementById("botInfoHook").innerHTML = formatHookHtml(bot.hook || "");
+    document.getElementById("botInfoHook").innerHTML = formatHookHtml(bot.longHook || bot.hook || "");
     document.getElementById("botInfoActions").innerHTML =
       (hasPlot
         ? '<a class="btn-action btn-plot" href="' + escapeHtml(bot.rentryLink) + '" target="_blank" rel="noopener">' + t.plot + "</a>"
