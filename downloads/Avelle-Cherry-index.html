@@ -1391,6 +1391,34 @@
       font-size: 11.5px; color: var(--muted); padding: 0 4px; white-space: nowrap;
     }
     .util-check input { accent-color: var(--accent); }
+    .utility-fab {
+      position: fixed; top: max(12px, env(safe-area-inset-top)); z-index: 120;
+      display: flex; align-items: center; padding: 4px;
+      border: 1px solid rgba(135, 103, 97, 0.2); border-radius: 999px;
+      background: rgba(255, 248, 243, 0.78);
+      box-shadow: 0 6px 20px rgba(48, 35, 32, 0.14);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .utility-fab-left { left: max(12px, env(safe-area-inset-left)); }
+    .utility-fab-right { right: max(12px, env(safe-area-inset-right)); }
+    .utility-fab .util-seg { border: 0; background: transparent; }
+    .utility-fab .util-btn { min-width: 38px; padding: 7px 10px; font-size: 11px; }
+    .utility-fab .util-check {
+      gap: 7px; padding: 6px 10px; border-radius: 999px;
+      color: var(--ink); font-size: 11px; cursor: pointer;
+    }
+    .utility-fab .util-check input { width: 15px; height: 15px; margin: 0; cursor: pointer; }
+    body.theme-dark .utility-fab {
+      border-color: rgba(221, 207, 196, 0.18);
+      background: rgba(43, 40, 43, 0.78);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+    @media (max-width: 640px) {
+      .utility-fab { top: max(8px, env(safe-area-inset-top)); }
+      .utility-fab-left { left: max(8px, env(safe-area-inset-left)); }
+      .utility-fab-right { right: max(8px, env(safe-area-inset-right)); }
+      .utility-fab .util-check { gap: 5px; padding: 6px 8px; font-size: 10.5px; }
+    }
 
     .comm-block {
       background: rgba(255, 248, 243, 0.82);
@@ -3219,7 +3247,7 @@
     .sakura-bg::after { transition: opacity 0.55s ease; }
     body:has(#welcome:not(.hide)) .sakura-bg::after { opacity: 0.65; }
     /* ẩn mấy thứ nổi phía sau khi đang ở màn chọn ngôn ngữ */
-    body:has(#welcome:not(.hide)) :is(.theme-fab, .float-dock, .deco) { visibility: hidden; }
+    body:has(#welcome:not(.hide)) :is(.theme-fab, .utility-fab, .float-dock, .deco) { visibility: hidden; }
 
     /* ===== 2. WELCOME GREETING PILL & ENTRANCE CURTAIN ===== */
     .welcome-greeting-pill {
@@ -3981,6 +4009,19 @@
     <button type="button" class="theme-btn" data-theme="dark" id="themeDarkFab">🌙</button>
   </div>
 
+  <div class="utility-fab utility-fab-left" aria-label="Language controls">
+    <div class="util-seg" role="group" aria-label="Language">
+      <button type="button" class="util-btn" data-util-lang="vi" id="utilLangVi">VI</button>
+      <button type="button" class="util-btn" data-util-lang="en" id="utilLangEn">EN</button>
+    </div>
+  </div>
+  <div class="utility-fab utility-fab-right" aria-label="Effect controls">
+    <label class="util-check" title="Reduce motion / Giảm hiệu ứng">
+      <input type="checkbox" id="effectToggleToolbar" />
+      <span id="effectToolbarText">Giảm effect</span>
+    </label>
+  </div>
+
   <div class="sakura-bg" aria-hidden="true"></div>
 
   <div class="wrap" id="mainWrap">
@@ -4039,11 +4080,6 @@
         <div class="toolbar-top">
           <input id="search" class="search" type="search" placeholder="Tìm tên nhân vật, trope, bối cảnh..." aria-label="Search">
           <div class="toolbar-utils" id="toolbarUtils">
-            <div class="util-seg" role="group" aria-label="Language">
-              <button type="button" class="util-btn" data-util-lang="vi" id="utilLangVi">VI</button>
-              <button type="button" class="util-btn" data-util-lang="en" id="utilLangEn">EN</button>
-            </div>
-            <label class="util-check"><input type="checkbox" id="effectToggleToolbar" /> <span id="effectToolbarText">Giảm effect</span></label>
             <div id="count" class="count"></div>
           </div>
         </div>
