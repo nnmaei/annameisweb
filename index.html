@@ -1168,6 +1168,7 @@
       display: block;
     }
     .modal-btn.is-disabled { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+    .modal-btn.is-nolink { opacity: 0.6; cursor: not-allowed; filter: grayscale(0.15); user-select: none; }
     .modal-btn .arrow { margin-left: 4px; }
     .modal-divider { height: 1px; background: rgba(240,232,228,0.1); margin: 20px 0; }
     .modal-bot-name {
@@ -6968,7 +6969,7 @@ function toggleFav(id) {
     /* VI: TpChar (Credit) nằm ở Step 2, đầu danh sách. Dùng tpcharLink / tpcharLabel của từng bot */
     if (lang === "vi" && currentMeetBot && currentMeetBot.tpcharLink) {
       var tp = botTpcharStep1(currentMeetBot);
-      if (tp.show && tp.enabled) {
+      if (tp.show) {
         var tpLabel = String(tp.label || "").replace(/^Mở\s+/, "").replace(/\s*↗\s*/, " ").replace(/\s+/g, " ").trim();
         plats.unshift({ label: tpLabel, url: tp.url, tpcharCredit: true, noLink: !tp.enabled });
       }
@@ -6989,11 +6990,15 @@ function toggleFav(id) {
       return;
     }
     var lockIco = '<span class="lock-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/></svg></span>';
+    plats.forEach(function (p) {
+      var u = String(p.url || "").trim();
+      if (!u || u.charAt(0) === "#") p.noLink = true;
+    });
     list.innerHTML = plats.map(function (p) {
       if (p.noLink || !p.url) {
         /* TpChar Credit chưa có link: cùng màu hồng với các link khác, chỉ mờ đi + không bấm được */
         if (unlocked) {
-          return '<div class="modal-btn unlocked is-disabled">' + escapeHtml(p.label) + '</div>';
+          return '<div class="modal-btn unlocked is-nolink" role="button" tabindex="0" data-nolink="1">' + escapeHtml(p.label) + '</div>';
         }
         return '<div class="modal-btn locked">' + lockIco + '<span>' + escapeHtml(p.label) + '</span></div>';
       }
@@ -7003,6 +7008,19 @@ function toggleFav(id) {
       }
       return '<div class="modal-btn locked">' + lockIco + '<span>' + escapeHtml(p.label) + '</span></div>';
     }).join("");
+    list.onclick = function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-nolink]") : null;
+      if (!t) return;
+      e.preventDefault();
+      showToast(lang === "en" ? "No link available for this platform" : "Không có link cho nền tảng này");
+    };
+    list.onkeydown = function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var t = e.target && e.target.closest ? e.target.closest("[data-nolink]") : null;
+      if (!t) return;
+      e.preventDefault();
+      showToast(lang === "en" ? "No link available for this platform" : "Không có link cho nền tảng này");
+    };
     if (unlocked || opts.scroll) {
       scrollMeetToPlatforms(!!opts.scroll || unlocked);
     }
